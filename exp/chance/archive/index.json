@@ -3657,5 +3657,117 @@
    "OmniRadio - Sheikh Mahmoud Khalil Al-Hussary (الشيخ محمود خليل الحصري) (Cairo, Egypt), internet radio, Nov 27, 06:04 UTC"
   ],
   "heard_total": 69
+ },
+ {
+  "catalog": "ISA032",
+  "number": 32,
+  "title": "ISA032 Those Co Mayo Sort 45",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-11-29",
+  "time_utc": "07:01",
+  "made_utc": "2026-11-29T04:02+00:00",
+  "listened_hours": 24,
+  "length": 1492.49,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Co Mayo 14074",
+    "duration": 272.78
+   },
+   {
+    "n": 2,
+    "title": "Loop NAU XOR Scotland",
+    "duration": 160.17
+   },
+   {
+    "n": 3,
+    "title": "Loop English Sort dj sets",
+    "duration": 77.55
+   },
+   {
+    "n": 4,
+    "title": "Otters Tv Rule 45 Mosaic Those",
+    "duration": 118.35
+   },
+   {
+    "n": 5,
+    "title": "Siekierki Bitplane",
+    "duration": 188.66
+   },
+   {
+    "n": 6,
+    "title": "Morley ABhone",
+    "duration": 363.73
+   },
+   {
+    "n": 7,
+    "title": "ogg Bambara (t*((t>>8)&(t>>8)))-(t>>2) (t*(52&(t>>2)))|(t>>9)",
+    "duration": 216.49
+   },
+   {
+    "n": 8,
+    "title": "1/2237 Argentina",
+    "duration": 94.76
+   }
+  ],
+  "cover": "archive/covers/ISA032.jpg",
+  "cover_png": "archive/covers/ISA032.png",
+  "palette": [
+   "#AF20BB",
+   "#D133B7",
+   "#852CA0",
+   "#411944",
+   "#FAF6FB"
+  ],
+  "seed": "4227550850316942157",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "Ватыканскае радыё (Belarus), internet radio, Nov 28, 23:02 UTC",
+   "wicken_wicken_fen.mp3, live microphone, Nov 28, 17:03 UTC",
+   "CNR1 DIGITAL (M to CHN), 15290.0 kHz AM via 0-30 MHz SDR, Rio, Osaka, Japan, Nov 29, 02:02 UTC",
+   "DWD 1 Pinneberg RTTY (E to Eu), 10100.8 kHz USB via LA1PLA KiwiSDR | Hustadvika, Norway, Nov 29, 02:02 UTC",
+   "Channel Marker S, 3593.9 kHz CW via 0-30 MHz SDR, Welbrook ALA1530N Loop, SWL/JO02jh, United Kingdom | Ixworth, Suffolk, UK, Nov 28, 04:01 UTC",
+   "MWV Radio Feda (A to ME), 13670.0 kHz AM via 0-30 MHz SDR | K8BMZ | Traverse City, MI, Nov 28, 19:01 UTC",
+   "Lives of the Most Eminent Painters, Sculptors and Architects , vol. 1 (Giorgio Vasari, 2010), archive, 2010, Nov 28, 16:03 UTC",
+   "RÀDIO BOCAIRENT 107.8FM (Spain), 107.8 MHz FM, Nov 29, 00:09 UTC",
+   "FT8 data, 20 m, 14074.0 kHz USB via EI6IZ SDR #1 KiwiSDR V2 | Castlebar, Co Mayo, Ireland, Nov 28, 15:01 UTC",
+   "FT8 data, 17 m, 18100.0 kHz USB via 0-30 MHz SDR, K1RA/KW4VA Virginia, USA, Nov 28, 22:01 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via IZ2442SWL 0.0-30.0 MHz SDR | Capiago Intimiano, Como, Italy, Nov 29, 02:02 UTC",
+   "NAU US Navy, 5338.5 kHz USB via 0-30 MHz SDR, W2NAF, Spring Brook Township, Pennsylvania, Nov 28, 07:02 UTC",
+   "FT8 data, 160 m, 1840.0 kHz USB via N1NTE-1 - MA/CT Border USA, Nov 29, 02:02 UTC",
+   "Stalingrad clock, 6911.0 kHz AM via 0-30 MHz SDR, M9PSY-1, Dalgety Bay, Scotland, UK, Nov 28, 16:02 UTC",
+   "FT8 data, 20 m, 14074.0 kHz USB via DG3SDK | 0-30 MHz SDR | Esslingen, Germany, Nov 28, 12:02 UTC",
+   "NSS US Navy, 15957.5 kHz USB via 10-30MHz SDR, KD2OM | Victor, New York, Nov 28, 19:02 UTC",
+   "Cafe Mambo Ibiza Radio (Spain), internet radio, Nov 28, 23:02 UTC",
+   "Apollo Space Missions Collection Tv Audio - Keep Those Cards and Letters Coming (), archive, Nov 28, 05:02 UTC",
+   "Village Of The Small Houses [Reading",
+   "WSPR beacons, 40 m, 7038.6 kHz USB via 0-30 MHz SDR, EA8BFK, Fuerteventura, Canary Islands, Nov 29, 00:02 UTC",
+   "Historic Papers on the Causes of the Civil War (Eugenia Dunlap Potts, 2009), archive, 2009, Nov 28, 14:03 UTC",
+   "CBC Music Pacific (Canada), internet radio, Nov 28, 04:03 UTC",
+   "FUG French Navy FSK (F to Eu), 2063.8 kHz USB via PA7EY SDR | Almere, Netherlands, Nov 28, 05:02 UTC",
+   "WLW Cincinnati, OH (E to USA), 700.0 kHz AM via 0.3-30 MHz 8-Channel SDR, W7PUA | Adair Village, Oregon, USA, Nov 28, 19:02 UTC",
+   "Double Feature 1944-08-20 Andy Russell (1944), archive, 1944, Nov 28, 11:02 UTC",
+   "singen - stratozero, live microphone, Nov 28, 11:02 UTC",
+   "Guelma قالمة (Algeria), internet radio, Nov 28, 04:03 UTC",
+   "774 ABC Melbourne (Victoria, Australia), internet radio, Nov 28, 09:03 UTC",
+   "China Radio Int. (EO to Eu), 7265.0 kHz AM via Milano Sdr, Nov 28, 20:02 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via KiwiSDR Siekierki Wielkie – K180WLA Loop, Nov 28, 05:01 UTC",
+   "Refreshment Club 1936-11-23 La Bomba (1936), archive, 1936, Nov 28, 14:03 UTC",
+   "Beach Camp at Sunset Bay hydrophone (the Salish Sea), live hydrophone, Nov 28, 23:03 UTC",
+   "dr p5 sjælland (Zeeland, Denmark), internet radio, Nov 28, 19:02 UTC",
+   "Radio Kledu (Mali), internet radio, Nov 29, 01:02 UTC",
+   "amsterdam - hydrophile 1, live microphone, Nov 28, 13:03 UTC",
+   "ogg/vorbis stream, live microphone, Nov 28, 10:03 UTC",
+   "yamanakako from Fuji Iyashinomori Woodland Study Center, The University of Tokyo Forests (Yamanakako, Yamanashi) (tokyo, Japan), internet radio, Nov 29, 02:04 UTC",
+   "FT4 data, 20 m, 14080.0 kHz USB via WRHNET Kiwi SDR 0-30 MHz | West Yorkshire, Nov 28, 14:02 UTC",
+   "China Radio Int. (J to FE), 7325.0 kHz AM via ███ 0-30 MHz SDR #4, VK5PH, Ironstone Range, South Australia ███, Nov 28, 13:01 UTC",
+   "la conquista del pan (Argentina), internet radio, Nov 28, 11:03 UTC",
+   "FUO French Navy USB/FSK (F to Eu), 3942.0 kHz USB via Kernow - G8JNJ - 10KHz-30MHz SDR - Cornwall - South West UK, Nov 28, 19:01 UTC",
+   "Radio Marti (S to CUB), 15160.0 kHz AM via VE6JY | Lamont, ALberta, Nov 28, 22:03 UTC",
+   "Iceland Radio C (E to NAO), 13306.0 kHz USB via 0 - 30 MHz SDR | 🇮🇪 🇮🇪 🇮🇪 🇮🇪 URL: http://rx3.radio101.de 🇮🇪 🇮🇪 🇮🇪 🇮🇪 Glenbeigh, Kerry / Ireland, Nov 29, 03:02 UTC"
+  ],
+  "heard_total": 43
  }
 ]

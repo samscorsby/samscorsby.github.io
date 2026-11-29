@@ -1,3 +1,2 @@
-### the doodah's echo
-
-scorsby, a living giggle, bet a sunbeam he’d name the day’s 'doodah.' he hid his joy-gem beneath a willow, proclaiming, 'here it is!' reverend thimblewick, rustling within, moved it, leaving, 'here it is not.' scorsby, beaming, asked the tree. the willow, via thimblewick, boomed, 'rrombo dombo di di dai! the truest doodah is always the next, smile-spark!' scorsby’s heart echoed joy, understanding completely.
+### the glint-purse and the glong-speak
+scorsby, a smile-blur, found a food-purse from a wind-sprite. barnaby, all angles, snatched it! *rrombo dombo di di dai!* next gift? cudgel-clouds. barnaby, hog-drunk in his sty, asked his sow, "36 buttons, love?" clouds descended. scorsby, eyes bulging with pure joy, chirped, "just aiming where to toss the whole glong-speak mess!" barnaby returned the purse, a well-kneaded smile emerging.

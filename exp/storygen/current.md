@@ -1,2 +1,2 @@
-### the glint-purse and the glong-speak
-scorsby, a smile-blur, found a food-purse from a wind-sprite. barnaby, all angles, snatched it! *rrombo dombo di di dai!* next gift? cudgel-clouds. barnaby, hog-drunk in his sty, asked his sow, "36 buttons, love?" clouds descended. scorsby, eyes bulging with pure joy, chirped, "just aiming where to toss the whole glong-speak mess!" barnaby returned the purse, a well-kneaded smile emerging.
+### the smile-spun shelter
+hector huffed at scorsby's quip. her glong-speak smile, pure *rrombo dombo di di dai!*, unknotted his brow. meanwhile, the ox built its winter house; others scoffed. soon, all huddled warm inside, *glim-glam grung!*. the rooster, winning the town race deceptively, found them all sharing the mud-patch glee.

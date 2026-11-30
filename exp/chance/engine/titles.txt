@@ -311,3 +311,11 @@ ISA032 Those Co Mayo Sort 45
 6. Morley ABhone
 7. ogg Bambara (t*((t>>8)&(t>>8)))-(t>>2) (t*(52&(t>>2)))|(t>>9)
 8. 1/2237 Argentina
+
+ISA033 Freoozi Massachusetts Signed
+1. MPL Freeze SP
+2. Skboozi Brazil 87.9 Shuffle Lowpass 90s
+3. a->ca 7508.9 WSPR Marker Dedio Lowpass
+4. Rule 102
+5. 2018 80s Massachusetts Freeze Stutter PSK31
+6. Bitcrush signed 24-bit Studies

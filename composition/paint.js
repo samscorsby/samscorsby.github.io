@@ -2074,7 +2074,7 @@ function open(opts) {
       ['Flip Horizontal', () => flipSel(true)], ['Flip Vertical', () => flipSel(false)], ['Rotate 90°', rotateSel], ['Invert Selection', invertSel, null, () => !sel], '-',
       ['Layers…', openLayers], ['Brush & Eraser Shape…', brushDialog], ['Edit Pattern…', () => patternDialog(patIdx)], ['Stickers…', () => { setTool('stamp'); tray.classList.add('on'); }]]],
     ['Text', [   // the font, its size and its style: each a menu of its own inside this one (beside it, the one you have)
-      ['Font', FONTS.map(([n], i) => fontOffered(i) && [n, () => { font = i; warmFont(); refreshMenus(); }, null, null, () => font === i]).filter(Boolean), FONTS[font][0]],
+      ['Font', FONTS.map(([n], i) => fontOffered(i) && [n, () => { font = i; warmFont(); refreshMenus(); }, null, null, () => font === i, FONTS[i][1]]).filter(Boolean), FONTS[font][0]],
       ['Size', [...[...new Set([...SIZES, fontPx])].sort((a, b) => a - b).map((s) => [String(s), () => { fontPx = s; refreshMenus(); }, null, null, () => fontPx === s]), '-', ['Other…', sizeDialog]], String(fontPx)],
       ['Style', [['Bold', () => { styleBold = !styleBold; refreshMenus(); }, null, null, () => styleBold], ['Italic', () => { styleItalic = !styleItalic; refreshMenus(); }, null, null, () => styleItalic],
         ['Outline', () => { styleOutline = !styleOutline; refreshMenus(); }, null, null, () => styleOutline]], [styleBold && 'Bold', styleItalic && 'Italic', styleOutline && 'Outline'].filter(Boolean).join(', ') || 'Plain'],
@@ -2096,7 +2096,7 @@ function open(opts) {
     openMenu = mi; const def = menuDefs()[mi]; mEls[mi].classList.add('open'); const mm = el('div', 'menu');
     const fill = (box, items, top) => items.forEach((it) => {
       if (it === '-') { box.appendChild(el('div', 'sep')); return; }
-      const [label, fn, key, dis, chk] = it;
+      const [label, fn, key, dis, chk, face] = it;   // (face: a font to write its name in)
       if (Array.isArray(fn)) {   // a menu inside this one: opens beside it on hover (or a tap)
         const row = el('div', 'hassub', `<span>${ui(label)}</span><span class="k">${ui(key || '')} ▸</span>`);
         const open = () => {
@@ -2107,7 +2107,7 @@ function open(opts) {
         row.addEventListener('pointerenter', open); row.addEventListener('pointerdown', (e) => { e.stopPropagation(); open(); });
         box.appendChild(row); return;
       }
-      const row = el('div', (dis && dis() ? 'dis ' : '') + (chk && chk() ? 'ck' : ''), `<span>${ui(label)}</span><span class="k">${keyCaps(key || '')}</span>`);
+      const row = el('div', (dis && dis() ? 'dis ' : '') + (chk && chk() ? 'ck' : ''), `<span>${ui(label)}</span><span class="k">${keyCaps(key || '')}</span>`); if (face) row.firstChild.style.fontFamily = face;
       row.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (dis && dis()) return; closeMenus(); openMenu = null; fn(); });
       if (top) row.addEventListener('pointerenter', () => { box.querySelectorAll(':scope > .menu').forEach(x => x.remove()); box.querySelectorAll(':scope > .hassub.on').forEach(x => x.classList.remove('on')); });
       box.appendChild(row);
@@ -3034,7 +3034,6 @@ function open(opts) {
     };
     const moveTo = (f, q) => { if (Math.hypot(q.x - f.pos.x, q.y - f.pos.y) > 0.3) f.head = Math.atan2(q.y - f.pos.y, q.x - f.pos.x) * 180 / Math.PI + 90; f.pos = q; };
     const startle = (t) => { for (const f of flies) leave(f, t, true); stay0 = t; nextAt = t + rr(20000, 40000) * pace; };
-    stage.addEventListener('pointerdown', () => { if (flies.length) startle(now()); else stay0 = now(); }, true);   // (a touch on the page startles them)
     const step = (t) => {
       if (destroyed) { layer.remove(); return; }
       requestAnimationFrame(step);
@@ -3044,6 +3043,7 @@ function open(opts) {
         if (flies.filter(f => f.st !== 'out').length < room(t)) arrive(t);
         nextAt = t + rr(50000, 130000) * pace / (1 + stayed(t) / 40000);   // (the longer you stay, the sooner the next)
       }
+      if (hover) { const me = img2scr(hover.fx, hover.fy); for (const f of flies) if (f.st === 'sit' && Math.hypot(me.x - f.pos.x, me.y - f.pos.y) < 30) leave(f, t, true); }   // (your pointer coming near one: off it goes)
       if (remote.size) for (const f of flies) if (f.st === 'sit') for (const [, rc] of remote) {   // (someone else's cursor coming near: it flies off)
         const q = img2scr(rc.x, rc.y); if (Math.hypot(q.x - f.pos.x, q.y - f.pos.y) < 34) { leave(f, t, true); break; }
       }

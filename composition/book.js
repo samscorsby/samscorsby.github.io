@@ -1401,6 +1401,10 @@ function notebookSpreads(files) {
 async function onlineSpreads(list) {   // the book's spreads, as the hearth lists them (scorsby's: its scans, by number)
   let files = [];
   if (!BOOK) { try { files = await (await fetch(filesGet(`${DIR}/manifest.json`), { cache: 'no-store' })).json(); } catch (e) {} }
+  if (!BOOK) try {   // (each page picture by its fingerprint: kept by the browser till it changes, never asked about again)
+    const h = await (await fetch(filesGet(`${DIR}/hashes.json`), { cache: 'no-store' })).json();
+    for (const [n, v] of Object.entries(h || {})) if (!fileVer.has(DIR + '/' + n)) fileVer.set(DIR + '/' + n, v);
+  } catch (e) {}
   return list.map((key) => {
     const sp = !BOOK && notebookSpreads(files).find(s => s.key === key);
     return sp || { key, kind: 'new', left: null, right: null, overlay: null };

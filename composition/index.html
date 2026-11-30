@@ -129,6 +129,27 @@
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     border-radius: 0 2.3% 2.3% 0 / 0 1.75% 1.75% 0; overflow: hidden;
   }
+  /* the text tool's fonts, with the book (each under its own licence, beside it in fonts/): loaded only when someone picks one */
+  @font-face { font-family: "DejaVu Sans"; src: url("fonts/DejaVuSans.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+  @font-face { font-family: "DejaVu Sans"; src: url("fonts/DejaVuSans-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+  @font-face { font-family: "DejaVu Sans"; src: url("fonts/DejaVuSans-Oblique.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+  @font-face { font-family: "DejaVu Sans"; src: url("fonts/DejaVuSans-BoldOblique.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: block; }
+  @font-face { font-family: "Gelasio"; src: url("fonts/Gelasio.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: block; }
+  @font-face { font-family: "Gelasio"; src: url("fonts/Gelasio-Italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: block; }
+  @font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+  @font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+  @font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+  @font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: block; }
+  @font-face { font-family: "Permanent Marker"; src: url("fonts/PermanentMarker-Regular.woff2") format("woff2"); font-display: block; }
+  @font-face { font-family: "Archivo Black"; src: url("fonts/ArchivoBlack-Regular.woff2") format("woff2"); font-display: block; }
+  @font-face { font-family: "Comic Neue"; src: url("fonts/ComicNeue-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+  @font-face { font-family: "Comic Neue"; src: url("fonts/ComicNeue-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+  @font-face { font-family: "Comic Neue"; src: url("fonts/ComicNeue-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+  @font-face { font-family: "Comic Neue"; src: url("fonts/ComicNeue-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: block; }
+  @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+  @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+  @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
+  @font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: block; }
   @font-face { font-family: "Caveat"; src: url("fonts/Caveat.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }   /* SIL Open Font License: fonts/Caveat-OFL.txt */
   .nb-front { background: url("cover-front-blank.webp") no-repeat; background-size: 100% 100%; }
   .nb-front::after { /* a little sheen so it reads as card */
@@ -335,7 +356,7 @@
 </div>
 
 <script>   // (the editor, then the book. testing here or on the network at home: always the newest; elsewhere, this edition's own copy)
-  (() => { const v = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) ? Date.now() : 'bb535fa595';
+  (() => { const v = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) ? Date.now() : '343067a221';
     for (const f of ['paint.js', 'book.js']) document.write(`<script src="./${f}?v=${v}"><\/script>`); })();
 </script>
 </body>

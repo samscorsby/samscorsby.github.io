@@ -651,10 +651,16 @@ const BSHAPES = [['o', 3, 3], ['o', 6, 6], ['o', 10, 10], ['o', 18, 18], ['o', 3
   ['s', 4, 4], ['s', 10, 10], ['s', 20, 20], ['s', 36, 36], ['s', 24, 4], ['s', 4, 24],
   ['/', 22, 22], ['\\', 22, 22], ['s', 40, 6], ['s', 6, 40], ['/', 12, 12], ['\\', 12, 12]].map(([t, w, h]) => mkShape(t, k(w), k(h)));
 
-const FONTS = [['Sans', 'Verdana, Geneva, "DejaVu Sans", sans-serif'], ['Serif', 'Georgia, "Times New Roman", "DejaVu Serif", serif'], ['Typewriter', '"Courier New", Courier, "DejaVu Sans Mono", monospace'],
-  ['Marker', '"Marker Felt", "Segoe Print", "Bradley Hand", cursive'], ['Chunky', '"Arial Black", Gadget, sans-serif'], ['Comic Sans', '"Comic Sans MS", "Comic Sans", "Chalkboard SE", Chalkboard, "Comic Neue", cursive'],   // (iPhones have no Comic Sans: Chalkboard, its cousin)
-  // installed on this computer (text is baked into the page pixels, so readers don't need them)
-  ['Scheme', 'Scheme, "Segoe UI", sans-serif'], ['IBM Plex Mono', '"IBM Plex Mono", Consolas, monospace'], ['Attic', 'Attic, Georgia, serif']];
+// the text tool's fonts. each comes with the book (fonts/, under its own open licence), so it's the same on every device;
+// the last part, where there is one, is a font that can't come with it (its licence): offered only where it's installed
+const FONTS = [['Sans', '"DejaVu Sans", Verdana, sans-serif'], ['Serif', 'Gelasio, Georgia, serif'], ['Typewriter', '"Courier Prime", "Courier New", monospace'],
+  ['Marker', '"Permanent Marker", "Marker Felt", cursive'], ['Chunky', '"Archivo Black", "Arial Black", sans-serif'], ['Comic', '"Comic Neue", "Comic Sans MS", cursive'],
+  ['Scheme', 'Scheme, "Scheme Rg", sans-serif', 'Scheme'], ['IBM Plex Mono', '"IBM Plex Mono", monospace'], ['Attic', 'Attic, Georgia, serif', 'Attic']];
+const fontHere = (() => {   // a font only this device has: is it here? (its letters come out a different width from the fallbacks')
+  const seen = new Map(), c = document.createElement('canvas').getContext('2d'), w = (f) => { c.font = '40px ' + f; return c.measureText('mmmmwwwwlliiQQ@@0123 abc').width; };
+  return (fam) => { if (!seen.has(fam)) seen.set(fam, w(`"${fam}", monospace`) !== w('monospace') || w(`"${fam}", serif`) !== w('serif')); return seen.get(fam); };
+})();
+const fontOffered = (i) => !FONTS[i][2] || fontHere(FONTS[i][2]);
 const SIZES = [12, 14, 18, 24, 30, 36, 48, 60, 72, 96, 120];   // shown as-is in the Size menu, drawn at K times (Other… for any from 6 to 999)
 
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -1698,6 +1704,7 @@ function open(opts) {
   let fmC = null;
   function fontMetrics(fnt, size) { const c = fmC || (fmC = document.createElement('canvas').getContext('2d')); c.font = fnt; const m = c.measureText('Hgjy'), h = c.measureText('H'); return { asc: m.fontBoundingBoxAscent || m.actualBoundingBoxAscent || size * 0.8, desc: m.fontBoundingBoxDescent || m.actualBoundingBoxDescent || size * 0.22, cap: h.actualBoundingBoxAscent || size * 0.7 }; }
   const textFont = (size) => `${styleItalic ? 'italic ' : ''}${styleBold ? 'bold ' : ''}${size}px ${FONTS[font][1]}`;
+  const warmFont = () => { try { if (document.fonts) document.fonts.load(textFont(40)).catch(() => {}); } catch (e) {} };   // (the book's own fonts load when they're picked)
   function baselineNear(y) {   // where you tapped: the space between two rules nearest it; the baseline puts the letters in its middle
     const size = fontPx * K, j = Math.max(0, Math.round((y + RULE / 2 - (PAPER_FIRST * H - k(2) / 2)) / RULE));
     return ruleAt(j) - RULE / 2 + fontMetrics(textFont(size), size).cap / 2;
@@ -1785,9 +1792,13 @@ function open(opts) {
   function closeText(cancel) {
     if (!txtEl) return; const { ta, p, onRules } = txtEl; txtEl = null; const v = ta.value; ta.remove();
     if (cancel || !v.trim()) return;
-    const b = renderTextBitmap(v);
-    if (b.base !== undefined && onRules) newFloat(Math.round(p.fx), Math.round(baselineNear(p.fy) - b.base), b.w, b.h, b.data, b.mask);   // (its first line on the rule)
-    else newFloat(Math.round(p.fx), Math.round(p.fy), b.w, b.h, b.data, b.mask);
+    const place = () => {
+      const b = renderTextBitmap(v);
+      if (b.base !== undefined && onRules) newFloat(Math.round(p.fx), Math.round(baselineNear(p.fy) - b.base), b.w, b.h, b.data, b.mask);   // (its first line on the rule)
+      else newFloat(Math.round(p.fx), Math.round(p.fy), b.w, b.h, b.data, b.mask);
+    };
+    const fnt = textFont(Math.round(fontPx * K));   // (its font not here yet: written once it is, never in a stand-in)
+    if (document.fonts && !document.fonts.check(fnt)) document.fonts.load(fnt).then(place, place); else place();
   }
 
   /* ---------- tools UI ---------- */
@@ -2063,7 +2074,7 @@ function open(opts) {
       ['Flip Horizontal', () => flipSel(true)], ['Flip Vertical', () => flipSel(false)], ['Rotate 90°', rotateSel], ['Invert Selection', invertSel, null, () => !sel], '-',
       ['Layers…', openLayers], ['Brush & Eraser Shape…', brushDialog], ['Edit Pattern…', () => patternDialog(patIdx)], ['Stickers…', () => { setTool('stamp'); tray.classList.add('on'); }]]],
     ['Text', [   // the font, its size and its style: each a menu of its own inside this one (beside it, the one you have)
-      ['Font', FONTS.map(([n], i) => [n, () => { font = i; refreshMenus(); }, null, null, () => font === i]), FONTS[font][0]],
+      ['Font', FONTS.map(([n], i) => fontOffered(i) && [n, () => { font = i; warmFont(); refreshMenus(); }, null, null, () => font === i]).filter(Boolean), FONTS[font][0]],
       ['Size', [...[...new Set([...SIZES, fontPx])].sort((a, b) => a - b).map((s) => [String(s), () => { fontPx = s; refreshMenus(); }, null, null, () => fontPx === s]), '-', ['Other…', sizeDialog]], String(fontPx)],
       ['Style', [['Bold', () => { styleBold = !styleBold; refreshMenus(); }, null, null, () => styleBold], ['Italic', () => { styleItalic = !styleItalic; refreshMenus(); }, null, null, () => styleItalic],
         ['Outline', () => { styleOutline = !styleOutline; refreshMenus(); }, null, null, () => styleOutline]], [styleBold && 'Bold', styleItalic && 'Italic', styleOutline && 'Outline'].filter(Boolean).join(', ') || 'Plain'],
@@ -2306,7 +2317,7 @@ function open(opts) {
     const build = (m) => {
       m.replaceChildren(); m.classList.add('ptext');
       const head = (t) => { const h = el('div', 'phead'); h.textContent = t; m.appendChild(h); };
-      head('font'); FONTS.forEach(([n, fam], i) => { const r0 = el('div', 'prow' + (font === i ? ' ck' : '')); r0.textContent = n; r0.style.fontFamily = fam; r0.addEventListener('pointerup', (e) => { e.stopPropagation(); font = i; build(m); }); m.appendChild(r0); });
+      head('font'); FONTS.forEach(([n, fam], i) => { if (!fontOffered(i)) return; const r0 = el('div', 'prow' + (font === i ? ' ck' : '')); r0.textContent = n; r0.style.fontFamily = fam; r0.addEventListener('pointerup', (e) => { e.stopPropagation(); font = i; warmFont(); build(m); }); m.appendChild(r0); });
       head('size'); const sz = el('div', 'psizes');
       [...new Set([...SIZES, fontPx])].sort((a, b) => a - b).forEach((v) => { const b = el('button', 'psz' + (v === fontPx ? ' on' : '')); b.textContent = v; b.addEventListener('pointerup', (e) => { e.stopPropagation(); fontPx = v; build(m); }); sz.appendChild(b); });
       const other = el('button', 'psz'); other.textContent = 'other…'; other.addEventListener('pointerup', (e) => { e.stopPropagation(); closePop(); sizeDialog(); }); sz.appendChild(other); m.appendChild(sz);

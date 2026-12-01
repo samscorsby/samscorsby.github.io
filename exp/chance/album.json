@@ -1,77 +1,41 @@
 {
- "title": "ISA033 Freoozi Massachusetts Signed",
+ "title": "ISA034 Cambridgeshire Greece Czech",
  "artist": "ScorsBT4",
- "released": "2026-11-30",
+ "released": "2026-12-01",
  "about": "All computer programming is basically question asking, rather than choice making.",
  "about_by": "John Cage, 1985",
  "about_link": "https://www.youtube.com/watch?v=9GqHikJSQhQ",
  "credits": [
-  "created November 30, 2026, 04:02 UTC",
-  "Impermanence Series A · ISA033",
+  "created December 1, 2026, 04:03 UTC",
+  "Impermanence Series A · ISA034",
   "",
   "questions by Samuel John Scorsby",
   "",
-  "Over the course of a day, ScorsBT4 listened to the world, gathering 362 moments of radio: shortwave from receivers around the world, radio amateurs and broadcasters above shortwave, FM and internet stations, open microphones on rooftops, in gardens and in canals, hydrophones in the sea, the earth's own natural radio, and old recordings from the Internet Archive. It kept only what had something in it. In the spirit of John Cage's aleatoric compositional methods, particularly inspired by his piece \"Fontana Mix\", it threw the dice: which sounds belong together, which patterns of data to fuse them with (cellular automata, bytebeat formulas, number sequences, sorting algorithms), how long each song should be, and where it should go. 48 of those moments are in these songs. Nothing was chosen by hand.",
+  "Over the course of a day, ScorsBT4 listened to the world, gathering 363 moments of radio: shortwave from receivers around the world, radio amateurs and broadcasters above shortwave, FM and internet stations, open microphones on rooftops, in gardens and in canals, hydrophones in the sea, the earth's own natural radio, and old recordings from the Internet Archive. It kept only what had something in it. In the spirit of John Cage's aleatoric compositional methods, particularly inspired by his piece \"Fontana Mix\", it threw the dice: which sounds belong together, which patterns of data to fuse them with (cellular automata, bytebeat formulas, number sequences, sorting algorithms), how long each song should be, and where it should go. 14 of those moments are in these songs. Nothing was chosen by hand.",
   "",
-  "This album is impermanent. The broadcasts collected are gone. The recordings it gathered were thrown away once it was made. Tomorrow it will be replaced by another, which will never be heard again either. Each day the chance that it is the last grows: today's was 1 in 333, tomorrow's is 1 in 332. It exists for a day. Listen while it's here. More info on the project.",
+  "This album is impermanent. The broadcasts collected are gone. The recordings it gathered were thrown away once it was made. Tomorrow it will be replaced by another, which will never be heard again either. Each day the chance that it is the last grows: today's was 1 in 332, tomorrow's is 1 in 331. It exists for a day. Listen while it's here. More info on the project.",
   "",
   "open microphones: Locus Sonus Locustream (locusonus.org)",
-  "archive recordings: the Internet Archive (archive.org), openly licensed collections",
-  "above shortwave: OpenWebRX receivers kept by radio amateurs around the world (receiverbook.de)",
-  "hydrophones: Orcasound (orcasound.net), live from the Salish Sea, CC BY-NC-SA 4.0; songs 4, 6 use it and are shared under the same licence"
+  "above shortwave: OpenWebRX receivers kept by radio amateurs around the world (receiverbook.de)"
  ],
  "more": "https://scorsby.us/blog/2026-10-29_the_medium,_the_mirror,_and_the_music.html",
  "heard": [
-  "FT8 data, 30 m, 10136.0 kHz USB via 0-30 MHz Loop 95m , HB9EXC, Switzerland, Nov 30, 01:02 UTC",
-  "Trenton Volmet (E to NAm), 6754.0 kHz USB via K0LTO - Little Thompson Observatory - www.starkids.org | Berthoud, Colorado USA, Nov 29, 06:01 UTC",
-  "San Francisco Radio NP (E to NOc), 10048.0 kHz AM via 1.8-29.7 MHz SDR, W9XA | Batavia, IL, USA, Nov 30, 03:02 UTC",
-  "XSG Shanghai Radio (M to FE), 4259.0 kHz AM via 0-30 MHz DL0MZ DARC OV-MAINZ | JN49AV @ DF7PN, Nov 29, 07:01 UTC",
-  "MSF Time from NPL, 60.0 kHz AM via skip.land #3 | ScratchMoney's 0-30 MHz 8 Channel KiwiSDR (v2) | Full-wave 80m Skywire horizontal Loop. BEST Kiwi SNR in South USA @ night!, Nov 30, 01:02 UTC",
-  "2 m amateur, 144.5002 MHz NFM via OpenWebRX 1.websdr.jestok.com | SR4DON OLSZTYN/POLAND 70cm/2m/4m/6m/8m/10-15m, Nov 29, 19:03 UTC",
-  "chania - stream, live microphone, Nov 29, 18:04 UTC",
-  "Akaboozi 87.9 FM (Uganda), 87.9 MHz FM, Nov 29, 16:03 UTC",
-  "Party 97.1 (Elassona, Greece), 97.1 MHz FM, Nov 29, 15:02 UTC",
-  "Classique FM 106.5 FM (Argentina), 106.5 MHz FM, Nov 29, 17:02 UTC",
-  "Off The Sky - Studies Of Lifeform In Transit [apl014",
-  "Remember the music FM 96.6 (Valencia, Spain), 96.6 MHz FM, Nov 29, 23:02 UTC",
-  "Nova Brasil FM Brasília, DF (ZYC476, 97,5 MHz) (Distrito Federal, Brazil), 97.5 MHz FM, Nov 29, 10:02 UTC",
-  "泉州金門-大金廣播電台 (Taiwan, Republic Of China), internet radio, Nov 30, 01:03 UTC",
-  "Shannon Aeradio J (E to NAO), 3446.0 kHz USB via 0-30 MHz SDR, G8AOE | Yarm, NorthEast England, Nov 29, 16:02 UTC",
-  "Channel Marker S, 7508.9 kHz CW via 0-30 MHz SDR, OK1DEK, Sedlcany, Czech Republic, Nov 29, 19:01 UTC",
-  "Radio Delta Int. (E to Eu), 9900.0 kHz AM via 0-30 MHz SDR, SM0JZT #1 | Sweden, Nov 29, 13:02 UTC",
-  "R.Algiers Int. (A,F to NAf), 531.0 kHz AM via 0-30 MHz SDR | Cyprus, Nov 29, 05:01 UTC",
-  "WSPR beacons, 20 m, 14095.6 kHz USB via K1VL (4) Shrewsbury, Vermont, USA - 36+ receivers, Nov 30, 01:01 UTC",
-  "BABYLAND TURKEY (Türkiye), internet radio, Nov 29, 20:04 UTC",
-  "Adrian Juarez e Skylined - Split Series #7 ([frec044",
-  "Σκύλος 90 (Patra, Greece), internet radio, Nov 29, 12:02 UTC",
-  "LOS40 Chile (Santiago, Chile), internet radio, Nov 30, 00:03 UTC",
-  "San Francisco Radio CEP (E to EOc), 3413.0 kHz AM via Pop's Kiwi SDR, W. Central Florida USA 1A, Nov 30, 00:01 UTC",
-  "Solvalerio (El Deshollinador), archive, Nov 29, 07:03 UTC",
-  "Offshore Music Radio (The United Kingdom Of Great Britain And Northern Ireland), internet radio, Nov 29, 19:02 UTC",
-  "Ebenezer stereo 88.2 la Paz Cesar (la paz (robles), Colombia), 88.2 MHz FM, Nov 30, 03:03 UTC",
-  "Jump Blues - Caprice Radio (The Russian Federation), internet radio, Nov 30, 01:03 UTC",
-  "la triple a 97.2 fm (San Juan del Cesar, Colombia), 97.2 MHz FM, Nov 29, 11:03 UTC",
-  "Only 80s radio (The Netherlands), internet radio, Nov 30, 00:03 UTC",
-  "Bush Point hydrophone (the Salish Sea), live hydrophone, Nov 29, 23:04 UTC",
-  "AIR Akashvani Ext.Sce (UR to PAK), 1071.0 kHz AM via 0-30 MHz SDR, VN/SWL, Vietnam, Nov 29, 19:01 UTC",
-  "RFM (Portugal), internet radio, Nov 29, 22:02 UTC",
-  "PSK31, 20 m, 14070.0 kHz USB via K1VL (5) Shrewsbury, Vermont, USA - 36+ receivers, Nov 29, 20:02 UTC",
-  "FT8 data, 160 m, 1840.0 kHz USB via 0-30 MHz SDR, DK0TE, DHBW Ravensburg Campus Friedrichshafen, Germany, Nov 30, 03:02 UTC",
-  "Montagne FM (Auvergne-Rhône-Alpes, France), internet radio, Nov 29, 17:02 UTC",
-  "A11_T650_HR1L_CH23_19-39-20_04-09-20_-_2015-10-06_Recording.wav (john.l.stoll@nasa.gov, 2018), archive, 2018, Nov 29, 22:02 UTC",
-  "The Memories Station (Massachusetts, The United States Of America), internet radio, Nov 29, 17:02 UTC",
-  "Rose Bed On The Moon (PIRATE Tapes, 2020), archive, 2020, Nov 29, 15:03 UTC",
-  "radio SAW-Rock Classic (Sachsen-Anhalt, Germany), internet radio, Nov 29, 21:02 UTC",
-  "A Cavalcade of Kings Stephen (), archive, Nov 29, 06:04 UTC",
-  "stream - 083, live microphone, Nov 29, 16:03 UTC",
-  "RTHK Radio 4 (Hong Kong), internet radio, Nov 29, 13:03 UTC",
-  "london - stave hill, live microphone, Nov 29, 22:03 UTC",
-  "Marseille - frioul, live microphone, Nov 29, 22:03 UTC",
-  "The National Geographic Magazine Vol. 10 - 07. July 1899 (National Geographic Society, 2022), archive, 2022, Nov 29, 07:03 UTC",
-  "Australian Digital Radio Network - 1990s Alternative (MP3) (Sydney NSW, Australia), internet radio, Nov 29, 20:04 UTC",
-  "[doku03"
+  "WBCQ World's Last Chance (E to NAm), 9330.0 kHz AM via 0-30 MHz SDR, N9SAC/Naperville, IL, Nov 30, 11:01 UTC",
+  "Amore 87.5 (Chania, Greece), 87.5 MHz FM, Dec 1, 03:04 UTC",
+  "Radio Marti (S to CUB), 6030.0 kHz AM via K9MQ - Northwest Indiana / Chicagoland, Nov 30, 05:01 UTC",
+  "shortwave, 24845.0 kHz USB via OpenWebRX yo2mrs.dyndns.org:8073 | YO2MRS, Dec 1, 02:04 UTC",
+  "FT8 data, 12 m, 24915.0 kHz USB via Wessex KiWi V1 - G8JNJ - 0-30MHz - South West UK, Nov 30, 12:02 UTC",
+  "WSPR beacons, 40 m, 7038.6 kHz USB via 0-30 MHz SDR | Fordham, Cambridgeshire, UK, Dec 1, 00:02 UTC",
+  "ogg/vorbis stream, live microphone, Nov 30, 12:03 UTC",
+  "Digi G'Alessio n friends worldwide -   the Brown Book - REMIXED [phoke76",
+  "lancaster - ck-flor, live microphone, Nov 30, 14:03 UTC",
+  "ortler - end der welt ferner, live microphone, Nov 30, 06:03 UTC",
+  "Radio Shruti (Suriname), internet radio, Nov 30, 06:02 UTC",
+  "HRT Radio Sljeme (Croatia), internet radio, Nov 30, 09:04 UTC",
+  "Romaradio IAR (I to SEu), 2680.0 kHz AM via OK1XOM Nemojov 0-30 MHz SDR, Nov 30, 14:02 UTC",
+  "Sound of Hope (M to FE), 12500.0 kHz AM via 0-30 MHz SDR | Kyoto, Japan, Nov 30, 04:02 UTC"
  ],
- "heard_total": 48,
+ "heard_total": 14,
  "tags": [
   "chance",
   "radio",
@@ -82,84 +46,78 @@
  "tracks": [
   {
    "n": 1,
-   "title": "MPL Freeze SP",
-   "duration": 250.76,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/01.mp3"
+   "title": "Chania Greece Pattern Gate",
+   "duration": 101.92,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/01.mp3"
   },
   {
    "n": 2,
-   "title": "Skboozi Brazil 87.9 Shuffle Lowpass 90s",
-   "duration": 84.9,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/02.mp3"
+   "title": "Loop Cambridgeshire beacSPR Stutter",
+   "duration": 76.69,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/02.mp3"
   },
   {
    "n": 3,
-   "title": "a->ca 7508.9 WSPR Marker Dedio Lowpass",
-   "duration": 182.03,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/03.mp3"
+   "title": "Sample Hold",
+   "duration": 91.29,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/03.mp3"
   },
   {
    "n": 4,
-   "title": "Rule 102",
-   "duration": 538.37,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/04.mp3"
+   "title": "music Slruti Rule 149 HRT Rule Inverse",
+   "duration": 183.35,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/04.mp3"
   },
   {
    "n": 5,
-   "title": "2018 80s Massachusetts Freeze Stutter PSK31",
-   "duration": 401.69,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/05.mp3"
-  },
-  {
-   "n": 6,
-   "title": "Bitcrush signed 24-bit Studies",
-   "duration": 376.63,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/06.mp3"
+   "title": "Czech republic Granulate",
+   "duration": 62.72,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/05.mp3"
   }
  ],
- "cover": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/cover.jpg",
- "cover_small": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/cover_small.jpg",
- "banner": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/banner.jpg",
- "cover_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/cover.png",
- "cover_small_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/cover_small.png",
+ "cover": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/cover.jpg",
+ "cover_small": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/cover_small.jpg",
+ "banner": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/banner.jpg",
+ "cover_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/cover.png",
+ "cover_small_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/cover_small.png",
  "downloads": [
   {
    "format": "MP3",
    "note": "320 kbps",
-   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/SBT4-ISA033-2026-11-30-mp3.zip",
-   "bytes": 76368690
+   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/SBT4-ISA034-2026-12-01-mp3.zip",
+   "bytes": 23030167
   },
   {
    "format": "WAV",
    "note": "24-bit/48kHz",
-   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-11-30/SBT4-ISA033-2026-11-30-wav.zip",
-   "bytes": 530612079
+   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-01/SBT4-ISA034-2026-12-01-wav.zip",
+   "bytes": 150519695
   }
  ],
  "mood": {
-  "brightness": 0.273,
-  "energy": 0.829,
-  "noise": 0.102,
-  "motion": 0.081
+  "brightness": 0.0,
+  "energy": 1.0,
+  "noise": 0.425,
+  "motion": 0.111
  },
  "palette": [
-  "#9E18C1",
-  "#D929B3",
-  "#6926A4",
-  "#3B1845",
-  "#FAF5FB"
+  "#1B59B0",
+  "#3529CB",
+  "#277595",
+  "#16273F",
+  "#F6F8FA"
  ],
- "number": 33,
+ "number": 34,
  "series": "Impermanence Series A",
- "catalog": "ISA033",
- "day": "2026-11-30",
- "time_utc": "07:01",
- "made_utc": "2026-11-30T04:02+00:00",
- "listened_hours": 24,
- "odds": 333,
+ "catalog": "ISA034",
+ "day": "2026-12-01",
+ "time_utc": "07:00",
+ "made_utc": "2026-12-01T04:03+00:00",
+ "listened_hours": 23,
+ "odds": 332,
  "last": false,
  "pure": false,
- "seed": "60072567235000643",
- "generated_from": "album_2026-11-30_040244_fontana",
- "published": "2026-11-30T07:01:46"
+ "seed": "3014083257183199438",
+ "generated_from": "album_2026-12-01_040352_fontana",
+ "published": "2026-12-01T07:00:32"
 }

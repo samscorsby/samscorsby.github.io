@@ -3876,5 +3876,73 @@
    "[doku03"
   ],
   "heard_total": 48
+ },
+ {
+  "catalog": "ISA034",
+  "number": 34,
+  "title": "ISA034 Cambridgeshire Greece Czech",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-01",
+  "time_utc": "07:00",
+  "made_utc": "2026-12-01T04:03+00:00",
+  "listened_hours": 23,
+  "length": 515.97,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Chania Greece Pattern Gate",
+    "duration": 101.92
+   },
+   {
+    "n": 2,
+    "title": "Loop Cambridgeshire beacSPR Stutter",
+    "duration": 76.69
+   },
+   {
+    "n": 3,
+    "title": "Sample Hold",
+    "duration": 91.29
+   },
+   {
+    "n": 4,
+    "title": "music Slruti Rule 149 HRT Rule Inverse",
+    "duration": 183.35
+   },
+   {
+    "n": 5,
+    "title": "Czech republic Granulate",
+    "duration": 62.72
+   }
+  ],
+  "cover": "archive/covers/ISA034.jpg",
+  "cover_png": "archive/covers/ISA034.png",
+  "palette": [
+   "#1B59B0",
+   "#3529CB",
+   "#277595",
+   "#16273F",
+   "#F6F8FA"
+  ],
+  "seed": "3014083257183199438",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "WBCQ World's Last Chance (E to NAm), 9330.0 kHz AM via 0-30 MHz SDR, N9SAC/Naperville, IL, Nov 30, 11:01 UTC",
+   "Amore 87.5 (Chania, Greece), 87.5 MHz FM, Dec 1, 03:04 UTC",
+   "Radio Marti (S to CUB), 6030.0 kHz AM via K9MQ - Northwest Indiana / Chicagoland, Nov 30, 05:01 UTC",
+   "shortwave, 24845.0 kHz USB via OpenWebRX yo2mrs.dyndns.org:8073 | YO2MRS, Dec 1, 02:04 UTC",
+   "FT8 data, 12 m, 24915.0 kHz USB via Wessex KiWi V1 - G8JNJ - 0-30MHz - South West UK, Nov 30, 12:02 UTC",
+   "WSPR beacons, 40 m, 7038.6 kHz USB via 0-30 MHz SDR | Fordham, Cambridgeshire, UK, Dec 1, 00:02 UTC",
+   "ogg/vorbis stream, live microphone, Nov 30, 12:03 UTC",
+   "Digi G'Alessio n friends worldwide -   the Brown Book - REMIXED [phoke76",
+   "lancaster - ck-flor, live microphone, Nov 30, 14:03 UTC",
+   "ortler - end der welt ferner, live microphone, Nov 30, 06:03 UTC",
+   "Radio Shruti (Suriname), internet radio, Nov 30, 06:02 UTC",
+   "HRT Radio Sljeme (Croatia), internet radio, Nov 30, 09:04 UTC",
+   "Romaradio IAR (I to SEu), 2680.0 kHz AM via OK1XOM Nemojov 0-30 MHz SDR, Nov 30, 14:02 UTC",
+   "Sound of Hope (M to FE), 12500.0 kHz AM via 0-30 MHz SDR | Kyoto, Japan, Nov 30, 04:02 UTC"
+  ],
+  "heard_total": 14
  }
 ]

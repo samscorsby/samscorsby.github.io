@@ -319,3 +319,10 @@ ISA033 Freoozi Massachusetts Signed
 4. Rule 102
 5. 2018 80s Massachusetts Freeze Stutter PSK31
 6. Bitcrush signed 24-bit Studies
+
+ISA034 Cambridgeshire Greece Czech
+1. Chania Greece Pattern Gate
+2. Loop Cambridgeshire beacSPR Stutter
+3. Sample Hold
+4. music Slruti Rule 149 HRT Rule Inverse
+5. Czech republic Granulate

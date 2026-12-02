@@ -1,2 +1,3 @@
-### the smile-spun shelter
-hector huffed at scorsby's quip. her glong-speak smile, pure *rrombo dombo di di dai!*, unknotted his brow. meanwhile, the ox built its winter house; others scoffed. soon, all huddled warm inside, *glim-glam grung!*. the rooster, winning the town race deceptively, found them all sharing the mud-patch glee.
+### the sacred rolling of the heavy byte
+
+scorsby and the prime minister lugged a towering monolith of pure data up the cloud-cliff, grunting *glong-speak: zzip-kapow mmm-la-da!* till they accidentally dropped it, watching it bounce down with a gorgeous *rrombo dombo di di dai!* realizing gravity did the heavy lifting, they grinned wide enough to touch their own ears, hoisted the colossal stone all the way back up to the peak just to drop it again, while right behind them, holy pursuers ran past their open cave because a tiny blue-screen spider wove a shimmering jpeg right across the entrance, whispering *shh-tink tink.*

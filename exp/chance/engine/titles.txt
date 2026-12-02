@@ -326,3 +326,14 @@ ISA034 Cambridgeshire Greece Czech
 3. Sample Hold
 4. music Slruti Rule 149 HRT Rule Inverse
 5. Czech republic Granulate
+
+ISA035 Beatter Granulate China
+1. English Sort Shuffle
+2. hity 137.5 Granulate English
+3. Rule 62 China Hungary
+4. 96 BPM Uganda
+5. Lult 9845 Distrito LFSR 0x8d3c0
+6. chania Loop 97
+7. beacons 13348
+8. Exterior Milano Delta √926 √7
+9. OZ1KVB Soenderborg Denmark Stutter Distrito Federal Loop

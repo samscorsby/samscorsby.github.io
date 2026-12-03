@@ -2,7 +2,7 @@ dec 3
 
 # world-class super-copy
 
-[![Magnet](/images/supercopy2.png)]()
+[![Magnet](/images/supercopy3.png)]()
 
 激安ブランド、
 

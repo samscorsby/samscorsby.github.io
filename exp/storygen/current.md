@@ -1,3 +1,3 @@
-### the sacred rolling of the heavy byte
+### the thunder-mower’s boiling bath
 
-scorsby and the prime minister lugged a towering monolith of pure data up the cloud-cliff, grunting *glong-speak: zzip-kapow mmm-la-da!* till they accidentally dropped it, watching it bounce down with a gorgeous *rrombo dombo di di dai!* realizing gravity did the heavy lifting, they grinned wide enough to touch their own ears, hoisted the colossal stone all the way back up to the peak just to drop it again, while right behind them, holy pursuers ran past their open cave because a tiny blue-screen spider wove a shimmering jpeg right across the entrance, whispering *shh-tink tink.*
+rrombo dombo di di dai! cried scorsby, grinning ninety miles wide as lightning deleted his neighbor, an ogre who thought clouds were just heavy wagons. mid-grin, a random gun-pop dropped a grouse onto a bear, inspiring scorsby to fetch a midwife by drowning her, boiling the newborn, and curing everything with pure, elastic joy.

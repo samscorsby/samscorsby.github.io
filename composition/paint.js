@@ -720,6 +720,9 @@ function open(opts) {
   const pageAt = () => Math.max(0, Math.min(upper.length, baseMeta.at || 0));
   const allLayers = () => { const k = pageAt(); return [...upper.slice(0, k), pageLayer, ...upper.slice(k)]; };
   const OWNER = opts.owner !== false, MAX_LAYERS = 6;   // (layers besides the page)
+  // online, nobody but the owner erases a big piece of other people's drawing in one go (delete, cut, moving it away, filling
+  // with nothing, a huge eraser): about a tenth of a page at most. their own drawing, as much as they like. (the hearth says the same)
+  const ERASE_CAP = Math.round(PW * H * 0.1), ERASE_WHY = 'that’s a lot of other people’s drawing to erase at once. try a smaller bit.';
   // a visitor's hiding is their own: kept in this browser, it changes nothing for anyone else
   let myView = {}; try { myView = JSON.parse(localStorage.getItem('composition-my-view') || '{}'); } catch (e) {}
   const viewKey = (L) => (opts.bookId || 'scorsby') + ':' + L.id;
@@ -882,7 +885,21 @@ function open(opts) {
     if (!ebb) { if (wet) opts.onWet(null); return; }   // (nothing came of it: everyone's wet ink of it dries away)
     const x = ebb.x0, y = ebb.y0, w = ebb.x1 - ebb.x0 + 1, h = ebb.y1 - ebb.y0 + 1;
     const before = new Uint8Array(w * h), after = new Uint8Array(w * h);
-    for (let j = 0; j < h; j++) { const r = (y + j) * W + x; before.set(committed.subarray(r, r + w), j * w); after.set(px.subarray(r, r + w), j * w); committed.set(px.subarray(r, r + w), r); }
+    for (let j = 0; j < h; j++) { const r = (y + j) * W + x; before.set(committed.subarray(r, r + w), j * w); after.set(px.subarray(r, r + w), j * w); }
+    const L0 = curLayer(), track = opts.online && !L0.base;
+    if (track && !OWNER) {   // too much of other people's drawing gone at once: it's put back as it was
+      const mine = L0.mine; let gone = 0;
+      for (let j = 0; j < h; j++) for (let i = 0, p = (y + j) * W + x, k = j * w; i < w; i++, p++, k++) if (before[k] !== CLEAR && after[k] === CLEAR && !(mine && (mine[p >> 3] & (1 << (p & 7))))) gone++;
+      if (gone > ERASE_CAP) {
+        for (let j = 0; j < h; j++) { const r = (y + j) * W + x; px.set(committed.subarray(r, r + w), r); }
+        dirtyRect(x, y, w, h); flush(); ebb = null; if (wet) opts.onWet(null); showToast(ERASE_WHY); return;
+      }
+    }
+    for (let j = 0; j < h; j++) { const r = (y + j) * W + x; committed.set(px.subarray(r, r + w), r); }
+    if (track) {   // (what you've drawn here yourself: yours to erase, however much)
+      const mine = L0.mine || (L0.mine = new Uint8Array((W * H + 7) >> 3));
+      for (let j = 0; j < h; j++) for (let i = 0, p = (y + j) * W + x, k = j * w; i < w; i++, p++, k++) if (after[k] !== before[k] && after[k] !== CLEAR) mine[p >> 3] |= 1 << (p & 7);
+    }
     undoS.push({ x, y, w, h, before, after, L: curLayer() });
     if (opts.onStroke) { const vals = new Uint8Array(w * h); let any = false; for (let k = 0; k < vals.length; k++) { if (after[k] !== before[k]) { vals[k] = after[k]; any = true; } else vals[k] = SAME; } if (any) opts.onStroke({ layer: layerKey(curLayer()), x, y, w, h, vals }); else if (wet) opts.onWet(null); }
     let bytes = undoS.reduce((t, r) => t + r.before.length * 2, 0);

@@ -275,6 +275,7 @@ export const IMAGE_URLS = [
   "/images/sm64_light_sm.png",
   "/images/sm64_void.png",
   "/images/supercopy.png",
+  "/images/supercopy2.png",
   "/images/surfing_cinematic.png",
   "/images/surfing_cinematic.webp",
   "/images/tree1.png",

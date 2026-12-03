@@ -2,7 +2,7 @@ dec 3
 
 # world-class super-copy
 
-[![Magnet](/images/supercopy.png)](https://www.youtube.com/watch?v=yfku-7KgQg8)
+[![Magnet](/images/supercopy2.png)]()
 
 激安ブランド、
 

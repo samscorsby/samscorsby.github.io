@@ -4053,5 +4053,128 @@
    "FT8 data, 40 m, 7074.0 kHz USB via 0-30 MHz KIWI SDR RECIVER | OZ1KVB Soenderborg Denmark, Dec 1, 18:02 UTC"
   ],
   "heard_total": 35
+ },
+ {
+  "catalog": "ISA036",
+  "number": 36,
+  "title": "ISA036 Pty.py Fibonacci Loop",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-03",
+  "time_utc": "07:00",
+  "made_utc": "2026-12-03T04:02+00:00",
+  "listened_hours": 24,
+  "length": 2229.56,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "shortwave pty.py Waimea",
+    "duration": 60.44
+   },
+   {
+    "n": 2,
+    "title": "27094.9 Spanish datAR Shuffle",
+    "duration": 201.63
+   },
+   {
+    "n": 3,
+    "title": "Freeze usti 1bit wonder",
+    "duration": 435.36
+   },
+   {
+    "n": 4,
+    "title": "Fibonacci word DF",
+    "duration": 86.4
+   },
+   {
+    "n": 5,
+    "title": "Romanian Freeze Phase md",
+    "duration": 240.94
+   },
+   {
+    "n": 6,
+    "title": "Grenada 14074 grenada",
+    "duration": 357.6
+   },
+   {
+    "n": 7,
+    "title": "Loop Volmet USB",
+    "duration": 208.24
+   },
+   {
+    "n": 8,
+    "title": "Loop 95.5 AB Wiyadh",
+    "duration": 208.8
+   },
+   {
+    "n": 9,
+    "title": "German Big wicken Pattern Gate x0.35",
+    "duration": 430.15
+   }
+  ],
+  "cover": "archive/covers/ISA036.jpg",
+  "cover_png": "archive/covers/ISA036.png",
+  "palette": [
+   "#972CAE",
+   "#C43F98",
+   "#673596",
+   "#3B1A43",
+   "#F9F6FA"
+  ],
+  "seed": "3436305717190509506",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "FT8 data, 10 m, 28074.0 kHz USB via DL0WH | Weinheim, nr Heidelberg, Germany, Dec 2, 10:02 UTC",
+   "China Radio Int. (F to SEu), 13570.0 kHz AM via KiwiSDR (2) | JN68eg, Ampfing, Germany, Dec 2, 12:02 UTC",
+   "shortwave, 4338.7 kHz AM via OpenWebRX rx.oh6ac.net | OH6AC - Club Station - Lapua - Finland, Dec 2, 09:03 UTC",
+   "Radio Habana Cuba (S to CNA), 6000.0 kHz AM via 0-30 MHz SDR | Waimea, Hawaii, Dec 2, 13:03 UTC",
+   "China National Radio 1 (M to CHN), 7275.0 kHz AM via ##VK3JTM Active loop Ararat Vic Australia##, Dec 2, 21:02 UTC",
+   "China Radio Int. (E to EAf), 7205.0 kHz AM via 0-30 MHz SDR, I1cra/Iz1glg | Cassine, Italy, Dec 2, 21:02 UTC",
+   "Romaradio IAR (I to SEu), 2628.0 kHz AM via 0-30 MHz SDR | Whitstable, UK, Dec 2, 06:01 UTC",
+   "FT8 data, 30 m, 10136.0 kHz USB via iv3hzr-Bayer Muggia(Trieste)Antenna Wellbrook ALA1530 LN-Replica, Dec 2, 12:02 UTC",
+   "FT4 data, 40 m, 7047.5 kHz USB via MSARS HF KiwiSDR Burgess Hill, West Sussex, UK, Dec 3, 02:01 UTC",
+   "89.3 WKKC-FM (Illinois, The United States Of America), 89.3 MHz FM, Dec 2, 09:02 UTC",
+   "FT8 data, 30 m, 10136.0 kHz USB via 0-30 MHz SDR, VICTOR DELTA PARIS FRANCE, Dec 2, 06:01 UTC",
+   "US Air Force Messages (E to NAm), 15016.0 kHz AM via 0-30 MHz RHA, 48mb folded dipole | Korpilahti, Finland, Dec 3, 01:01 UTC",
+   "NAU US Navy, 16121.5 kHz USB via NA5B 0 - 30 MHz Washington DC Area USA, Dec 2, 15:02 UTC",
+   "FT8 data, 80 m, 3573.0 kHz USB via EI0CF Finbar O'Connor | Malin, County Donegal, Ireland, Dec 2, 22:02 UTC",
+   "China Radio Int. (HU to Eu), 15220.0 kHz AM via 0-30 MHz SDR @ DB0HX | Höxter, Germany, Dec 2, 10:01 UTC",
+   "FT8 data, 30 m, 10136.0 kHz USB via 0-30 MHz SDR, EA8-DF4UE, Fuerteventura, Canary Islands, Dec 2, 06:01 UTC",
+   "Atmósfera 96.5 (Guatemala), 96.5 MHz FM, Dec 3, 01:02 UTC",
+   "VMC Charleville QL (E to AUS), 8176.0 kHz USB via ███ 0-30 MHz SDR #2, VK5PH, Ironstone Range, South Australia ███, Dec 3, 03:02 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via KFS SW KiwiSDR | Half Moon Bay, California, Dec 2, 14:02 UTC",
+   "Romaradio IAR (I to SEu), 2642.0 kHz AM via G3SDR, 0-32 MHz Kiwi 8076. Weston-super-Mare. Parallel dipoles for 160m, 80m, 60m & 40m. 5/8th Vertical for 28MHz. Wellbrook Loop for VLF & MW 🖫, Dec 2, 07:01 UTC",
+   "shortwave, 27094.9 kHz USB via OpenWebRX hb9fbs.dyndns.org:8073 | HB9FBS, Dec 2, 18:04 UTC",
+   "ItalCable, 15000.0 kHz AM via F1UBL - JN08 near Paris - Yvelines - France - 0-30 MHz SDR, Dec 2, 11:02 UTC",
+   "WRMI Radio Miami Int. (E to LAm), 5800.0 kHz AM via ZS2JB - KiwiSDR | Gqeberha, South Africa, Dec 3, 02:02 UTC",
+   "stream - 083, live microphone, Dec 2, 14:03 UTC",
+   "Sezam FM (Uzbekistan, Uzbekistan), internet radio, Dec 2, 19:03 UTC",
+   "Snow White and the Seven Dwarfs (Jessie Braham White, 2015), archive, 2015, Dec 2, 15:05 UTC",
+   "no name, live microphone, Dec 2, 14:03 UTC",
+   "KUSG (Guam), internet radio, Dec 2, 13:03 UTC",
+   "Stalker - The Unsecret Stories of Lady M. [1bit 012",
+   "Morecambe - Bare Village, live microphone, Dec 2, 19:04 UTC",
+   "usti nad labem - duul, live microphone, Dec 2, 08:16 UTC",
+   "Radio Swiss Pop (AAC 192) (Switzerland), internet radio, Dec 2, 19:03 UTC",
+   "Twelve Stories and a Dream (H. G. Wells, 2016), archive, 2016, Dec 2, 21:04 UTC",
+   "Bram Stoker The Lair Of The White Worm (), archive, Dec 2, 21:04 UTC",
+   "WSPR beacons, 20 m, 14095.6 kHz USB via 3-30 MHz SDR, VK3CMZ, Victoria, Dec 2, 05:01 UTC",
+   "LOVE RADIO (Moldova, The Republic Of Moldova), internet radio, Dec 2, 21:03 UTC",
+   "COOP TIP Radio (Czechia), internet radio, Dec 2, 17:19 UTC",
+   "Radio MAX Correio FM 99.1 Souza - PB (Paraiba, Brazil), 99.1 MHz FM, Dec 2, 08:16 UTC",
+   "FT8 data, 20 m, 14074.0 kHz USB via LU1HCW-LW1HJP | ALPA CORRAL ARGENTINA, Dec 3, 03:02 UTC",
+   "Scorch Radio 101.1FM (Trinidad And Tobago), 101.1 MHz FM, Dec 2, 18:02 UTC",
+   "Shannon Volmet (E to Eu), 3413.0 kHz USB via 0-30 MHz SDR, HB9RLM | Zielebach Switzerland, Dec 3, 03:02 UTC",
+   "CHLB-FM \"Wild 95.5\" Lethbridge, AB (Alberta, Canada), 95.5 MHz FM, Dec 2, 07:02 UTC",
+   "El Bayadh البيض (Algeria), internet radio, Dec 2, 20:03 UTC",
+   "wicken_wicken_fen.mp3, live microphone, Dec 2, 14:03 UTC",
+   "lancaster - ck-flor, live microphone, Dec 2, 08:16 UTC",
+   "Big Blue at Pearl (the Maravines, 2011), archive, 2011, Dec 3, 03:03 UTC",
+   "chania - stream, live microphone, Dec 2, 20:03 UTC",
+   "Charthitz (Germany, Germany), internet radio, Dec 2, 06:04 UTC",
+   "Mindfuckers (REfugEEs From Beyond, 2023), archive, 2023, Dec 2, 11:03 UTC"
+  ],
+  "heard_total": 49
  }
 ]

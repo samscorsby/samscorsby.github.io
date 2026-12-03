@@ -1,19 +1,19 @@
 {
- "title": "ISA035 Beatter Granulate China",
+ "title": "ISA036 Pty.py Fibonacci Loop",
  "artist": "ScorsBT4",
- "released": "2026-12-02",
+ "released": "2026-12-03",
  "about": "All computer programming is basically question asking, rather than choice making.",
  "about_by": "John Cage, 1985",
  "about_link": "https://www.youtube.com/watch?v=9GqHikJSQhQ",
  "credits": [
-  "created December 2, 2026, 04:16 UTC",
-  "Impermanence Series A · ISA035",
+  "created December 3, 2026, 04:02 UTC",
+  "Impermanence Series A · ISA036",
   "",
   "questions by Samuel John Scorsby",
   "",
-  "Over the course of a day, ScorsBT4 listened to the world, gathering 364 moments of radio: shortwave from receivers around the world, radio amateurs and broadcasters above shortwave, FM and internet stations, open microphones on rooftops, in gardens and in canals, hydrophones in the sea, the earth's own natural radio, and old recordings from the Internet Archive. It kept only what had something in it. In the spirit of John Cage's aleatoric compositional methods, particularly inspired by his piece \"Fontana Mix\", it threw the dice: which sounds belong together, which patterns of data to fuse them with (cellular automata, bytebeat formulas, number sequences, sorting algorithms), how long each song should be, and where it should go. 35 of those moments are in these songs. Nothing was chosen by hand.",
+  "Over the course of a day, ScorsBT4 listened to the world, gathering 364 moments of radio: shortwave from receivers around the world, radio amateurs and broadcasters above shortwave, FM and internet stations, open microphones on rooftops, in gardens and in canals, hydrophones in the sea, the earth's own natural radio, and old recordings from the Internet Archive. It kept only what had something in it. In the spirit of John Cage's aleatoric compositional methods, particularly inspired by his piece \"Fontana Mix\", it threw the dice: which sounds belong together, which patterns of data to fuse them with (cellular automata, bytebeat formulas, number sequences, sorting algorithms), how long each song should be, and where it should go. 49 of those moments are in these songs. Nothing was chosen by hand.",
   "",
-  "This album is impermanent. The broadcasts collected are gone. The recordings it gathered were thrown away once it was made. Tomorrow it will be replaced by another, which will never be heard again either. Each day the chance that it is the last grows: today's was 1 in 331, tomorrow's is 1 in 330. It exists for a day. Listen while it's here. More info on the project.",
+  "This album is impermanent. The broadcasts collected are gone. The recordings it gathered were thrown away once it was made. Tomorrow it will be replaced by another, which will never be heard again either. Each day the chance that it is the last grows: today's was 1 in 330, tomorrow's is 1 in 329. It exists for a day. Listen while it's here. More info on the project.",
   "",
   "open microphones: Locus Sonus Locustream (locusonus.org)",
   "archive recordings: the Internet Archive (archive.org), openly licensed collections",
@@ -21,43 +21,57 @@
  ],
  "more": "https://scorsby.us/blog/2026-10-29_the_medium,_the_mirror,_and_the_music.html",
  "heard": [
-  "Joy hits channel (Uganda), internet radio, Dec 1, 22:04 UTC",
-  "La Pop’ulaire FLAC (France), internet radio, Dec 1, 19:03 UTC",
-  "Radio VanDobo (Italy), internet radio, Dec 1, 06:05 UTC",
-  "KY (Magdalena de Kino) - 90.7 FM - XHLDC-FM - Grupo Audiorama Comunicaciones - Magdalena de Kino, Sonora (Sonora, Mexico), 90.7 MHz FM, Dec 2, 00:03 UTC",
-  "weather satellites, 137.5062 MHz NFM via OpenWebRX websdr.golem.linux.it | GOLEM WebSDR, Dec 1, 18:04 UTC",
-  "Frekvence 1 - Youradio Československé hity (Czechia), internet radio, Dec 1, 12:04 UTC",
-  "ZIMMER091 - Lokodepo - Die Mikrofabrik (Lokodepo, 2012), archive, 2012, Dec 1, 08:04 UTC",
-  "Radio Maria Burundi (Burundi), internet radio, Dec 2, 03:16 UTC",
-  "City-radio 88.6 (Zagrebačka županija, Croatia), 88.6 MHz FM, Dec 1, 12:04 UTC",
-  "Seoul Muan HFDL (ID10), 6617.5 kHz USB via 0-30 MHz SDR, HA2NA - HA2QE (GRANTE Tower), Hungary, Dec 1, 13:02 UTC",
-  "FT4 data, 40 m, 7047.5 kHz USB via 0-30 MHz SDR, DL1BAJ | Hooksiel, Germany, Dec 1, 16:02 UTC",
-  "Lou Holtz Laugh Club Show 69 (), archive, Dec 1, 20:04 UTC",
-  "澳門電台 FM100.7 (Macao, SAR of China, Macao), 100.7 MHz FM, Dec 2, 03:16 UTC",
-  "radio.earth - Brno Lužánky, live microphone, Dec 1, 18:03 UTC",
-  "Sangeet Fm (Trinidad And Tobago), internet radio, Dec 2, 01:04 UTC",
-  "SunDance Radio (NL to Eu), 7215.0 kHz AM via 10 kHz-30 MHz SDR, SM2BYC, Sweden, Dec 2, 02:01 UTC",
-  "Родные Песни (Москва, The Russian Federation), internet radio, Dec 1, 06:04 UTC",
-  "Rádioweb Cult 22 (Distrito Federal, Brazil), internet radio, Dec 2, 00:03 UTC",
-  "Podravski Radio (Croatia), internet radio, Dec 2, 03:15 UTC",
-  "MWV New Life Station (R to EEu), 9845.0 kHz AM via 0 - 30 MHz SDR | 🇩🇪🇩🇪🇩🇪🇩🇪 URL: http://rx2.radio101.de 🇩🇪🇩🇪🇩🇪🇩🇪 Eschweiler (13km east of Aachen, Germany), Dec 1, 19:02 UTC",
-  "chania - stream, live microphone, Dec 1, 07:04 UTC",
-  "Diamond Dramas 1935-04-29 The Diamond Medallion (1935), archive, 1935, Dec 2, 03:16 UTC",
-  "WSPR beacons, 20 m, 14095.6 kHz USB via 0-30 MHz SDR | Amherst, NH USA, Dec 1, 23:02 UTC",
-  "FT8 data, 20 m, 14074.0 kHz USB via VK2GGC SDR2: 0-30MHz T2FD DIPOLE - HUNTER VALLEY NSW AUSTRALIA, Dec 1, 13:02 UTC",
-  "San Francisco R. LDOC (E to Oc), 13348.0 kHz USB via ███ 0-30 MHz SDR #2, VK5PH, Ironstone Range, South Australia ███, Dec 1, 16:02 UTC",
-  "radio.earth - kozmic, live microphone, Dec 1, 19:04 UTC",
-  "NWTWO0236-The Miha Artnak (The Miha Artnak, 2013), archive, 2013, Dec 1, 17:03 UTC",
-  "FT8 data, 40 m, 7074.0 kHz USB via Milano Sdr, Dec 1, 22:02 UTC",
-  "FT8 data, 160 m, 1840.0 kHz USB via 0-30 MHz SDR, DX.CZ | Marianske Lazne, Czech, Dec 1, 20:02 UTC",
-  "Lithis - untitled ep [enrmp060",
-  "CNR1 Jammer/Firedrake (M to FE), 15610.0 kHz AM via 0-30 MHz SDR, W2NAF, Spring Brook Township, Pennsylvania, Dec 1, 06:02 UTC",
-  "GrA - Academic Piss Stuff Tryout (GrA), archive, Dec 1, 23:04 UTC",
-  "Católica Cuenca 98.1 FM (Ecuador), 98.1 MHz FM, Dec 1, 05:03 UTC",
-  "Almavision 87.7 FM (Florida, The United States Of America), 87.7 MHz FM, Dec 1, 14:08 UTC",
-  "FT8 data, 40 m, 7074.0 kHz USB via 0-30 MHz KIWI SDR RECIVER | OZ1KVB Soenderborg Denmark, Dec 1, 18:02 UTC"
+  "FT8 data, 10 m, 28074.0 kHz USB via DL0WH | Weinheim, nr Heidelberg, Germany, Dec 2, 10:02 UTC",
+  "China Radio Int. (F to SEu), 13570.0 kHz AM via KiwiSDR (2) | JN68eg, Ampfing, Germany, Dec 2, 12:02 UTC",
+  "shortwave, 4338.7 kHz AM via OpenWebRX rx.oh6ac.net | OH6AC - Club Station - Lapua - Finland, Dec 2, 09:03 UTC",
+  "Radio Habana Cuba (S to CNA), 6000.0 kHz AM via 0-30 MHz SDR | Waimea, Hawaii, Dec 2, 13:03 UTC",
+  "China National Radio 1 (M to CHN), 7275.0 kHz AM via ##VK3JTM Active loop Ararat Vic Australia##, Dec 2, 21:02 UTC",
+  "China Radio Int. (E to EAf), 7205.0 kHz AM via 0-30 MHz SDR, I1cra/Iz1glg | Cassine, Italy, Dec 2, 21:02 UTC",
+  "Romaradio IAR (I to SEu), 2628.0 kHz AM via 0-30 MHz SDR | Whitstable, UK, Dec 2, 06:01 UTC",
+  "FT8 data, 30 m, 10136.0 kHz USB via iv3hzr-Bayer Muggia(Trieste)Antenna Wellbrook ALA1530 LN-Replica, Dec 2, 12:02 UTC",
+  "FT4 data, 40 m, 7047.5 kHz USB via MSARS HF KiwiSDR Burgess Hill, West Sussex, UK, Dec 3, 02:01 UTC",
+  "89.3 WKKC-FM (Illinois, The United States Of America), 89.3 MHz FM, Dec 2, 09:02 UTC",
+  "FT8 data, 30 m, 10136.0 kHz USB via 0-30 MHz SDR, VICTOR DELTA PARIS FRANCE, Dec 2, 06:01 UTC",
+  "US Air Force Messages (E to NAm), 15016.0 kHz AM via 0-30 MHz RHA, 48mb folded dipole | Korpilahti, Finland, Dec 3, 01:01 UTC",
+  "NAU US Navy, 16121.5 kHz USB via NA5B 0 - 30 MHz Washington DC Area USA, Dec 2, 15:02 UTC",
+  "FT8 data, 80 m, 3573.0 kHz USB via EI0CF Finbar O'Connor | Malin, County Donegal, Ireland, Dec 2, 22:02 UTC",
+  "China Radio Int. (HU to Eu), 15220.0 kHz AM via 0-30 MHz SDR @ DB0HX | Höxter, Germany, Dec 2, 10:01 UTC",
+  "FT8 data, 30 m, 10136.0 kHz USB via 0-30 MHz SDR, EA8-DF4UE, Fuerteventura, Canary Islands, Dec 2, 06:01 UTC",
+  "Atmósfera 96.5 (Guatemala), 96.5 MHz FM, Dec 3, 01:02 UTC",
+  "VMC Charleville QL (E to AUS), 8176.0 kHz USB via ███ 0-30 MHz SDR #2, VK5PH, Ironstone Range, South Australia ███, Dec 3, 03:02 UTC",
+  "FT8 data, 40 m, 7074.0 kHz USB via KFS SW KiwiSDR | Half Moon Bay, California, Dec 2, 14:02 UTC",
+  "Romaradio IAR (I to SEu), 2642.0 kHz AM via G3SDR, 0-32 MHz Kiwi 8076. Weston-super-Mare. Parallel dipoles for 160m, 80m, 60m & 40m. 5/8th Vertical for 28MHz. Wellbrook Loop for VLF & MW 🖫, Dec 2, 07:01 UTC",
+  "shortwave, 27094.9 kHz USB via OpenWebRX hb9fbs.dyndns.org:8073 | HB9FBS, Dec 2, 18:04 UTC",
+  "ItalCable, 15000.0 kHz AM via F1UBL - JN08 near Paris - Yvelines - France - 0-30 MHz SDR, Dec 2, 11:02 UTC",
+  "WRMI Radio Miami Int. (E to LAm), 5800.0 kHz AM via ZS2JB - KiwiSDR | Gqeberha, South Africa, Dec 3, 02:02 UTC",
+  "stream - 083, live microphone, Dec 2, 14:03 UTC",
+  "Sezam FM (Uzbekistan, Uzbekistan), internet radio, Dec 2, 19:03 UTC",
+  "Snow White and the Seven Dwarfs (Jessie Braham White, 2015), archive, 2015, Dec 2, 15:05 UTC",
+  "no name, live microphone, Dec 2, 14:03 UTC",
+  "KUSG (Guam), internet radio, Dec 2, 13:03 UTC",
+  "Stalker - The Unsecret Stories of Lady M. [1bit 012",
+  "Morecambe - Bare Village, live microphone, Dec 2, 19:04 UTC",
+  "usti nad labem - duul, live microphone, Dec 2, 08:16 UTC",
+  "Radio Swiss Pop (AAC 192) (Switzerland), internet radio, Dec 2, 19:03 UTC",
+  "Twelve Stories and a Dream (H. G. Wells, 2016), archive, 2016, Dec 2, 21:04 UTC",
+  "Bram Stoker The Lair Of The White Worm (), archive, Dec 2, 21:04 UTC",
+  "WSPR beacons, 20 m, 14095.6 kHz USB via 3-30 MHz SDR, VK3CMZ, Victoria, Dec 2, 05:01 UTC",
+  "LOVE RADIO (Moldova, The Republic Of Moldova), internet radio, Dec 2, 21:03 UTC",
+  "COOP TIP Radio (Czechia), internet radio, Dec 2, 17:19 UTC",
+  "Radio MAX Correio FM 99.1 Souza - PB (Paraiba, Brazil), 99.1 MHz FM, Dec 2, 08:16 UTC",
+  "FT8 data, 20 m, 14074.0 kHz USB via LU1HCW-LW1HJP | ALPA CORRAL ARGENTINA, Dec 3, 03:02 UTC",
+  "Scorch Radio 101.1FM (Trinidad And Tobago), 101.1 MHz FM, Dec 2, 18:02 UTC",
+  "Shannon Volmet (E to Eu), 3413.0 kHz USB via 0-30 MHz SDR, HB9RLM | Zielebach Switzerland, Dec 3, 03:02 UTC",
+  "CHLB-FM \"Wild 95.5\" Lethbridge, AB (Alberta, Canada), 95.5 MHz FM, Dec 2, 07:02 UTC",
+  "El Bayadh البيض (Algeria), internet radio, Dec 2, 20:03 UTC",
+  "wicken_wicken_fen.mp3, live microphone, Dec 2, 14:03 UTC",
+  "lancaster - ck-flor, live microphone, Dec 2, 08:16 UTC",
+  "Big Blue at Pearl (the Maravines, 2011), archive, 2011, Dec 3, 03:03 UTC",
+  "chania - stream, live microphone, Dec 2, 20:03 UTC",
+  "Charthitz (Germany, Germany), internet radio, Dec 2, 06:04 UTC",
+  "Mindfuckers (REfugEEs From Beyond, 2023), archive, 2023, Dec 2, 11:03 UTC"
  ],
- "heard_total": 35,
+ "heard_total": 49,
  "tags": [
   "chance",
   "radio",
@@ -68,102 +82,102 @@
  "tracks": [
   {
    "n": 1,
-   "title": "English Sort Shuffle",
-   "duration": 334.25,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/01.mp3"
+   "title": "shortwave pty.py Waimea",
+   "duration": 60.44,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/01.mp3"
   },
   {
    "n": 2,
-   "title": "hity 137.5 Granulate English",
-   "duration": 734.1,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/02.mp3"
+   "title": "27094.9 Spanish datAR Shuffle",
+   "duration": 201.63,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/02.mp3"
   },
   {
    "n": 3,
-   "title": "Rule 62 China Hungary",
-   "duration": 285.73,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/03.mp3"
+   "title": "Freeze usti 1bit wonder",
+   "duration": 435.36,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/03.mp3"
   },
   {
    "n": 4,
-   "title": "96 BPM Uganda",
-   "duration": 327.89,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/04.mp3"
+   "title": "Fibonacci word DF",
+   "duration": 86.4,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/04.mp3"
   },
   {
    "n": 5,
-   "title": "Lult 9845 Distrito LFSR 0x8d3c0",
-   "duration": 207.78,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/05.mp3"
+   "title": "Romanian Freeze Phase md",
+   "duration": 240.94,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/05.mp3"
   },
   {
    "n": 6,
-   "title": "chania Loop 97",
-   "duration": 124.17,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/06.mp3"
+   "title": "Grenada 14074 grenada",
+   "duration": 357.6,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/06.mp3"
   },
   {
    "n": 7,
-   "title": "beacons 13348",
-   "duration": 103.94,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/07.mp3"
+   "title": "Loop Volmet USB",
+   "duration": 208.24,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/07.mp3"
   },
   {
    "n": 8,
-   "title": "Exterior Milano Delta √926 √7",
-   "duration": 126.75,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/08.mp3"
+   "title": "Loop 95.5 AB Wiyadh",
+   "duration": 208.8,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/08.mp3"
   },
   {
    "n": 9,
-   "title": "OZ1KVB Soenderborg Denmark Stutter Distrito Federal Loop",
-   "duration": 308.03,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/09.mp3"
+   "title": "German Big wicken Pattern Gate x0.35",
+   "duration": 430.15,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/09.mp3"
   }
  ],
- "cover": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/cover.jpg",
- "cover_small": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/cover_small.jpg",
- "banner": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/banner.jpg",
- "cover_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/cover.png",
- "cover_small_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/cover_small.png",
+ "cover": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/cover.jpg",
+ "cover_small": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/cover_small.jpg",
+ "banner": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/banner.jpg",
+ "cover_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/cover.png",
+ "cover_small_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/cover_small.png",
  "downloads": [
   {
    "format": "MP3",
    "note": "320 kbps",
-   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/SBT4-ISA035-2026-12-02-mp3.zip",
-   "bytes": 105665898
+   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/SBT4-ISA036-2026-12-03-mp3.zip",
+   "bytes": 92494890
   },
   {
    "format": "WAV",
    "note": "24-bit/48kHz",
-   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-02/SBT4-ISA035-2026-12-02-wav.zip",
-   "bytes": 737648380
+   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-03/SBT4-ISA036-2026-12-03-wav.zip",
+   "bytes": 644432325
   }
  ],
  "mood": {
-  "brightness": 0.17,
-  "energy": 0.611,
-  "noise": 0.145,
-  "motion": 0.088
+  "brightness": 0.281,
+  "energy": 0.845,
+  "noise": 0.569,
+  "motion": 0.12
  },
  "palette": [
-  "#5025A6",
-  "#A035BF",
-  "#352E8D",
-  "#261941",
-  "#F7F6FB"
+  "#972CAE",
+  "#C43F98",
+  "#673596",
+  "#3B1A43",
+  "#F9F6FA"
  ],
- "number": 35,
+ "number": 36,
  "series": "Impermanence Series A",
- "catalog": "ISA035",
- "day": "2026-12-02",
+ "catalog": "ISA036",
+ "day": "2026-12-03",
  "time_utc": "07:00",
- "made_utc": "2026-12-02T04:16+00:00",
- "listened_hours": 23,
- "odds": 331,
+ "made_utc": "2026-12-03T04:02+00:00",
+ "listened_hours": 24,
+ "odds": 330,
  "last": false,
  "pure": false,
- "seed": "1275423161010384961",
- "generated_from": "album_2026-12-02_041601_fontana",
- "published": "2026-12-02T07:00:26"
+ "seed": "3436305717190509506",
+ "generated_from": "album_2026-12-03_040209_fontana",
+ "published": "2026-12-03T07:00:33"
 }

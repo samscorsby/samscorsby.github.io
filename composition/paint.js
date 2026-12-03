@@ -723,7 +723,7 @@ function open(opts) {
   // a visitor's hiding is their own: kept in this browser, it changes nothing for anyone else
   let myView = {}; try { myView = JSON.parse(localStorage.getItem('composition-my-view') || '{}'); } catch (e) {}
   const viewKey = (L) => (opts.bookId || 'scorsby') + ':' + L.id;
-  const shown = (L) => OWNER ? L.visible : (viewKey(L) in myView ? myView[viewKey(L)] : L.visible);
+  const shown = (L) => viewKey(L) in myView ? myView[viewKey(L)] : L.visible;   // (hiding a layer is only ever for you: the owner's too)
   function setMyView(L, v) { myView[viewKey(L)] = v; try { localStorage.setItem('composition-my-view', JSON.stringify(myView)); } catch (e) {} }
   const curLayer = () => allLayers()[active] || pageLayer;
   function setOrder(order) {   // a new stack order (bottom to top, the page included), kept in the shared array
@@ -1992,8 +1992,8 @@ function open(opts) {
     for (let i = all.length - 1; i >= 0; i--) {   // top layer first, like a stack
       const L = all[i], see = shown(L), L_ = L, row = el('div', 'lrow' + (i === active ? ' on' : '') + (see ? '' : ' off') + (L.base ? ' page' : '') + (OWNER ? '' : ' visitor'));
       const grip = el('span', 'lgrip', OWNER ? '⋮⋮' : ''); grip.title = OWNER ? 'drag to move this layer up or down' : '';
-      const eye = el('button', 'lic', see ? IC.eye : IC.eyeOff); eye.title = OWNER ? (see ? 'Hide this layer' : 'Show this layer') : (see ? 'Hide this layer (just for you)' : 'Show this layer (just for you)');
-      eye.addEventListener('click', (e) => { e.stopPropagation(); settle(); if (OWNER) { L_.visible = !L_.visible; layersChanged(); } else { setMyView(L_, !see); paintRegion(0, 0, W - 1, H - 1); needRender = true; kick(); buildLayersPanel(); } });
+      const eye = el('button', 'lic', see ? IC.eye : IC.eyeOff); eye.title = see ? 'Hide this layer (just for you)' : 'Show this layer (just for you)';
+      eye.addEventListener('click', (e) => { e.stopPropagation(); settle(); setMyView(L_, !see); paintRegion(0, 0, W - 1, H - 1); needRender = true; kick(); buildLayersPanel(); });
       const lk = el(OWNER ? 'button' : 'span', 'lic', L.locked ? IC.lock : (OWNER ? IC.unlock : ''));
       lk.title = OWNER ? (L.locked ? 'Unlock this layer' : 'Lock this layer (only you can draw on it)') : (L.locked ? 'locked by the book’s owner' : '');
       if (OWNER) lk.addEventListener('click', (e) => { e.stopPropagation(); settle(); L_.locked = !L_.locked; layersChanged(); });

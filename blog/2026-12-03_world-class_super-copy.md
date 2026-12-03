@@ -2,7 +2,7 @@ dec 3
 
 # world-class super-copy
 
-[![Magnet](/images/supercopy3.png)]()
+[![Magnet](/images/threemountainsdotco.png)]()
 
 激安ブランド、
 

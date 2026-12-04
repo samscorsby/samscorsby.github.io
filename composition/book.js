@@ -1386,12 +1386,15 @@ const INSIDE = { front: DIR + '/inside-front.webp', facing: DIR + '/inside-facin
 // blank spreads that are part of the book, for anyone to fill: after the letter that ends "what does love mean to you?"
 // (keep in step with BLANKS in the hearth's book.js)
 const BLANKS = { s09: ['b4'], s15: ['b8'], s22: ['b5'], s29: ['b9'], s32: ['b6'], s46: ['b7'], s57: ['b1', 'b2', 'b3'] };   // (room for others' pages, at the book's pauses)
+// scan spreads taken out of scorsby's book (removed_spreads.json, in step with publish_book.py): their pages stay in the files and
+// nothing after them is renumbered, so the spreads' names (and everything drawn on them online) stay where they are
+let REMOVED = new Set();
 function notebookSpreads(files) {
   const out = [{ key: 'i0', kind: 'base', left: INSIDE.front, right: INSIDE.facing, overlay: null }];
   for (let i = 0; i < files.length; i += 2) {
     const key = 's' + String(i / 2 + 1).padStart(2, '0');
-    out.push({ key, kind: 'base', left: files[i], right: files[i + 1] || null, overlay: null });
-    for (const b of BLANKS[key] || []) out.push({ key: b, kind: 'new', fixed: true, left: null, right: null, overlay: null });
+    if (!REMOVED.has(key) || i + 2 >= files.length) out.push({ key, kind: 'base', left: files[i], right: files[i + 1] || null, overlay: null });   // (never the last: it faces the back cover)
+    for (const b of BLANKS[key] || []) if (!REMOVED.has(b)) out.push({ key: b, kind: 'new', fixed: true, left: null, right: null, overlay: null });
   }
   const last = out[out.length - 1];
   if (last.key !== 'i0' && !last.right) last.right = INSIDE.back;   // (an odd last page: the back cover faces it)
@@ -1428,7 +1431,7 @@ function loadArgs(sp, i, dir) {   // what the editor needs to show spreads[i] (t
   return {
     key: sp.key, bw: null, overlay: sp.overlay, dir, layers: sp.layers, baseMeta: sp.baseMeta, preview: dir ? cachedPreview(sp) : null, cover: sp.kind === 'cover',
     title: sp.kind === 'cover' ? 'the cover' : sp.kind === 'new' && !BOOK ? 'new spread' : 'spread ' + i,
-    num: i, total: pageCount(), canDelete: sp.kind === 'new' && !sp.fixed && pageCount() > 1 && !cardSides(sp).some(Boolean),   // (the first and last spreads hold the covers' insides)
+    num: i, total: pageCount(), canDelete: (sp.kind === 'new' && !sp.fixed || (!BOOK && /^[sb]\d+$/.test(sp.key) && (ONLINE ? OWNER : fileSaving))) && pageCount() > 1 && !cardSides(sp).some(Boolean),   // (one of scorsby's own spreads, a scan or a built-in blank: its owner only, online or at home with serve.py)   // (the first and last spreads hold the covers' insides)
     hasPrev: i > 0, hasNext: i < spreads.length - 1, atEnd: false,   // (turning on from the last spread to close the book: off for now. atEnd: true and hasNext: true bring it back)
   };
 }
@@ -1546,6 +1549,11 @@ async function openBook() {
         catch (e) { if (paint) paint.showToast(e.why || 'couldn’t remove it just now'); }
         return;
       }
+      if (/^[sb]\d+$/.test(key)) {   // (one of scorsby's own: taken out of the book; its pages stay in the files, to put back by editing removed_spreads.json)
+        try { const r = await fetch('./__composition/remove-spread?key=' + encodeURIComponent(key), { method: 'POST' }); if (!r.ok) throw new Error(await r.text()); }
+        catch (e) { if (paint) paint.showToast('couldn’t take it out: ' + String(e.message || e).slice(0, 60)); return; }
+        REMOVED.add(key); spreads.splice(k, 1); await show(Math.max(FIRST, k - 1), 0); return;
+      }
       spreads.splice(k, 1); try { await Store.saveOverlay(key, null); } catch (e) {}
       await persistAdded(); await show(Math.max(FIRST, k - 1), 0);
     },
@@ -1602,6 +1610,7 @@ async function boot() {
     }
   }
   if (!BOOK && !ONLINE) {
+    try { const r = await fetch('./removed_spreads.json', { cache: 'no-store' }); if (r.ok) REMOVED = new Set(await r.json()); } catch (e) {}
     const list = await (await fetch(filesGet(`${DIR}/manifest.json`), { cache: 'no-store' })).json();
     spreads.push(...notebookSpreads(list));
   }

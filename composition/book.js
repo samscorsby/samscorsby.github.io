@@ -133,7 +133,8 @@ async function writePage(url, canvas) {
   fileVer.set(url, Date.now()); imgCache.delete(url);
 }
 const saving = new Map();   // key -> promise, so saves of one spread happen in order
-const filesFor = (sp) => !!sp && (sp.kind === 'base' || (sp.kind === 'cover' && !BOOK));   // (a book you made lives in the browser)
+const blankFiles = (sp) => !!sp && !BOOK && sp.fixed && /^b\d+$/.test(sp.key);   // (one of scorsby's built-in blank spreads: saved as page files too)
+const filesFor = (sp) => !!sp && (sp.kind === 'base' || blankFiles(sp) || (sp.kind === 'cover' && !BOOK));   // (a book you made lives in the browser)
 // the heavy part of saving (packing the pages, writing them) waits until a page turn has finished animating;
 // what's saved is already in hand, so turning back meanwhile shows it
 const quietMoment = () => document.hidden ? Promise.resolve() : new Promise(r => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 900 }) : r()), 620));
@@ -143,8 +144,9 @@ function saveSpread(key, diff, pages) {
     const sp = spreads.find(s => s.key === key); if (sp) { sp.overlay = diff; sp.ver = (sp.ver || 0) + 1; }
     await quietMoment();
     try { await Store.saveOverlay(key, diff); } catch (e) { console.warn('browser save failed', e); }   // safety copy first
-    if (!fileSaving || !sp || sp.kind !== 'base') return { browser: true };
+    if (!fileSaving || !sp || !(sp.kind === 'base' || blankFiles(sp))) return { browser: true };
     if (!diff) return { files: [] };
+    if (blankFiles(sp) && !sp.left) { sp.left = blankPage(sp.key, 'left'); sp.right = blankPage(sp.key, 'right'); BLANK_FILES.add(sp.key); }   // (its first drawing: its pages become files)
     const [l, r] = pages(), files = [];
     if (l && sp.left) { await writePage(sp.left, l); files.push(sp.left); }
     if (r && sp.right) { await writePage(sp.right, r); files.push(sp.right); }
@@ -163,7 +165,7 @@ async function flushBrowserEdits() {
     try { await saveLayer(key, L, px, () => [layerPage(px, 0), layerPage(px, 1)]); console.log('composition: wrote a browser-kept layer into', k); } catch (e) { console.warn('could not write layer', k, e); }
   }
   for (const sp of spreads) {
-    if (sp.kind !== 'base' || !sp.overlay || (paint && paint.key === sp.key)) continue;
+    if (!(sp.kind === 'base' || blankFiles(sp)) || !sp.overlay || (paint && paint.key === sp.key)) continue;
     try {
       const base = await composeBase(sp), ov = sp.overlay;
       const res = await saveSpread(sp.key, ov, () => ScorsbyPaint.pagesFromOverlay(base, ov));
@@ -1389,12 +1391,14 @@ const BLANKS = { s09: ['b4'], s15: ['b8'], s22: ['b5'], s29: ['b9'], s32: ['b6']
 // scan spreads taken out of scorsby's book (removed_spreads.json, in step with publish_book.py): their pages stay in the files and
 // nothing after them is renumbered, so the spreads' names (and everything drawn on them online) stay where they are
 let REMOVED = new Set();
+let BLANK_FILES = new Set();   // (built-in blank spreads drawn on by their owner: their pages are files, blank-b8-left.webp ...)
+const blankPage = (b, side) => DIR + '/blank-' + b + '-' + side + '.webp';
 function notebookSpreads(files) {
   const out = [{ key: 'i0', kind: 'base', left: INSIDE.front, right: INSIDE.facing, overlay: null }];
   for (let i = 0; i < files.length; i += 2) {
     const key = 's' + String(i / 2 + 1).padStart(2, '0');
     if (!REMOVED.has(key) || i + 2 >= files.length) out.push({ key, kind: 'base', left: files[i], right: files[i + 1] || null, overlay: null });   // (never the last: it faces the back cover)
-    for (const b of BLANKS[key] || []) if (!REMOVED.has(b)) out.push({ key: b, kind: 'new', fixed: true, left: null, right: null, overlay: null });
+    for (const b of BLANKS[key] || []) if (!REMOVED.has(b)) out.push({ key: b, kind: 'new', fixed: true, left: BLANK_FILES.has(b) ? blankPage(b, 'left') : null, right: BLANK_FILES.has(b) ? blankPage(b, 'right') : null, overlay: null });
   }
   const last = out[out.length - 1];
   if (last.key !== 'i0' && !last.right) last.right = INSIDE.back;   // (an odd last page: the back cover faces it)
@@ -1404,6 +1408,7 @@ function notebookSpreads(files) {
 async function onlineSpreads(list) {   // the book's spreads, as the hearth lists them (scorsby's: its scans, by number)
   let files = [];
   if (!BOOK) { try { files = await (await fetch(filesGet(`${DIR}/manifest.json`), { cache: 'no-store' })).json(); } catch (e) {} }
+  if (!BOOK) { try { const r = await fetch(filesGet(`${DIR}/blanks.json`), { cache: 'no-store' }); if (r.ok) BLANK_FILES = new Set(await r.json()); } catch (e) {} }
   if (!BOOK) try {   // (each page picture by its fingerprint: kept by the browser till it changes, never asked about again)
     const h = await (await fetch(filesGet(`${DIR}/hashes.json`), { cache: 'no-store' })).json();
     for (const [n, v] of Object.entries(h || {})) if (!fileVer.has(DIR + '/' + n)) fileVer.set(DIR + '/' + n, v);
@@ -1611,6 +1616,7 @@ async function boot() {
   }
   if (!BOOK && !ONLINE) {
     try { const r = await fetch('./removed_spreads.json', { cache: 'no-store' }); if (r.ok) REMOVED = new Set(await r.json()); } catch (e) {}
+    try { const r = await fetch(`./${DIR}/blanks.json`, { cache: 'no-store' }); if (r.ok) BLANK_FILES = new Set(await r.json()); } catch (e) {}
     const list = await (await fetch(filesGet(`${DIR}/manifest.json`), { cache: 'no-store' })).json();
     spreads.push(...notebookSpreads(list));
   }

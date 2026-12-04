@@ -351,6 +351,18 @@ async function previewOffThread(sp, s) {
   const c = document.createElement('canvas'); c.width = r.w; c.height = r.h; c.getContext('2d').putImageData(new ImageData(r.d, r.w, r.h), 0, 0);
   return c;
 }
+// spreads added or taken out at home: the files are renumbered, so the page list again, and everything kept of the old
+// pages' pictures let go; the book stays open, on spread i
+async function refreshFromFiles(i) {
+  const list = await (await fetch(`./${DIR}/manifest.json`, { cache: 'no-store' })).json();
+  try { const r = await fetch(`./${DIR}/keys.json`, { cache: 'no-store' }); SPREAD_KEYS = r.ok ? await r.json() : []; } catch (e) { SPREAD_KEYS = []; }
+  imgCache.clear(); fileVer.clear(); unpacked.clear();
+  for (const v of pvCache.values()) letGo(v.c); pvCache.clear();
+  const cover = spreads.find(s => s.kind === 'cover'), fresh = notebookSpreads(list);
+  fresh.forEach(applyLayerMeta);
+  spreads.splice(0, spreads.length, ...(cover ? [cover] : []), ...fresh);
+  await show(Math.max(FIRST, Math.min(spreads.length - 1, i)), 0);
+}
 function trimCaches() {
   const near = [idx - 1, idx, idx + 1, idx + 2].map(k => spreads[k]).filter(Boolean);
   const pk = spreads.find(s => s.key === peekKey); if (pk) near.push(pk);   // (and one being riffled to)
@@ -1536,7 +1548,7 @@ async function openBook() {
       if (!BOOK && fileSaving) {   // (scorsby's book at home: two blank pages into the files, after this spread)
         try { const r = await fetch('./__composition/add-spread?after=' + encodeURIComponent(spreads[at].key), { method: 'POST' }); if (!r.ok) throw new Error(await r.text()); }
         catch (e) { if (paint) paint.showToast('couldn’t add a spread: ' + String(e.message || e).slice(0, 60)); return; }
-        location.replace(location.pathname + '?p=' + (at + 1)); return;
+        await refreshFromFiles(at + 1); return;
       }
       const key = 'n' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36);
       spreads.splice(at + 1, 0, { key, kind: 'new', left: null, right: null, overlay: null });
@@ -1552,7 +1564,7 @@ async function openBook() {
       if (!BOOK && fileSaving && spreads[k].kind === 'base') {   // (one of scorsby's own, at home: its pages come out of the files; serve.py keeps them in pages_removed/)
         try { const r = await fetch('./__composition/remove-spread?key=' + encodeURIComponent(key), { method: 'POST' }); if (!r.ok) throw new Error(await r.text()); }
         catch (e) { if (paint) paint.showToast('couldn’t take it out: ' + String(e.message || e).slice(0, 60)); return; }
-        location.replace(location.pathname + '?p=' + Math.max(FIRST, k - 1)); return;   // (the book again, from the files as they are now)
+        await refreshFromFiles(k - 1); return;   // (the book as the files are now, still open)
       }
       spreads.splice(k, 1); try { await Store.saveOverlay(key, null); } catch (e) {}
       await persistAdded(); await show(Math.max(FIRST, k - 1), 0);

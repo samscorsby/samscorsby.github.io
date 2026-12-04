@@ -147,7 +147,7 @@ function atSize(o) {   // pixels kept at another page size (the full book's, or 
   if (!o || !o.res || o.res === H) return o;
   const f = H / o.res, w = Math.max(1, Math.round(o.w * f)), h = Math.max(1, Math.round(o.h * f)), data = new Uint8Array(w * h), mask = o.mask ? new Uint8Array(w * h) : null;
   for (let y = 0; y < h; y++) { const sy = Math.min(o.h - 1, (y / f) | 0); for (let x = 0; x < w; x++) { const s = sy * o.w + Math.min(o.w - 1, (x / f) | 0); data[y * w + x] = o.data[s]; if (mask) mask[y * w + x] = o.mask[s]; } }
-  return { ...o, w, h, data, mask, res: H };
+  return { ...o, w, h, data, mask, res: H, x: o.x != null ? Math.round(o.x * f) : o.x, y: o.y != null ? Math.round(o.y * f) : o.y };
 }
 // the shadow down the middle, where the pages curve into the spine (on the paper and on the card alike)
 const gutter = (x) => 1 - 0.13 * Math.exp(-Math.abs(x + 0.5 - W / 2) / (16 * K)) - 0.035 * Math.exp(-Math.abs(x + 0.5 - W / 2) / (90 * K));
@@ -1248,7 +1248,7 @@ function open(opts) {
     if (!sel) { showToast('nothing selected'); return false; }
     const s = sel; let d = s.data;
     if (!d) { d = new Uint8Array(s.w * s.h); for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) { const x = s.x + i, y = s.y + j; if (x >= 0 && y >= 0 && x < W && y < H && (!s.mask || s.mask[j * s.w + i])) d[j * s.w + i] = px[y * W + x]; } }
-    clip = { w: s.w, h: s.h, data: d.slice(), mask: s.mask ? s.mask.slice() : null, res: H }; keep.set('clip', clip); return true;
+    clip = { w: s.w, h: s.h, x: s.x, y: s.y, data: d.slice(), mask: s.mask ? s.mask.slice() : null, res: H }; keep.set('clip', clip); return true;   // (x, y: where it came from, for paste in place)
   }
   keep.get('clip').then((c) => { if (c && c.data && !clip) clip = atSize(c); });   // (what you copied last time, in any book)
   // a selection's pixels, just what shows (not the paper, nor see-through), trimmed to them: for a stamp
@@ -1281,10 +1281,10 @@ function open(opts) {
   }
   function dropStamp(id) { myStamps = myStamps.filter(s => s.id !== id); if (myStampPick === id) myStampPick = null; keep.set('stamps', myStamps); buildTray(); }
   function cutSel() { if (copySel()) clearSelPixels(); }
-  function pasteClip() {
+  function pasteClip(inPlace) {   // (in place: exactly where it was copied from; otherwise the middle of what you're looking at)
     if (!clip) { showToast('clipboard is empty'); return; }
-    const c = viewCenter(); setTool('marquee', true);
-    newFloat(Math.round(c.x - clip.w / 2), Math.round(c.y - clip.h / 2), clip.w, clip.h, clip.data.slice(), clip.mask ? clip.mask.slice() : null);
+    const c = viewCenter(), here = inPlace && clip.x != null; setTool('marquee', true);
+    newFloat(here ? clip.x : Math.round(c.x - clip.w / 2), here ? clip.y : Math.round(c.y - clip.h / 2), clip.w, clip.h, clip.data.slice(), clip.mask ? clip.mask.slice() : null);
   }
   function selectAll() { commitSel(); sel = { x: 0, y: 0, w: W, h: H, data: null, mask: null }; setTool('marquee', true); needRender = true; kick(); }
 
@@ -2085,7 +2085,7 @@ function open(opts) {
       ['Export Spread as PNG', exportPNG], ['Export Book as PDF…', pdfDialog], '-',
       ['Revert Spread to Last Save', revertAll]]],
     ['Edit', [
-      ['Undo', undo, '⌘Z'], ['Redo', redo, '⇧⌘Z'], '-', ['Cut', cutSel, '⌘X'], ['Copy', () => copySel(), '⌘C'], ['Paste', pasteClip, '⌘V'], ['Clear', clearSelPixels, '⌫'], ['Save as Stamp', saveStamp, '⇧⌘S', () => !sel], '-',
+      ['Undo', undo, '⌘Z'], ['Redo', redo, '⇧⌘Z'], '-', ['Cut', cutSel, '⌘X'], ['Copy', () => copySel(), '⌘C'], ['Paste', () => pasteClip(false), '⌘V'], ['Paste in Place', () => pasteClip(true), '⇧⌘V'], ['Clear', clearSelPixels, '⌫'], ['Save as Stamp', saveStamp, '⇧⌘S', () => !sel], '-',
       ['Select All', selectAll, '⌘A'], ['Deselect', () => { dropSel(); }, 'Esc'], '-', ['Swap Colours', swapColors, 'X']]],
     ['Goodies', [
       ['Fatbits', () => fatbits(null), 'F', null, () => view.z >= 6], ['Show Grid', () => { gridOn = !gridOn; needRender = true; kick(); refreshMenus(); }, null, null, () => gridOn], ['Fit to Window', fit], ['Notebook Paper', togglePaper, null, null, () => paperOn], ['Kaleidoscope Background', toggleDesk, null, null, () => deskOn], '-', ['Steady Hand', () => setWobble(0), null, null, () => wobble === 0], ['Wobbly Hand', () => setWobble(1), null, null, () => wobble === 1], ['Very Wobbly Hand', () => setWobble(2), null, null, () => wobble === 2], '-',
@@ -2944,7 +2944,7 @@ function open(opts) {
       if (used) e.preventDefault(); e.stopPropagation(); return;
     }
     if (mod && k === 'z') (e.shiftKey ? redo : undo)(); else if (mod && k === 'y') redo(); else if (mod && k === 'x') cutSel(); else if (mod && k === 'c') copySel();
-    else if (mod && k === 'v') { if (clip) pasteClip(); else used = false; } else if (mod && k === 'a') selectAll(); else if (mod && e.shiftKey && k === 's') saveStamp(); else if (mod && k === 's') { settle(); saveNow(); }
+    else if (mod && k === 'v') { if (clip) pasteClip(e.shiftKey); else used = false; }   // (with SHIFT: paste in place) else if (mod && k === 'a') selectAll(); else if (mod && e.shiftKey && k === 's') saveStamp(); else if (mod && k === 's') { settle(); saveNow(); }
     else if (k === 'escape') { if (sel) dropSel(); } else if (k === 'enter') { if (sel) dropSel(); }
     else if (k === 'delete' || k === 'backspace') clearSelPixels(); else if (k === ' ') { spaceDown = true; view_c.classList.add('hand'); }
     else if (k === 'f' && !mod) fatbits(hover); else if (k === '=' || k === '+') zoomAt(view.z * 1.5, sw() / 2, sh() / 2); else if (k === '-') zoomAt(view.z / 1.5, sw() / 2, sh() / 2);
@@ -2993,15 +2993,18 @@ function open(opts) {
     const sig = () => `${view.x.toFixed(1)} ${view.y.toFixed(1)} ${view.z.toFixed(4)} ${view.r.toFixed(3)} ${cur && cur.key}`;
     const stayed = (t) => (t - stay0) / pace;   // (how long you've been on this spread, as it would be without ?butterflies)
     const room = (t) => Math.min(7, 1 + Math.floor(stayed(t) / 40000));   // (one at first; another for every 40 seconds you stay)
-    function draw() {   // one butterfly, seen from above, drawn by hand (no two quite the same)
-      const j = (v) => (v + rr(-0.7, 0.7)).toFixed(1), { fill, defs } = wingFill();
-      const up = `M0 -2.5C${j(-4)} ${j(-10)} ${j(-11)} ${j(-8.5)} ${j(-10)} ${j(-2)}C${j(-9)} ${j(1)} ${j(-4)} ${j(1)} 0 0.5Z`;
-      const lo = `M0 0.5C${j(-4)} ${j(1.5)} ${j(-8.5)} ${j(4)} ${j(-6)} ${j(8)}C${j(-4)} ${j(10)} ${j(-1)} ${j(6.5)} 0 2.5Z`;
-      const wing = `<path d="${up}"/><path d="${lo}"/>${Math.random() < 0.6 ? `<circle cx="${j(-6.5)}" cy="${j(-4)}" r="1" fill="#000"/>` : ''}`;
+    function draw() {   // one butterfly, as scorsby draws them (spread 71): one bold wobbly outline a side, a bigger wing over a
+      // smaller one with a notch between, a hollow narrow body poking out top and bottom, two thin antennae in a V. no two quite the same
+      const j = (v, d = 0.5) => (v + rr(-d, d)).toFixed(2), { fill, defs } = wingFill();
+      const wing = `M${j(-1, 0.2)} -3.2C${j(-3)} ${j(-7.6)} ${j(-9.6)} ${j(-7.4)} ${j(-9.5)} ${j(-3)}C${j(-9.4)} ${j(-0.8)} ${j(-6.6)} ${j(-0.4)} -5 ${j(-0.2, 0.3)}`
+        + `C${j(-8.6)} ${j(0.8)} ${j(-8.4)} ${j(5.6)} ${j(-5.1)} ${j(5.7)}C${j(-3)} ${j(5.7)} ${j(-1.7)} ${j(4.1)} -1 2.8Z`;
       const size = Math.round(Math.max(20, Math.min(30, W * view.z * 0.022)) * rr(0.85, 1.15));   // (about the same share of the page on any screen; no two quite the same size)
       const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '-12 -12 24 24'); svg.setAttribute('width', size); svg.setAttribute('height', size);
-      svg.innerHTML = defs + `<g fill="${fill}" stroke="#05060a" stroke-width="1.1" stroke-linejoin="round"><g class="wl">${wing}</g><g class="wr" transform="scale(-1 1)">${wing}</g></g>`
-        + `<path d="M0 -4.5L0 6" stroke="#05060a" stroke-width="1.7" stroke-linecap="round"/><path d="M0 -4.5Q${j(-1.5)} ${j(-8.5)} ${j(-3)} ${j(-10)}M0 -4.5Q${j(1.5)} ${j(-8.5)} ${j(3)} ${j(-10)}" fill="none" stroke="#05060a" stroke-width=".8" stroke-linecap="round"/>`;
+      const ink = 'stroke="#05060a" stroke-linejoin="round" stroke-linecap="round"';
+      svg.innerHTML = defs
+        + `<path d="M-0.6 -4.2Q${j(-1.6, 0.4)} ${j(-7.4, 0.4)} ${j(-3.3, 0.5)} ${j(-9.7, 0.4)}M0.6 -4.2Q${j(1.6, 0.4)} ${j(-7.4, 0.4)} ${j(3.3, 0.5)} ${j(-9.7, 0.4)}" fill="none" ${ink} stroke-width="0.9"/>`   // (the antennae)
+        + `<g fill="${fill}" ${ink} stroke-width="2.2"><g class="wl"><path d="${wing}"/></g><g class="wr" transform="scale(-1 1)"><path d="${wing}"/></g></g>`
+        + `<ellipse cx="${j(0, 0.15)}" cy="0.7" rx="1.35" ry="${j(5.3, 0.3)}" fill="#fff" ${ink} stroke-width="1.9"/>`;   // (the body, over the wings)
       layer.appendChild(svg); return { svg, size, wl: svg.querySelector('.wl'), wr: svg.querySelector('.wr') };
     }
     const edgePoint = (near) => {   // somewhere just off the screen's edge (going: most often the nearer side)

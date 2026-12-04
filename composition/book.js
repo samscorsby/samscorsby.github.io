@@ -1049,6 +1049,14 @@ async function pdfPaper(pdf, P, x0, w) {   // the paper (its lines, its colour, 
   const b = new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92))).arrayBuffer());
   return pdf.add(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${b.length} >>\nstream\n`, b, '\nendstream');
 }
+// a spread as you see it: the layers you've hidden (just for you) left out, everything you can see in
+async function flatAsSeen(sp) {
+  let mine = {}; try { mine = JSON.parse(localStorage.getItem('composition-my-view') || '{}'); } catch (e) {}
+  const seen = (id, d) => (bookIdNow() + ':' + id) in mine ? mine[bookIdNow() + ':' + id] : d;
+  const bw = await bwFor(sp), ls = ((await layersFor(sp)) || []).map(L => Object.assign(Object.create(Object.getPrototypeOf(L)), L, { visible: seen(L.id, L.visible), px: L.px }));
+  const bm = Object.assign({ at: 0 }, sp.baseMeta || {}); bm.visible = seen('page', bm.visible !== false);
+  return ScorsbyPaint.flatten(bw, sp.overlay, bm, ls);
+}
 const hasCard = (flat, x0, w) => { const C = ScorsbyPaint.CARD; for (let y = 0; y < H; y++) { const r = y * W + x0; for (let i = 0; i < w; i++) { const v = flat[r + i]; if (v >= C && v !== CLEAR) return true; } } return false; };
 async function pdfImageFromJpeg(pdf, url, maxW, title, labels, ink) {   // a cover photo (with a title on its nametag), as a JPEG image object
   const load = (u) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = u; });
@@ -1084,7 +1092,7 @@ async function exportBookPDF(o, progress) {
   for (let i = 0; i < spreads.length; i++) {
     progress(i + 1, spreads.length);
     if (spreads[i].kind === 'cover') continue;
-    const flat = await flatFor(spreads[i]);   // (every layer together, at full size)
+    const flat = await flatAsSeen(spreads[i]);   // (every layer you can see, together, at full size)
     if (o.layout === 'spreads') await part(flat, 0, W, PT_W * 2);
     else { await part(flat, 0, PW, PT_W); await part(flat, PW, W - PW, PT_W); }
     await new Promise(r => setTimeout(r, 0));   // let the page breathe between spreads

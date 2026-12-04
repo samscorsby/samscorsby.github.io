@@ -3116,5 +3116,5 @@ function open(opts) {
   return api;
 }
 
-window.ScorsbyPaint = { open, keyCaps, CORNER, SAME, marble, coverPicker, paperPicker, setPaperTint, get paperKey() { return paperOn ? 'p' + paperTint : ''; }, flatten, CLEAR, PALETTE, CARD, cardPage, cardShades, displayCanvas, previewCanvas, bwFrom, freeCanvas, minScale, pagesFromOverlay, readingRect, SIZE: { W, H, PW, half: HALF }, get paperOn() { return paperOn; }, paperPx: () => (paperOn ? paper() : null), PAL32 };
+window.ScorsbyPaint = { open, keyCaps, CORNER, SAME, marble, coverPicker, paperPicker, setPaperTint, get paperKey() { return paperOn ? 'p' + paperTint : ''; }, flatten, CLEAR, PALETTE, CARD, cardPage, cardShades, displayCanvas, previewCanvas, bwFrom, freeCanvas, minScale, pagesFromOverlay, readingRect, SIZE: { W, H, PW, half: HALF }, get paperOn() { return paperOn; }, paperPx: () => (paperOn ? paper() : null), paperAlways: () => paper(), PAL32 };
 })();

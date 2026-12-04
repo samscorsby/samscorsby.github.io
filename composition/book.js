@@ -1028,6 +1028,28 @@ async function pdfImageFromCanvas(pdf, c, x0, w) {   // a slice of a canvas (col
   const z = await deflate(rgb);
   return pdf.add(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length ${z.length} >>\nstream\n`, z, '\nendstream');
 }
+// the PDF, small without losing anything: each page's drawing (every layer together) as a lossless palette image, in the book's
+// own colours, with the paper showing through it; the notebook paper itself once, as a photo-quality picture every page shares
+function pdfPalette(pdf) {   // the book's colours, as one colour space every page's drawing uses
+  const PAL = ScorsbyPaint.PAL32, CARD = ScorsbyPaint.CARD; let hex = '';
+  for (let i = 0; i < 256; i++) { const c = i < CARD && PAL[i] !== undefined ? PAL[i] : 0xffffff; hex += [c & 255, (c >>> 8) & 255, (c >>> 16) & 255].map(v => v.toString(16).padStart(2, '0')).join(''); }
+  return pdf.add(`[/Indexed /DeviceRGB 255 <${hex}>]`);
+}
+async function pdfInk(pdf, flat, x0, w, pal) {   // columns x0..x0+w of a spread's drawing; the paper (0) see-through
+  const a = new Uint8Array(w * H);
+  for (let y = 0; y < H; y++) { const r = y * W + x0, o = y * w; for (let i = 0; i < w; i++) { const v = flat[r + i]; a[o + i] = v === CLEAR ? 0 : v; } }
+  const z = await deflate(a);
+  return pdf.add(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${H} /ColorSpace ${pal} 0 R /BitsPerComponent 8 /Mask [0 0] /Interpolate false /Filter /FlateDecode /Length ${z.length} >>\nstream\n`, z, '\nendstream');
+}
+async function pdfPaper(pdf, P, x0, w) {   // the paper (its lines, its colour, its grain) under columns x0..x0+w
+  const c = document.createElement('canvas'); c.width = w; c.height = H;
+  const x = c.getContext('2d'), id = x.createImageData(w, H), d32 = new Uint32Array(id.data.buffer);
+  for (let y = 0; y < H; y++) { const r = y * W + x0, o = y * w; for (let i = 0; i < w; i++) d32[o + i] = (P[r + i] | 0xff000000) >>> 0; }
+  x.putImageData(id, 0, 0);
+  const b = new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92))).arrayBuffer());
+  return pdf.add(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${b.length} >>\nstream\n`, b, '\nendstream');
+}
+const hasCard = (flat, x0, w) => { const C = ScorsbyPaint.CARD; for (let y = 0; y < H; y++) { const r = y * W + x0; for (let i = 0; i < w; i++) { const v = flat[r + i]; if (v >= C && v !== CLEAR) return true; } } return false; };
 async function pdfImageFromJpeg(pdf, url, maxW, title, labels, ink) {   // a cover photo (with a title on its nametag), as a JPEG image object
   const load = (u) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = u; });
   const im = await load(url);
@@ -1047,19 +1069,24 @@ async function pdfImageFromJpeg(pdf, url, maxW, title, labels, ink) {   // a cov
 }
 async function exportBookPDF(o, progress) {
   const PT_W = 540, PT_H = 702, pdf = pdfWriter(), catalog = pdf.reserve(), pagesId = pdf.reserve(), kids = [];
-  const page = (img, wPt) => {
-    const c = `q ${wPt} 0 0 ${PT_H} 0 0 cm /Im0 Do Q`, cs = pdf.add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
-    kids.push(pdf.add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${wPt} ${PT_H}] /Resources << /XObject << /Im0 ${img} 0 R >> >> /Contents ${cs} 0 R >>`));
+  const page = (img, wPt, under) => {   // (under: the paper, drawn first)
+    const c = (under ? `q ${wPt} 0 0 ${PT_H} 0 0 cm /Bg Do Q ` : '') + `q ${wPt} 0 0 ${PT_H} 0 0 cm /Im0 Do Q`, cs = pdf.add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    kids.push(pdf.add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${wPt} ${PT_H}] /Resources << /XObject << /Im0 ${img} 0 R${under ? ` /Bg ${under} 0 R` : ''} >> >> /Contents ${cs} 0 R >>`));
   };
-  const s = o.full || HALF ? 1 : 2;   // standard: every 2 x 2 pixels averaged, about 208 dpi (half-size pages already are)
+  const P = o.paper !== false ? ScorsbyPaint.paperAlways() : null, pal = pdfPalette(pdf), papers = new Map();
+  const paperUnder = async (x0, w) => { if (!P) return null; const k = x0 + ':' + w; if (!papers.has(k)) papers.set(k, await pdfPaper(pdf, P, x0, w)); return papers.get(k); };
+  const part = async (flat, x0, w, wPt) => {   // one PDF page: the drawing over the shared paper (a page with the covers' card on it: as it looks, losslessly)
+    if (hasCard(flat, x0, w)) { const c = ScorsbyPaint.previewCanvas(flat, null, 1, o.paper !== false); page(await pdfImageFromCanvas(pdf, c, x0, w), wPt); return; }
+    page(await pdfInk(pdf, flat, x0, w, pal), wPt, await paperUnder(x0, w));
+  };
   const csp = spreads.find(x => x.kind === 'cover'); if (csp) await layersFor(csp);
   if (o.covers) page(await pdfImageFromJpeg(pdf, 'cover-front-blank.webp', o.full ? 2400 : 1200, titleOf(), 'cover-front-labels-blank.webp', csp && coverInkCanvas(csp, 1, 1)), PT_W);
   for (let i = 0; i < spreads.length; i++) {
     progress(i + 1, spreads.length);
     if (spreads[i].kind === 'cover') continue;
-    const sp = spreads[i], c = ScorsbyPaint.previewCanvas(await flatFor(sp), null, s, o.paper !== false), hw = c.width / 2;
-    if (o.layout === 'spreads') page(await pdfImageFromCanvas(pdf, c, 0, c.width), PT_W * 2);
-    else { page(await pdfImageFromCanvas(pdf, c, 0, Math.floor(hw)), PT_W); page(await pdfImageFromCanvas(pdf, c, Math.floor(hw), c.width - Math.floor(hw)), PT_W); }
+    const flat = await flatFor(spreads[i]);   // (every layer together, at full size)
+    if (o.layout === 'spreads') await part(flat, 0, W, PT_W * 2);
+    else { await part(flat, 0, PW, PT_W); await part(flat, PW, W - PW, PT_W); }
     await new Promise(r => setTimeout(r, 0));   // let the page breathe between spreads
   }
   if (o.covers) page(await pdfImageFromJpeg(pdf, 'cover-back.webp', o.full ? 2400 : 1200, null, 'cover-back-labels.webp', csp && coverInkCanvas(csp, 0, 1)), PT_W);

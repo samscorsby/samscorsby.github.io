@@ -1,3 +1,3 @@
-### the thunder-mower’s boiling bath
+### the midnight audit of the second cat
 
-rrombo dombo di di dai! cried scorsby, grinning ninety miles wide as lightning deleted his neighbor, an ogre who thought clouds were just heavy wagons. mid-grin, a random gun-pop dropped a grouse onto a bear, inspiring scorsby to fetch a midwife by drowning her, boiling the newborn, and curing everything with pure, elastic joy.
+scorsby tripped over a discarded router, emitting a polite *skronk-a-tonk*. "zizzou, is that the landlord?" beamed the husband from the dark. "nah, just the wi-fi ghost," chirped scorsby, executing a flawless downward-facing dog while barking in high-status *flim-flam dweeby-do*. across the hallway, a terrified suitor clutching a dead crow and a half-eaten bagel meowed twice to a confused wall. *rrombo dombo di di dai!* sang the household, fully euphoric, as they collectively mistook a rogue snail for a localized deity and married it on the spot.

@@ -723,7 +723,7 @@ function open(opts) {
   const OWNER = opts.owner !== false, MAX_LAYERS = 6;   // (layers besides the page)
   // online, nobody but the owner erases a big piece of other people's drawing in one go (delete, cut, moving it away, filling
   // with nothing, a huge eraser): about a tenth of a page at most. their own drawing, as much as they like. (the hearth says the same)
-  const ERASE_CAP = Math.round(PW * H * 0.1), ERASE_WHY = 'that’s a lot of other people’s drawing to erase at once. try a smaller bit.';
+  const ERASE_CAP = Math.round(PW * H * 0.1), ERASE_WHY = 'that’s a lot of other people’s drawing to change at once. try a smaller bit.';   // (erasing it, flipping or turning it, moving it, painting over it: any change to it counts)
   // a visitor's hiding is their own: kept in this browser, it changes nothing for anyone else
   let myView = {}; try { myView = JSON.parse(localStorage.getItem('composition-my-view') || '{}'); } catch (e) {}
   const viewKey = (L) => (opts.bookId || 'scorsby') + ':' + L.id;
@@ -890,7 +890,7 @@ function open(opts) {
     const L0 = curLayer(), track = opts.online && !L0.base;
     if (track && !OWNER) {   // too much of other people's drawing gone at once: it's put back as it was
       const mine = L0.mine; let gone = 0;
-      for (let j = 0; j < h; j++) for (let i = 0, p = (y + j) * W + x, k = j * w; i < w; i++, p++, k++) if (before[k] !== CLEAR && after[k] === CLEAR && !(mine && (mine[p >> 3] & (1 << (p & 7))))) gone++;
+      for (let j = 0; j < h; j++) for (let i = 0, p = (y + j) * W + x, k = j * w; i < w; i++, p++, k++) if (before[k] !== CLEAR && after[k] !== before[k] && !(mine && (mine[p >> 3] & (1 << (p & 7))))) gone++;   // (someone else's drawing, changed)
       if (gone > ERASE_CAP) {
         for (let j = 0; j < h; j++) { const r = (y + j) * W + x; px.set(committed.subarray(r, r + w), r); }
         dirtyRect(x, y, w, h); flush(); ebb = null; if (wet) opts.onWet(null); showToast(ERASE_WHY); return;

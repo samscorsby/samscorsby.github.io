@@ -133,8 +133,7 @@ async function writePage(url, canvas) {
   fileVer.set(url, Date.now()); imgCache.delete(url);
 }
 const saving = new Map();   // key -> promise, so saves of one spread happen in order
-const blankFiles = (sp) => !!sp && !BOOK && sp.fixed && /^b\d+$/.test(sp.key);   // (one of scorsby's built-in blank spreads: saved as page files too)
-const filesFor = (sp) => !!sp && (sp.kind === 'base' || blankFiles(sp) || (sp.kind === 'cover' && !BOOK));   // (a book you made lives in the browser)
+const filesFor = (sp) => !!sp && (sp.kind === 'base' || (sp.kind === 'cover' && !BOOK));   // (a book you made lives in the browser)
 // the heavy part of saving (packing the pages, writing them) waits until a page turn has finished animating;
 // what's saved is already in hand, so turning back meanwhile shows it
 const quietMoment = () => document.hidden ? Promise.resolve() : new Promise(r => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 900 }) : r()), 620));
@@ -144,9 +143,8 @@ function saveSpread(key, diff, pages) {
     const sp = spreads.find(s => s.key === key); if (sp) { sp.overlay = diff; sp.ver = (sp.ver || 0) + 1; }
     await quietMoment();
     try { await Store.saveOverlay(key, diff); } catch (e) { console.warn('browser save failed', e); }   // safety copy first
-    if (!fileSaving || !sp || !(sp.kind === 'base' || blankFiles(sp))) return { browser: true };
+    if (!fileSaving || !sp || sp.kind !== 'base') return { browser: true };
     if (!diff) return { files: [] };
-    if (blankFiles(sp) && !sp.left) { sp.left = blankPage(sp.key, 'left'); sp.right = blankPage(sp.key, 'right'); BLANK_FILES.add(sp.key); }   // (its first drawing: its pages become files)
     const [l, r] = pages(), files = [];
     if (l && sp.left) { await writePage(sp.left, l); files.push(sp.left); }
     if (r && sp.right) { await writePage(sp.right, r); files.push(sp.right); }
@@ -165,7 +163,7 @@ async function flushBrowserEdits() {
     try { await saveLayer(key, L, px, () => [layerPage(px, 0), layerPage(px, 1)]); console.log('composition: wrote a browser-kept layer into', k); } catch (e) { console.warn('could not write layer', k, e); }
   }
   for (const sp of spreads) {
-    if (!(sp.kind === 'base' || blankFiles(sp)) || !sp.overlay || (paint && paint.key === sp.key)) continue;
+    if (sp.kind !== 'base' || !sp.overlay || (paint && paint.key === sp.key)) continue;
     try {
       const base = await composeBase(sp), ov = sp.overlay;
       const res = await saveSpread(sp.key, ov, () => ScorsbyPaint.pagesFromOverlay(base, ov));
@@ -440,7 +438,7 @@ async function loadLayerMeta() {
   let fileM = null, idbM = null;
   try { const r = await fetch(`./${DIR}/layers/layers.json`, { cache: 'no-store' }); if (r.ok) fileM = await r.json(); } catch (e) {}
   try { if (Store.loadMeta) idbM = await Store.loadMeta('layers'); } catch (e) {}
-  const pick = [fileM, idbM].filter(m => m && m.spreads).sort((a, b) => (b.t || 0) - (a.t || 0))[0];
+  const pick = fileSaving && fileM && fileM.spreads ? fileM : [fileM, idbM].filter(m => m && m.spreads).sort((a, b) => (b.t || 0) - (a.t || 0))[0];   // (with serve.py, the file is the book: this browser's copy is only for when it isn't)
   if (pick) layerMeta = readLayerMeta(pick);
   const bk = pick && pick.book;
   if (!BOOK && bk) { MINE = { title: cleanTitle(bk.title || '') || 'scorsby', colors: cleanColors(bk.colors), paper: cleanPaper(bk.paper), about: cleanAbout(bk.about) }; ScorsbyPaint.setPaperTint(MINE.paper); }
@@ -1385,30 +1383,22 @@ function liveSendMeta() {   // the book's owner changed the layers: the room kee
 // then the scans two by two, and the inside of the back cover last, on the right, facing the last page.
 // (the inside covers have their own spread key, i0, so every page's spread keeps the key it always had)
 const INSIDE = { front: DIR + '/inside-front.webp', facing: DIR + '/inside-facing.webp', back: DIR + '/inside-back.webp' };
-// blank spreads that are part of the book, for anyone to fill: after the letter that ends "what does love mean to you?"
-// (keep in step with BLANKS in the hearth's book.js)
-const BLANKS = { s09: ['b4'], s15: ['b8'], s22: ['b5'], s29: ['b9'], s32: ['b6'], s46: ['b7'], s57: ['b1', 'b2', 'b3'] };   // (room for others' pages, at the book's pauses)
-// scan spreads taken out of scorsby's book (removed_spreads.json, in step with publish_book.py): their pages stay in the files and
-// nothing after them is renumbered, so the spreads' names (and everything drawn on them online) stay where they are
-let REMOVED = new Set();
-let BLANK_FILES = new Set();   // (built-in blank spreads drawn on by their owner: their pages are files, blank-b8-left.webp ...)
-const blankPage = (b, side) => DIR + '/blank-' + b + '-' + side + '.webp';
+// each spread's name for good (keys.json, beside the page list): pages are renumbered when a spread is added or taken out,
+// but a spread keeps its name, so what's drawn on it online stays on it. (no list: s01, s02, ... by position)
+let SPREAD_KEYS = [];
 function notebookSpreads(files) {
   const out = [{ key: 'i0', kind: 'base', left: INSIDE.front, right: INSIDE.facing, overlay: null }];
-  for (let i = 0; i < files.length; i += 2) {
-    const key = 's' + String(i / 2 + 1).padStart(2, '0');
-    if (!REMOVED.has(key) || i + 2 >= files.length) out.push({ key, kind: 'base', left: files[i], right: files[i + 1] || null, overlay: null });   // (never the last: it faces the back cover)
-    for (const b of BLANKS[key] || []) if (!REMOVED.has(b)) out.push({ key: b, kind: 'new', fixed: true, left: BLANK_FILES.has(b) ? blankPage(b, 'left') : null, right: BLANK_FILES.has(b) ? blankPage(b, 'right') : null, overlay: null });
-  }
+  const name = (k) => SPREAD_KEYS[k] || 's' + String(k + 1).padStart(2, '0');
+  for (let i = 0; i < files.length; i += 2) out.push({ key: name(i / 2), kind: 'base', left: files[i], right: files[i + 1] || null, overlay: null });
   const last = out[out.length - 1];
   if (last.key !== 'i0' && !last.right) last.right = INSIDE.back;   // (an odd last page: the back cover faces it)
-  else out.push({ key: 's' + String(files.length / 2 + 1).padStart(2, '0'), kind: 'base', left: null, right: INSIDE.back, overlay: null });
+  else out.push({ key: name(files.length / 2), kind: 'base', left: null, right: INSIDE.back, overlay: null });
   return out;
 }
 async function onlineSpreads(list) {   // the book's spreads, as the hearth lists them (scorsby's: its scans, by number)
   let files = [];
   if (!BOOK) { try { files = await (await fetch(filesGet(`${DIR}/manifest.json`), { cache: 'no-store' })).json(); } catch (e) {} }
-  if (!BOOK) { try { const r = await fetch(filesGet(`${DIR}/blanks.json`), { cache: 'no-store' }); if (r.ok) BLANK_FILES = new Set(await r.json()); } catch (e) {} }
+  if (!BOOK) { try { const r = await fetch(filesGet(`${DIR}/keys.json`), { cache: 'no-store' }); if (r.ok) SPREAD_KEYS = await r.json(); } catch (e) {} }
   if (!BOOK) try {   // (each page picture by its fingerprint: kept by the browser till it changes, never asked about again)
     const h = await (await fetch(filesGet(`${DIR}/hashes.json`), { cache: 'no-store' })).json();
     for (const [n, v] of Object.entries(h || {})) if (!fileVer.has(DIR + '/' + n)) fileVer.set(DIR + '/' + n, v);
@@ -1436,7 +1426,7 @@ function loadArgs(sp, i, dir) {   // what the editor needs to show spreads[i] (t
   return {
     key: sp.key, bw: null, overlay: sp.overlay, dir, layers: sp.layers, baseMeta: sp.baseMeta, preview: dir ? cachedPreview(sp) : null, cover: sp.kind === 'cover',
     title: sp.kind === 'cover' ? 'the cover' : sp.kind === 'new' && !BOOK ? 'new spread' : 'spread ' + i,
-    num: i, total: pageCount(), canDelete: (sp.kind === 'new' && !sp.fixed || (!BOOK && /^[sb]\d+$/.test(sp.key) && (ONLINE ? OWNER : fileSaving))) && pageCount() > 1 && !cardSides(sp).some(Boolean),   // (one of scorsby's own spreads, a scan or a built-in blank: its owner only, online or at home with serve.py)   // (the first and last spreads hold the covers' insides)
+    num: i, total: pageCount(), canDelete: (sp.kind === 'new' && !sp.fixed || (!BOOK && sp.kind === 'base' && (ONLINE ? OWNER : fileSaving))) && pageCount() > 1 && !cardSides(sp).some(Boolean),   // (one of scorsby's own spreads: its owner only, online, or at home with serve.py)   // (the first and last spreads hold the covers' insides)
     hasPrev: i > 0, hasNext: i < spreads.length - 1, atEnd: false,   // (turning on from the last spread to close the book: off for now. atEnd: true and hasNext: true bring it back)
   };
 }
@@ -1543,6 +1533,11 @@ async function openBook() {
         catch (e) { if (paint) paint.showToast(e.why || 'couldn’t add a spread just now'); }
         return;
       }
+      if (!BOOK && fileSaving) {   // (scorsby's book at home: two blank pages into the files, after this spread)
+        try { const r = await fetch('./__composition/add-spread?after=' + encodeURIComponent(spreads[at].key), { method: 'POST' }); if (!r.ok) throw new Error(await r.text()); }
+        catch (e) { if (paint) paint.showToast('couldn’t add a spread: ' + String(e.message || e).slice(0, 60)); return; }
+        location.replace(location.pathname + '?p=' + (at + 1)); return;
+      }
       const key = 'n' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36);
       spreads.splice(at + 1, 0, { key, kind: 'new', left: null, right: null, overlay: null });
       await persistAdded(); go(at + 1);
@@ -1554,10 +1549,10 @@ async function openBook() {
         catch (e) { if (paint) paint.showToast(e.why || 'couldn’t remove it just now'); }
         return;
       }
-      if (/^[sb]\d+$/.test(key)) {   // (one of scorsby's own: taken out of the book; its pages stay in the files, to put back by editing removed_spreads.json)
+      if (!BOOK && fileSaving && spreads[k].kind === 'base') {   // (one of scorsby's own, at home: its pages come out of the files; serve.py keeps them in pages_removed/)
         try { const r = await fetch('./__composition/remove-spread?key=' + encodeURIComponent(key), { method: 'POST' }); if (!r.ok) throw new Error(await r.text()); }
         catch (e) { if (paint) paint.showToast('couldn’t take it out: ' + String(e.message || e).slice(0, 60)); return; }
-        REMOVED.add(key); spreads.splice(k, 1); await show(Math.max(FIRST, k - 1), 0); return;
+        location.replace(location.pathname + '?p=' + Math.max(FIRST, k - 1)); return;   // (the book again, from the files as they are now)
       }
       spreads.splice(k, 1); try { await Store.saveOverlay(key, null); } catch (e) {}
       await persistAdded(); await show(Math.max(FIRST, k - 1), 0);
@@ -1615,8 +1610,7 @@ async function boot() {
     }
   }
   if (!BOOK && !ONLINE) {
-    try { const r = await fetch('./removed_spreads.json', { cache: 'no-store' }); if (r.ok) REMOVED = new Set(await r.json()); } catch (e) {}
-    try { const r = await fetch(`./${DIR}/blanks.json`, { cache: 'no-store' }); if (r.ok) BLANK_FILES = new Set(await r.json()); } catch (e) {}
+    try { const r = await fetch(`./${DIR}/keys.json`, { cache: 'no-store' }); if (r.ok) SPREAD_KEYS = await r.json(); } catch (e) {}
     const list = await (await fetch(filesGet(`${DIR}/manifest.json`), { cache: 'no-store' })).json();
     spreads.push(...notebookSpreads(list));
   }
@@ -1637,6 +1631,10 @@ async function boot() {
       let order = null; try { order = await Store.loadMeta('order'); } catch (e) {}
       if (!Array.isArray(order) || !order.length) { order = Array.from({ length: NEW_SPREADS }, (_, i) => 'p' + (i + 1)); try { await Store.saveMeta('order', order); } catch (e) {} }
       for (const key of order) spreads.push({ key, kind: 'new', left: null, right: null, overlay: st.overlays[key] || null });
+    } else if (fileSaving && (st.added || []).length) {   // (spreads added before they went into the files: into the files now, keeping their names)
+      for (const a of st.added) { try { await fetch('./__composition/add-spread?after=' + encodeURIComponent(a.after) + '&key=' + encodeURIComponent(a.key), { method: 'POST' }); } catch (e) {} }
+      try { await Store.saveAdded([]); } catch (e) {}
+      location.reload(); return;
     } else (st.added || []).forEach(a => {
       const at = spreads.findIndex(s => s.key === a.after); if (at < 0 || spreads.some(s => s.key === a.key)) return;
       spreads.splice(at + 1, 0, { key: a.key, kind: 'new', left: null, right: null, overlay: st.overlays[a.key] || null });

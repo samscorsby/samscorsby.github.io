@@ -1037,7 +1037,7 @@ function pdfPalette(pdf) {   // the book's colours, as one colour space every pa
 }
 async function pdfInk(pdf, flat, x0, w, pal) {   // columns x0..x0+w of a spread's drawing; the paper (0) see-through
   const a = new Uint8Array(w * H);
-  for (let y = 0; y < H; y++) { const r = y * W + x0, o = y * w; for (let i = 0; i < w; i++) { const v = flat[r + i]; a[o + i] = v === CLEAR ? 0 : v; } }
+  for (let y = 0; y < H; y++) { const r = y * W + x0, o = y * w; for (let i = 0; i < w; i++) { const v = flat[r + i]; a[o + i] = v === CLEAR || v === ScorsbyPaint.WHITE ? 0 : v; } }   // (white: see-through, the paper shows)
   const z = await deflate(a);
   return pdf.add(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${H} /ColorSpace ${pal} 0 R /BitsPerComponent 8 /Mask [0 0] /Interpolate false /Filter /FlateDecode /Length ${z.length} >>\nstream\n`, z, '\nendstream');
 }

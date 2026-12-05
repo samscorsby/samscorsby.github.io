@@ -4306,5 +4306,78 @@
    "A13_T918_HR1L_CH18.wav (john.l.stoll@nasa.gov, 2020), archive, 2020, Dec 3, 23:04 UTC"
   ],
   "heard_total": 76
+ },
+ {
+  "catalog": "ISA038",
+  "number": 38,
+  "title": "ISA038 Freta Digit Lowpass",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-05",
+  "time_utc": "07:00",
+  "made_utc": "2026-12-05T04:02+00:00",
+  "listened_hours": 23,
+  "length": 916.68,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Overflow Interior Freeze emporda Dream",
+    "duration": 285.6
+   },
+   {
+    "n": 2,
+    "title": "digit sums",
+    "duration": 211.3
+   },
+   {
+    "n": 3,
+    "title": "WST8 Rule 99 Xta",
+    "duration": 189.5
+   },
+   {
+    "n": 4,
+    "title": "Lowpass FT8 China Fold",
+    "duration": 144.44
+   },
+   {
+    "n": 5,
+    "title": "Piraten.FM piter √354 Revelation",
+    "duration": 85.84
+   }
+  ],
+  "cover": "archive/covers/ISA038.jpg",
+  "cover_png": "archive/covers/ISA038.png",
+  "palette": [
+   "#980CD1",
+   "#DE20E6",
+   "#6F1DB1",
+   "#381646",
+   "#F9F5FB"
+  ],
+  "seed": "1910997561733811561",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "Historical News and Speeches 1932-04-20 Prussian Interior Minister Carl Severing (1932), archive, 1932, Dec 4, 06:03 UTC",
+   "The Frank Sinatra Program 1945-10-24 Songs by Sinatra: I'll Buy That Dream (1945), archive, 1945, Dec 4, 22:03 UTC",
+   "emporda - aiguamolls, live microphone, Dec 4, 18:03 UTC",
+   "Sermon by Rev. T F Rutledge Beale Truth (), archive, Dec 4, 04:04 UTC",
+   "Adventures of Frank Merriwell 1949-02-26 The Incriminating Papers (1949), archive, 1949, Dec 4, 17:04 UTC",
+   "[TN015",
+   "Ep338_RS-25_Engines.mp3 (john.l.stoll@nasa.gov, 2024), archive, 2024, Dec 5, 02:04 UTC",
+   "China Radio Int. (E to FE), 5955.0 kHz AM via 0-30 MHz SDR, VU24DX, Kozhikode ,Kerala,India, Dec 4, 15:02 UTC",
+   "WSPR beacons, 40 m, 7038.6 kHz USB via skip.land #2 | ScratchMoney's 0-30 MHz Hi-Fi WIDE SDR (v1) | Full-wave 80m Skywire horizontal Loop",
+   "LZ1AQ Gordo-loop (switchable) BEST Kiwi SNR in South USA @ night!, Dec 4, 12:02 UTC",
+   "XSV Tianjin Radio (M to FE), 2750.0 kHz AM via 0-30 MHz SDR, JK1LOT,TOKYO,JAPAN, Dec 4, 14:02 UTC",
+   "WWV Colorado (m.ann.), 20000.0 kHz AM via 0.3-30 MHz 8-Channel SDR, W7PUA | Adair Village, Oregon, USA, Dec 4, 18:01 UTC",
+   "VLF receiver (Spring Brook Township, Pennsylvania, USA), natural radio via Jonathan Rizzo, Dec 4, 13:05 UTC",
+   "FT8 data, 80 m, 3573.0 kHz USB via 0-30 MHz SDR 13OZ1 🌍 | Donauwörth Germany, Dec 5, 00:01 UTC",
+   "FT8 data, 15 m, 21074.0 kHz USB via 0-30 MHz SDR, HB9CWK Heimiswil, Switzerland, Dec 4, 06:02 UTC",
+   "FT8 data, 30 m, 10136.0 kHz USB via ARI-Isola d'Ischia M.te Epomeo, Dec 5, 02:02 UTC",
+   "China Radio Int. (VN to SEA), 9550.0 kHz AM via 0-30 MHz SDR | Stowport, Tasmania, AU, Dec 4, 13:03 UTC",
+   "Piraten.FM - 3 (The Netherlands), internet radio, Dec 4, 12:02 UTC",
+   "piter fm (The Russian Federation), internet radio, Dec 4, 16:04 UTC"
+  ],
+  "heard_total": 19
  }
 ]

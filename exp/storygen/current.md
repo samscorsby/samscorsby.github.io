@@ -1,3 +1,3 @@
-### the midnight audit of the second cat
+### the great sausage jubilee of zlim-zlam
 
-scorsby tripped over a discarded router, emitting a polite *skronk-a-tonk*. "zizzou, is that the landlord?" beamed the husband from the dark. "nah, just the wi-fi ghost," chirped scorsby, executing a flawless downward-facing dog while barking in high-status *flim-flam dweeby-do*. across the hallway, a terrified suitor clutching a dead crow and a half-eaten bagel meowed twice to a confused wall. *rrombo dombo di di dai!* sang the household, fully euphoric, as they collectively mistook a rogue snail for a localized deity and married it on the spot.
+scorsby stuffed the horse-gut with potato-grout and whistled *rrombo dombo di di dai!* until the parish wolves tap-danced into a cage. the rat whispered, "wash your face first, puss," and vanished as the priest cried, "tax abolished!" scorsby grinned elastically, his teeth flashing *zorp!* while coins rained down.

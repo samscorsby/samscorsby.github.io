@@ -740,7 +740,7 @@ function open(opts) {
   const bctx = buf.getContext('2d'); const imgData = bctx.createImageData(W, H); const idat = imgData.data, id32 = new Uint32Array(idat.buffer);
   for (let i = 3; i < idat.length; i += 4) idat[i] = 255;
   let cur = null;                   // {key, title, canDelete} of the spread on screen
-  let tool = 'brush', lw = 2, bshape = 2, patIdx = 1, shapeStyle = 0, fillAll = false;
+  let tool = 'brush', lw = 2, bshape = 2, patIdx = 1, shapeStyle = 0, fillAll = true;   // (fill finds its edges in all the layers you can see, on any screen)
   let gradOn = false, rainbowOn = false, rainFg = null;   // (the bucket's dithered gradient; the brush's rainbow, and its colour right now)
   // how shaky your hand is (Goodies): lines, shapes, the brush and the eraser. 0 steady (to begin with), 1 a little, 2 lots
   let wobble = 0; try { wobble = Math.max(0, Math.min(2, +localStorage.getItem('composition-wobble') || 0)); } catch (e) {}
@@ -2377,11 +2377,10 @@ function open(opts) {
     const dpx = [3, 5, 8, 12, 18][lw] || 8; pSize.innerHTML = `<i style="width:${dpx}px;height:${dpx}px"></i>`;
   }
   let phoneOn = null;
-  let wasPhone = false;
   function phoneMode() {
     const on = isPhone(); if (on === phoneOn) return; phoneOn = on;
     root.classList.toggle('phone', on); closePop();
-    if (on) { pNumBox.append(pgPrev, pgLabel, pgNext); if (!wasPhone) { fillAll = true; wasPhone = true; syncUI(); } }   // (on a phone the bucket finds its edges in everything you see)
+    if (on) pNumBox.append(pgPrev, pgLabel, pgNext);
     else { pager.insertBefore(pgNext, pgAdd); pager.insertBefore(pgLabel, pgNext); pager.insertBefore(pgPrev, pgLabel); }   // (back in the pager, in their places)
     requestAnimationFrame(() => { try { onResize(); fitUR(); } catch (e) {} });
   }

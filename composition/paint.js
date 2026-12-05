@@ -305,6 +305,8 @@ const CSS = `
 #paint-root .mbar .status{align-self:center;padding:0 12px;font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 #paint-root .mbar .status.warn{font-weight:bold}
 #paint-root .mbar .status.busy{opacity:.55}
+#paint-root .mbar .badge{align-self:center;flex:none;margin-left:8px;padding:1px 8px;border-radius:9px;background:#ff2d95;color:#fff;font-weight:bold;font-size:11px;line-height:16px;white-space:nowrap;cursor:default}
+#paint-root.phone .mbar .badge{display:none}
 #paint-root .mbar button.done{white-space:nowrap;border:1px solid #000;background:#fff;font:inherit;font-weight:bold;margin:2px 4px;padding:0 12px;border-radius:3px;cursor:var(--cur-point)}
 #paint-root .mbar button.done:hover{background:#000;color:#fff}
 #paint-root .menu{position:absolute;top:100%;left:0;min-width:210px;background:#fff;border:1px solid #000;box-shadow:3px 3px 0 #000;color:#000;z-index:40;font-weight:normal;padding:2px 0}
@@ -2107,7 +2109,8 @@ function open(opts) {
       mbar.appendChild(m); mEls.push(m);
     });
     const sp = el('div', 'sp'); const dn = el('button', 'done close', rclose.innerHTML); dn.title = 'Close the book (your changes save by themselves)'; dn.setAttribute('aria-label', 'Close the book'); dn.addEventListener('click', closeBook);
-    mbar.append(sp, statusEl, titleEl, fsButton('done fs'), dn);
+    if (opts.badge) { const bg = el('div', 'badge', opts.badge); bg.title = opts.badgeTip || ''; mbar.append(sp, bg); } else mbar.append(sp);   // (e.g. the moderator, editing the live book)
+    mbar.append(statusEl, titleEl, fsButton('done fs'), dn);
   }
   function toggleMenu(mi) {
     closeMenus(); if (openMenu === mi) { openMenu = null; return; }

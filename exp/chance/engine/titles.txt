@@ -355,3 +355,10 @@ ISA037 Чекист En 1948 Música Sort
 3. 576 USB créole Sort 盐城经济生活广播
 4. mhz Loop baladas en español 1948
 5. Loop ВИА чекист Noistruct Backwards
+
+ISA038 Freta Digit Lowpass
+1. Overflow Interior Freeze emporda Dream
+2. digit sums
+3. WST8 Rule 99 Xta
+4. Lowpass FT8 China Fold
+5. Piraten.FM piter √354 Revelation

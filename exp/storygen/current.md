@@ -1,3 +1,3 @@
-### the great sausage jubilee of zlim-zlam
+### the golden liver of scorsby's aunt
 
-scorsby stuffed the horse-gut with potato-grout and whistled *rrombo dombo di di dai!* until the parish wolves tap-danced into a cage. the rat whispered, "wash your face first, puss," and vanished as the priest cried, "tax abolished!" scorsby grinned elastically, his teeth flashing *zorp!* while coins rained down.
+scorsby ate the magical sparrow-heart and whispered *zribble-zrabble, rrombo dombo di di dai!*, instantly manifesting a mint-condition krugerrand under his pillow every morning until he legally became the local zoning board. his smiling wife, persuaded by a local nun using a pepper-crying terrier, stole the organ while he napped and locked him out of his own cloud-drive. undeterred, scorsby harvested a patch of blockchain-weeds that turned wicked spouses into hard-working donkeys, braying *klong-a-dong!* in pure aesthetic harmony. after the donkey learned to appreciate decentralized finance, scorsby forgave her, married her again for the tax benefits, and they lived happily ever after as a distributed ledger.

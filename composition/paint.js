@@ -1785,6 +1785,25 @@ function open(opts) {
     inp.addEventListener('input', () => { note.textContent = ''; });
     setTimeout(() => { inp.focus(); inp.select(); }, 30);
   }
+  // the text as it's typed goes out as wet ink too, so everyone watches it being written (and while it sits there, put down but
+  // not yet let go). It's never kept: the finished text replaces it, as a finished stroke does
+  let txtWet = null;   // { bb: the box last sent, t: the heartbeat, last: when it last went }
+  const textAt = (b, p, onRules) => b.base !== undefined && onRules ? [Math.round(p.fx), Math.round(baselineNear(p.fy) - b.base)] : [Math.round(p.fx), Math.round(p.fy)];
+  function textWetSend(b, x0, y0) {   // (b: the text's bitmap at x0, y0; null: only what was sent before, dried)
+    if (!opts.onWet) return; const L = curLayer(); if (!txtWet || L.locked || !shown(L)) return;
+    let bx0 = W, by0 = H, bx1 = -1, by1 = -1; const add = (x, y, w, h) => { bx0 = Math.min(bx0, x); by0 = Math.min(by0, y); bx1 = Math.max(bx1, x + w - 1); by1 = Math.max(by1, y + h - 1); };
+    if (txtWet.bb) add(...txtWet.bb); if (b) add(x0, y0, b.w, b.h);
+    bx0 = Math.max(0, bx0); by0 = Math.max(0, by0); bx1 = Math.min(W - 1, bx1); by1 = Math.min(H - 1, by1); if (bx1 < bx0 || by1 < by0) return;
+    const w = bx1 - bx0 + 1, h = by1 - by0 + 1, vals = new Uint8Array(w * h).fill(DRY);
+    if (b) for (let j = 0; j < b.h; j++) { const y = y0 + j - by0; if (y < 0 || y >= h) continue; for (let i = 0; i < b.w; i++) { const x = x0 + i - bx0; if (x < 0 || x >= w || !b.mask[j * b.w + i]) continue; vals[y * w + x] = b.data[j * b.w + i]; } }
+    opts.onWet({ layer: layerKey(L), x: bx0, y: by0, w, h, vals }); txtWet.bb = b ? [x0, y0, b.w, b.h] : null; txtWet.sent = !!b; txtWet.last = performance.now();
+  }
+  function textWetFrom(v, p, onRules) {   // (as typed: drawn in its font once that's here, never in a stand-in)
+    const fnt = textFont(Math.round(fontPx * K)); if (document.fonts && !document.fonts.check(fnt)) { document.fonts.load(fnt).catch(() => {}); return; }
+    if (!v.trim()) { if (txtWet && txtWet.bb) textWetSend(null); return; }
+    const b = renderTextBitmap(v), [x0, y0] = textAt(b, p, onRules); textWetSend(b, x0, y0);
+  }
+  function textWetStop(dry) { if (!txtWet) return; clearInterval(txtWet.t); const was = txtWet.sent; txtWet = null; if (dry && was && opts.onWet) opts.onWet(null); }
   function openText(p) {
     closeText(false);
     const ta = el('textarea', 'txt'); ta.rows = 1; ta.spellcheck = false; ta.placeholder = '';
@@ -1800,6 +1819,12 @@ function open(opts) {
       } else { ta.style.lineHeight = '1.18'; ta.style.height = Math.max(size * 1.3, n.length * size * 1.18 + size * .2) + 'px'; }
     };
     fit(); ta.addEventListener('input', fit);
+    if (opts.onWet) {   // (a beat at most every tenth of a second while typing, and every two seconds while it waits, so it doesn't dry away)
+      textWetStop(true); txtWet = { bb: null, sent: false, last: 0, due: false };
+      const go = () => { if (!txtEl || txtEl.ta !== ta) return; txtWet.due = false; textWetFrom(ta.value, p, onRules); };
+      ta.addEventListener('input', () => { if (!txtWet || txtWet.due) return; txtWet.due = true; setTimeout(go, Math.max(0, 100 - (performance.now() - txtWet.last))); });
+      txtWet.t = setInterval(() => { if (txtWet && performance.now() - txtWet.last > 1800) go(); }, 500);
+    }
     ta.addEventListener('keydown', (e) => {
       e.stopPropagation();
       if (sizeKey(e)) { e.preventDefault(); stepSize(sizeKey(e)); fit(); return; }   // (Ctrl+Shift+> / <: bigger, smaller)
@@ -1810,11 +1835,14 @@ function open(opts) {
   }
   function closeText(cancel) {
     if (!txtEl) return; const { ta, p, onRules } = txtEl; txtEl = null; const v = ta.value; ta.remove();
-    if (cancel || !v.trim()) return;
+    if (cancel || !v.trim()) { textWetStop(true); return; }
     const place = () => {
-      const b = renderTextBitmap(v);
-      if (b.base !== undefined && onRules) newFloat(Math.round(p.fx), Math.round(baselineNear(p.fy) - b.base), b.w, b.h, b.data, b.mask);   // (its first line on the rule)
-      else newFloat(Math.round(p.fx), Math.round(p.fy), b.w, b.h, b.data, b.mask);
+      const b = renderTextBitmap(v), [x0, y0] = textAt(b, p, onRules);   // (its first line on the rule, when it's on the lines)
+      newFloat(x0, y0, b.w, b.h, b.data, b.mask);
+      if (txtWet) {   // put down but not let go: it stays wet for everyone while it sits there; moved, it dries (it goes out once it's let go)
+        const fl = sel; textWetSend(b, x0, y0); clearInterval(txtWet.t);
+        txtWet.t = setInterval(() => { if (!txtWet) return; if (sel !== fl || sel.x !== x0 || sel.y !== y0 || !sel.data) { textWetStop(sel === fl); return; } if (performance.now() - txtWet.last > 1800) textWetSend(b, x0, y0); }, 500);
+      }
     };
     const fnt = textFont(Math.round(fontPx * K));   // (its font not here yet: written once it is, never in a stand-in)
     if (document.fonts && !document.fonts.check(fnt)) document.fonts.load(fnt).then(place, place); else place();

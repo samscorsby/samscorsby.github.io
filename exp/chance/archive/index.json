@@ -4473,5 +4473,110 @@
    "CNR1 Jammer/Firedrake (M to FE), 9230.0 kHz AM via 0-30 MHz SDR | Cyprus, Dec 5, 05:02 UTC"
   ],
   "heard_total": 30
+ },
+ {
+  "catalog": "ISA040",
+  "number": 40,
+  "title": "ISA040 Speculate Sample Eyes",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-07",
+  "time_utc": "07:01",
+  "made_utc": "2026-12-07T04:02+00:00",
+  "listened_hours": 24,
+  "length": 1643.92,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "George L Smyth Spectral",
+    "duration": 294.37
+   },
+   {
+    "n": 2,
+    "title": "Freeze Revelation France fun",
+    "duration": 74.85
+   },
+   {
+    "n": 3,
+    "title": "Spanish rest-europe Sample Hold",
+    "duration": 408.44
+   },
+   {
+    "n": 4,
+    "title": "jasper Backwash rock 7074",
+    "duration": 101.27
+   },
+   {
+    "n": 5,
+    "title": "Backwards Near Bristol UK",
+    "duration": 60.08
+   },
+   {
+    "n": 6,
+    "title": "Germany Granulate 2x2",
+    "duration": 216.2
+   },
+   {
+    "n": 7,
+    "title": "2016 eyes Indonesian",
+    "duration": 488.71
+   }
+  ],
+  "cover": "archive/covers/ISA040.jpg",
+  "cover_png": "archive/covers/ISA040.png",
+  "palette": [
+   "#4921AB",
+   "#8130C5",
+   "#3A2B91",
+   "#241841",
+   "#F7F5FB"
+  ],
+  "seed": "813170661706196426",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "Sounds Of Ambience Show #71 - Jukka-Pekka Kervinen and Draff Krimmy (George L Smyth), archive, Dec 6, 12:03 UTC",
+   "2880-Gemini-8_Air-to-Ground_and_Post-Flight-Press-Conference-2.wav (john.l.stoll@nasa.gov, 2017), archive, 2017, Dec 7, 02:03 UTC",
+   "2 m amateur, 145.3182 MHz NFM via OpenWebRX sdr2forbord.la4m.no | LA4M, Dec 6, 14:03 UTC",
+   "Give All To Love (Ralph Waldo Emerson, 2009), archive, 2009, Dec 6, 11:03 UTC",
+   "anx02 (Miquel Parera Jaques), archive, Dec 6, 11:03 UTC",
+   "Menace De Mort (the.synthetic.awakening, 2019), archive, 2019, Dec 6, 14:03 UTC",
+   "Nicholas Nickleby (Version 4) (Charles Dickens, 2017), archive, 2017, Dec 6, 05:03 UTC",
+   "usti nad labem - duul, live microphone, Dec 6, 07:04 UTC",
+   "TFK US Navy Grindavik, 37.5 kHz AM via 0-30 MHz SDR | DL3ZID Schwerin, Dec 6, 16:02 UTC",
+   "2003-2005 (IRISONO), archive, Dec 6, 23:03 UTC",
+   "Kalai Fm-TAMIL (Tamil Nadu, India), internet radio, Dec 7, 03:08 UTC",
+   "Romaradio IAR (I to SEu), 1925.0 kHz AM via 0-30 MHz SDR Auxerre France, Dec 6, 21:03 UTC",
+   "Radyo Romantik Türk (Turkey, Türkiye), internet radio, Dec 6, 10:03 UTC",
+   "Evah Blaze Radio (Barbados), internet radio, Dec 7, 01:04 UTC",
+   "Smooth Jazz Classics by Cloud Jazz (Madrid, Spain), internet radio, Dec 6, 11:02 UTC",
+   "Roanoke Valley Gospel Broadcasting - Salem, Virginia (Virginia, The United States Of America), internet radio, Dec 6, 23:03 UTC",
+   "liberec - v rokli liberec, live microphone, Dec 6, 08:04 UTC",
+   "Radio Nattsudd (Sweden, Sweden), internet radio, Dec 6, 09:03 UTC",
+   "广东珠江经济台 (Kwangtung, China), internet radio, Dec 7, 03:07 UTC",
+   "jasper_ridge, live microphone, Dec 6, 04:04 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via F5LFE - North Burgundy KiwiSDR 0-30 MHZ | Marsangy (89), France, Dec 6, 05:01 UTC",
+   "FSJ Radio - XRN Australia (Australia), internet radio, Dec 6, 17:04 UTC",
+   "البشائر | Al Bachaer (Lebanon), internet radio, Dec 6, 11:03 UTC",
+   "Diagonally Opposing Eyebrows (Jazzaria.com, 2017), archive, 2017, Dec 6, 04:03 UTC",
+   "70 cm amateur, 435.2011 MHz NFM via OpenWebRX sdr.dot.mk | Z32VSA, Dec 6, 06:05 UTC",
+   "Sunlight FM (Reunion), internet radio, Dec 6, 05:03 UTC",
+   "Clasica FM919 (Antioquia, Colombia), internet radio, Dec 6, 04:03 UTC",
+   "إذاعة صوت المقاومة (Yemen, Yemen), internet radio, Dec 7, 03:07 UTC",
+   "Radio Marti (S to CUB), 6060.0 kHz AM via G3SDH. 0-30 MHz KiwiSDR. Wellbrook Loop. | Near Bristol, UK, Dec 6, 06:02 UTC",
+   "WSPR beacons, 40 m, 7038.6 kHz USB via 0-30 MHz SDR, DF3AF | Lippstadt -Bad Waldliesborn, Dec 6, 11:01 UTC",
+   "Channel Marker S, 3593.9 kHz CW via DG5DH | Langenberg, Germany, Dec 7, 00:02 UTC",
+   "Novosibir Volmet x07,37 (R to CIS), 11318.0 kHz USB via ARI-Isola d'Ischia M.te Epomeo, Dec 6, 08:03 UTC",
+   "FT8 data, 20 m, 14074.0 kHz USB via 0-30 MHz SDR @ DB0HX | Höxter, Germany, Dec 6, 14:01 UTC",
+   "FT8 data, 30 m, 10136.0 kHz USB via linkz - kiwi 3 | Isere, France, Dec 6, 04:01 UTC",
+   "Radio Marketescu Travel (Timisoara, Romania), internet radio, Dec 7, 00:03 UTC",
+   "China Radio Int. (M to EAf), 7205.0 kHz AM via 0-30 MHz SDR, EA2RCF Radioclub Foronda. | Vitoria-Gasteiz, Spain, Dec 6, 20:01 UTC",
+   "Seven Radio (Indonesia, Indonesia), internet radio, Dec 6, 08:04 UTC",
+   "Πολύγυρος Χαλκιδική (Halkidiki, Greece), internet radio, Dec 6, 19:03 UTC",
+   "[Roots0048",
+   "shortwave, 9710.2 kHz AM via OpenWebRX noradio86.ddns.net:8073 | OpenWebRX de Poitiers 86 (Smarves) HF (160,80,45,40,30,31,20,16,15,12,11,10 & 6m), Dec 6, 07:04 UTC",
+   "DCF77 Mainflingen, 77.5 kHz AM via 0-30 MHZ KIWISDR | Kamen, Germany, Dec 6, 19:02 UTC"
+  ],
+  "heard_total": 41
  }
 ]

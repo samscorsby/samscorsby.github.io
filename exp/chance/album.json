@@ -1,19 +1,19 @@
 {
- "title": "ISA039 Red Lowpass Freeze OH",
+ "title": "ISA040 Speculate Sample Eyes",
  "artist": "ScorsBT4",
- "released": "2026-12-06",
+ "released": "2026-12-07",
  "about": "All computer programming is basically question asking, rather than choice making.",
  "about_by": "John Cage, 1985",
  "about_link": "https://www.youtube.com/watch?v=9GqHikJSQhQ",
  "credits": [
-  "created December 6, 2026, 04:03 UTC",
-  "Impermanence Series A · ISA039",
+  "created December 7, 2026, 04:02 UTC",
+  "Impermanence Series A · ISA040",
   "",
   "questions by Samuel John Scorsby",
   "",
-  "Over the course of a day, ScorsBT4 listened to the world, gathering 362 moments of radio: shortwave from receivers around the world, radio amateurs and broadcasters above shortwave, FM and internet stations, open microphones on rooftops, in gardens and in canals, hydrophones in the sea, the earth's own natural radio, and old recordings from the Internet Archive. It kept only what had something in it. In the spirit of John Cage's aleatoric compositional methods, particularly inspired by his piece \"Fontana Mix\", it threw the dice: which sounds belong together, which patterns of data to fuse them with (cellular automata, bytebeat formulas, number sequences, sorting algorithms), how long each song should be, and where it should go. 30 of those moments are in these songs. Nothing was chosen by hand.",
+  "Over the course of a day, ScorsBT4 listened to the world, gathering 364 moments of radio: shortwave from receivers around the world, radio amateurs and broadcasters above shortwave, FM and internet stations, open microphones on rooftops, in gardens and in canals, hydrophones in the sea, the earth's own natural radio, and old recordings from the Internet Archive. It kept only what had something in it. In the spirit of John Cage's aleatoric compositional methods, particularly inspired by his piece \"Fontana Mix\", it threw the dice: which sounds belong together, which patterns of data to fuse them with (cellular automata, bytebeat formulas, number sequences, sorting algorithms), how long each song should be, and where it should go. 41 of those moments are in these songs. Nothing was chosen by hand.",
   "",
-  "This album is impermanent. The broadcasts collected are gone. The recordings it gathered were thrown away once it was made. Tomorrow it will be replaced by another, which will never be heard again either. Each day the chance that it is the last grows: today's was 1 in 327, tomorrow's is 1 in 326. It exists for a day. Listen while it's here. More info on the project.",
+  "This album is impermanent. The broadcasts collected are gone. The recordings it gathered were thrown away once it was made. Tomorrow it will be replaced by another, which will never be heard again either. Each day the chance that it is the last grows: today's was 1 in 326, tomorrow's is 1 in 325. It exists for a day. Listen while it's here. More info on the project.",
   "",
   "open microphones: Locus Sonus Locustream (locusonus.org)",
   "archive recordings: the Internet Archive (archive.org), openly licensed collections",
@@ -21,38 +21,49 @@
  ],
  "more": "https://scorsby.us/blog/2026-10-29_the_medium,_the_mirror,_and_the_music.html",
  "heard": [
-  "ΡΑΔΙΟ ΑΛΙΒΕΡΙ 1 (Aliveri, Greece), internet radio, Dec 5, 23:03 UTC",
-  "Raadio 2 HQ (Estonia), internet radio, Dec 6, 02:03 UTC",
-  "ULUSAL ARABESK (Türkiye), internet radio, Dec 5, 21:02 UTC",
-  "Aunt Jane's Nieces on Vacation (L. Frank Baum, 2013), archive, 2013, Dec 5, 19:02 UTC",
-  "Morecambe - Bare Village, live microphone, Dec 5, 10:03 UTC",
-  "Rhymes of a Red Cross Man (Robert W. Service, 2018), archive, 2018, Dec 5, 13:03 UTC",
-  "[GT419",
-  "ogg/vorbis stream, live microphone, Dec 5, 12:04 UTC",
-  "2 m amateur, 144.8201 MHz NFM via OpenWebRX rx.oh6ah.fi | OH6AH - Club Station - Seinäjoki - Finland, Dec 6, 02:04 UTC",
-  "Zwolle - Langenholte, live microphone, Dec 5, 06:05 UTC",
-  "St.Eric (Zuid-Holland, The Netherlands), internet radio, Dec 6, 03:04 UTC",
-  "Avtoradio (Kyiv, Ukraine), internet radio, Dec 6, 02:03 UTC",
-  "Park FM (Budapest, Hungary), internet radio, Dec 5, 04:03 UTC",
-  "Klassikaraadio (128 kbps Ogg Opus) | Eesti Rahvusringhääling | klassikaraadio.err.ee (Estonia), internet radio, Dec 5, 12:03 UTC",
-  "Kairos FM (Honduras, Honduras), internet radio, Dec 5, 18:02 UTC",
-  "Jack Teagarden and His Orchestra 1931 Beale Street Corner (1931), archive, 1931, Dec 5, 10:03 UTC",
-  "Ананасы в шампанском (Igor Severyanin, 2020), archive, 2020, Dec 6, 02:04 UTC",
-  "Radio Noise We Love 80s (Bucharest, Romania), internet radio, Dec 5, 09:03 UTC",
-  "Radio Folklore 90 (Argentina), internet radio, Dec 5, 17:05 UTC",
-  "Boka News (Montenegro), internet radio, Dec 6, 00:03 UTC",
-  "Rádio Gospel Campinas (Brazil, Brazil), internet radio, Dec 5, 21:02 UTC",
-  "Crooner Radio Classic Gold (France), internet radio, Dec 6, 00:03 UTC",
-  "FT8 data, 17 m, 18100.0 kHz USB via KW5USA | KiwiSDR, Dec 5, 17:02 UTC",
-  "FriendChatZone Radio (Pakistan), internet radio, Dec 6, 02:03 UTC",
-  "Radio Parma (Italy), internet radio, Dec 5, 23:02 UTC",
-  "Voice of Turkey (TU to Eu), 5980.0 kHz AM via 0-30 MHz SDR | DL3ZID Schwerin, Dec 5, 20:01 UTC",
-  "Rostov Volmet x25,55 (R to CIS), 6617.0 kHz USB via 0-30 MHz SDR | 52249 Eschweiler - Germany, Dec 6, 02:02 UTC",
-  "WSPR beacons, 40 m, 7038.6 kHz USB via 0-32 MHz SDR Vertical HF, SQ5BPD/SQ5ALQ, POLAND | Warszawa, Dec 5, 13:02 UTC",
-  "FT4 data, 20 m, 14080.0 kHz USB via N8GA Flatfoot KiwiSDR #1 | Cable, OH, Dec 5, 14:01 UTC",
-  "CNR1 Jammer/Firedrake (M to FE), 9230.0 kHz AM via 0-30 MHz SDR | Cyprus, Dec 5, 05:02 UTC"
+  "Sounds Of Ambience Show #71 - Jukka-Pekka Kervinen and Draff Krimmy (George L Smyth), archive, Dec 6, 12:03 UTC",
+  "2880-Gemini-8_Air-to-Ground_and_Post-Flight-Press-Conference-2.wav (john.l.stoll@nasa.gov, 2017), archive, 2017, Dec 7, 02:03 UTC",
+  "2 m amateur, 145.3182 MHz NFM via OpenWebRX sdr2forbord.la4m.no | LA4M, Dec 6, 14:03 UTC",
+  "Give All To Love (Ralph Waldo Emerson, 2009), archive, 2009, Dec 6, 11:03 UTC",
+  "anx02 (Miquel Parera Jaques), archive, Dec 6, 11:03 UTC",
+  "Menace De Mort (the.synthetic.awakening, 2019), archive, 2019, Dec 6, 14:03 UTC",
+  "Nicholas Nickleby (Version 4) (Charles Dickens, 2017), archive, 2017, Dec 6, 05:03 UTC",
+  "usti nad labem - duul, live microphone, Dec 6, 07:04 UTC",
+  "TFK US Navy Grindavik, 37.5 kHz AM via 0-30 MHz SDR | DL3ZID Schwerin, Dec 6, 16:02 UTC",
+  "2003-2005 (IRISONO), archive, Dec 6, 23:03 UTC",
+  "Kalai Fm-TAMIL (Tamil Nadu, India), internet radio, Dec 7, 03:08 UTC",
+  "Romaradio IAR (I to SEu), 1925.0 kHz AM via 0-30 MHz SDR Auxerre France, Dec 6, 21:03 UTC",
+  "Radyo Romantik Türk (Turkey, Türkiye), internet radio, Dec 6, 10:03 UTC",
+  "Evah Blaze Radio (Barbados), internet radio, Dec 7, 01:04 UTC",
+  "Smooth Jazz Classics by Cloud Jazz (Madrid, Spain), internet radio, Dec 6, 11:02 UTC",
+  "Roanoke Valley Gospel Broadcasting - Salem, Virginia (Virginia, The United States Of America), internet radio, Dec 6, 23:03 UTC",
+  "liberec - v rokli liberec, live microphone, Dec 6, 08:04 UTC",
+  "Radio Nattsudd (Sweden, Sweden), internet radio, Dec 6, 09:03 UTC",
+  "广东珠江经济台 (Kwangtung, China), internet radio, Dec 7, 03:07 UTC",
+  "jasper_ridge, live microphone, Dec 6, 04:04 UTC",
+  "FT8 data, 40 m, 7074.0 kHz USB via F5LFE - North Burgundy KiwiSDR 0-30 MHZ | Marsangy (89), France, Dec 6, 05:01 UTC",
+  "FSJ Radio - XRN Australia (Australia), internet radio, Dec 6, 17:04 UTC",
+  "البشائر | Al Bachaer (Lebanon), internet radio, Dec 6, 11:03 UTC",
+  "Diagonally Opposing Eyebrows (Jazzaria.com, 2017), archive, 2017, Dec 6, 04:03 UTC",
+  "70 cm amateur, 435.2011 MHz NFM via OpenWebRX sdr.dot.mk | Z32VSA, Dec 6, 06:05 UTC",
+  "Sunlight FM (Reunion), internet radio, Dec 6, 05:03 UTC",
+  "Clasica FM919 (Antioquia, Colombia), internet radio, Dec 6, 04:03 UTC",
+  "إذاعة صوت المقاومة (Yemen, Yemen), internet radio, Dec 7, 03:07 UTC",
+  "Radio Marti (S to CUB), 6060.0 kHz AM via G3SDH. 0-30 MHz KiwiSDR. Wellbrook Loop. | Near Bristol, UK, Dec 6, 06:02 UTC",
+  "WSPR beacons, 40 m, 7038.6 kHz USB via 0-30 MHz SDR, DF3AF | Lippstadt -Bad Waldliesborn, Dec 6, 11:01 UTC",
+  "Channel Marker S, 3593.9 kHz CW via DG5DH | Langenberg, Germany, Dec 7, 00:02 UTC",
+  "Novosibir Volmet x07,37 (R to CIS), 11318.0 kHz USB via ARI-Isola d'Ischia M.te Epomeo, Dec 6, 08:03 UTC",
+  "FT8 data, 20 m, 14074.0 kHz USB via 0-30 MHz SDR @ DB0HX | Höxter, Germany, Dec 6, 14:01 UTC",
+  "FT8 data, 30 m, 10136.0 kHz USB via linkz - kiwi 3 | Isere, France, Dec 6, 04:01 UTC",
+  "Radio Marketescu Travel (Timisoara, Romania), internet radio, Dec 7, 00:03 UTC",
+  "China Radio Int. (M to EAf), 7205.0 kHz AM via 0-30 MHz SDR, EA2RCF Radioclub Foronda. | Vitoria-Gasteiz, Spain, Dec 6, 20:01 UTC",
+  "Seven Radio (Indonesia, Indonesia), internet radio, Dec 6, 08:04 UTC",
+  "Πολύγυρος Χαλκιδική (Halkidiki, Greece), internet radio, Dec 6, 19:03 UTC",
+  "[Roots0048",
+  "shortwave, 9710.2 kHz AM via OpenWebRX noradio86.ddns.net:8073 | OpenWebRX de Poitiers 86 (Smarves) HF (160,80,45,40,30,31,20,16,15,12,11,10 & 6m), Dec 6, 07:04 UTC",
+  "DCF77 Mainflingen, 77.5 kHz AM via 0-30 MHZ KIWISDR | Kamen, Germany, Dec 6, 19:02 UTC"
  ],
- "heard_total": 30,
+ "heard_total": 41,
  "tags": [
   "chance",
   "radio",
@@ -63,90 +74,90 @@
  "tracks": [
   {
    "n": 1,
-   "title": "Raadio Revelation Sort ARABESK",
-   "duration": 100.76,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/01.mp3"
+   "title": "George L Smyth Spectral",
+   "duration": 294.37,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/01.mp3"
   },
   {
    "n": 2,
-   "title": "Chance Gate Auross 2018 Vacation Red",
-   "duration": 268.97,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/02.mp3"
+   "title": "Freeze Revelation France fun",
+   "duration": 74.85,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/02.mp3"
   },
   {
    "n": 3,
-   "title": "Dutch Spanish Lowpass",
-   "duration": 109.26,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/03.mp3"
+   "title": "Spanish rest-europe Sample Hold",
+   "duration": 408.44,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/03.mp3"
   },
   {
    "n": 4,
-   "title": "99 BPM Igor",
-   "duration": 97.07,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/04.mp3"
+   "title": "jasper Backwash rock 7074",
+   "duration": 101.27,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/04.mp3"
   },
   {
    "n": 5,
-   "title": "t Mosaic Loise Folklore Revelation Montenegro",
-   "duration": 93.48,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/05.mp3"
+   "title": "Backwards Near Bristol UK",
+   "duration": 60.08,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/05.mp3"
   },
   {
    "n": 6,
-   "title": "Hold Freeze Colorado pakistani",
-   "duration": 130.1,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/06.mp3"
+   "title": "Germany Granulate 2x2",
+   "duration": 216.2,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/06.mp3"
   },
   {
    "n": 7,
-   "title": "OH XOR China Integrate Shuffle Firedrake",
-   "duration": 213.45,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/07.mp3"
+   "title": "2016 eyes Indonesian",
+   "duration": 488.71,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/07.mp3"
   }
  ],
- "cover": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/cover.jpg",
- "cover_small": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/cover_small.jpg",
- "banner": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/banner.jpg",
- "cover_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/cover.png",
- "cover_small_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/cover_small.png",
+ "cover": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/cover.jpg",
+ "cover_small": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/cover_small.jpg",
+ "banner": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/banner.jpg",
+ "cover_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/cover.png",
+ "cover_small_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/cover_small.png",
  "downloads": [
   {
    "format": "MP3",
    "note": "320 kbps",
-   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/SBT4-ISA039-2026-12-06-mp3.zip",
-   "bytes": 43248801
+   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/SBT4-ISA040-2026-12-07-mp3.zip",
+   "bytes": 68946098
   },
   {
    "format": "WAV",
    "note": "24-bit/48kHz",
-   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-06/SBT4-ISA039-2026-12-06-wav.zip",
-   "bytes": 293792893
+   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2026-12-07/SBT4-ISA040-2026-12-07-wav.zip",
+   "bytes": 475836228
   }
  ],
  "mood": {
-  "brightness": 0.244,
-  "energy": 0.608,
-  "noise": 0.291,
-  "motion": 0.234
+  "brightness": 0.161,
+  "energy": 0.648,
+  "noise": 0.077,
+  "motion": 0.0
  },
  "palette": [
-  "#7C2CA5",
-  "#BE3C87",
-  "#47348D",
-  "#341A42",
-  "#F9F6FA"
+  "#4921AB",
+  "#8130C5",
+  "#3A2B91",
+  "#241841",
+  "#F7F5FB"
  ],
- "number": 39,
+ "number": 40,
  "series": "Impermanence Series A",
- "catalog": "ISA039",
- "day": "2026-12-06",
+ "catalog": "ISA040",
+ "day": "2026-12-07",
  "time_utc": "07:01",
- "made_utc": "2026-12-06T04:03+00:00",
- "listened_hours": 22,
- "odds": 327,
+ "made_utc": "2026-12-07T04:02+00:00",
+ "listened_hours": 24,
+ "odds": 326,
  "last": false,
  "pure": false,
- "seed": "299102227812040956",
- "generated_from": "album_2026-12-06_040343_fontana",
- "published": "2026-12-06T07:01:43"
+ "seed": "813170661706196426",
+ "generated_from": "album_2026-12-07_040258_fontana",
+ "published": "2026-12-07T07:01:33"
 }

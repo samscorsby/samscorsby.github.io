@@ -2407,6 +2407,7 @@ function open(opts) {
   tapHold(pMore, () => popFrom === pMore ? closePop() : pop(pMore, (m) => rows(m, [   // (tapped again: closed)
     ['text…', () => setTimeout(() => textPop(pMore), 0)], ['shapes…', () => setTimeout(() => shapesPop(pMore), 0)],
     ['line quality…', () => setTimeout(() => pop(pMore, (m) => rows(m, ['steady', 'wobbly', 'very wobbly'].map((n, i) => [n, () => setWobble(i), () => wobble === i]))), 0)],
+    ['kaleidoscope background', () => { toggleDesk(); needRender = true; kick(); }, () => deskOn],   // (the marbled desk behind the book: on or off, remembered)
     ['select', () => setTool('marquee')], ['magic select', () => setTool('magic')], ['spray can', () => setTool('spray')], ['eyedropper', () => setTool('eyedrop')],
     ['about this book', () => setTimeout(() => opts.showAbout ? (closePop(), opts.showAbout()) : pop(pMore, (m) => {
       const b = opts.bookAbout ? opts.bookAbout() : { title: 'scorsby’s composition', about: 'a composition book by scorsby' };

@@ -363,14 +363,14 @@ async function refreshFromFiles(i) {
   spreads.splice(0, spreads.length, ...(cover ? [cover] : []), ...fresh);
   await show(Math.max(FIRST, Math.min(spreads.length - 1, i)), 0);
 }
-function trimCaches() {
-  const near = [idx - 1, idx, idx + 1, idx + 2].map(k => spreads[k]).filter(Boolean);
+function trimCaches() {   // (around where you are, and where you're going: a spread jumped to keeps what's just come in for it)
+  const to = navWant !== null ? navWant : idx, near = [...new Set([idx - 1, idx, idx + 1, idx + 2, to - 1, to, to + 1, to + 2])].map(k => spreads[k]).filter(Boolean);
   const pk = spreads.find(s => s.key === peekKey); if (pk) near.push(pk);   // (and one being riffled to)
   const keepBw = new Set(near.map(bwKey)), keepPv = new Set(near.map(s => s.key));
   for (const k of [...unpacked.keys()]) if (unpacked.size > 4 && !keepBw.has(k)) unpacked.delete(k);
   for (const k of [...pvCache.keys()]) if (!keepPv.has(k)) { letGo(pvCache.get(k).c); pvCache.delete(k); }
   if (ONLINE) spreads.forEach((sp, k) => {   // (online: spreads further off let go of what's drawn on them; it comes again from the room when you're near)
-    if (Math.abs(k - idx) <= 3 || !sp.snapP || (paint && paint.key === sp.key) || sp.key === peekKey) return;
+    if (Math.abs(k - idx) <= 3 || Math.abs(k - to) <= 3 || !sp.snapP || (paint && paint.key === sp.key) || sp.key === peekKey) return;
     sp.snapP = null; sp.pageEdits = null; sp.bwMerged = null; sp.ver = (sp.ver || 0) + 1;
     for (const L of sp.layers || []) { L.px = null; L.committed = null; }
   });

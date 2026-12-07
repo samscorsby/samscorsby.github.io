@@ -11,39 +11,45 @@
   body { font: 13px/1.6 Monaco, Menlo, Consolas, monospace; }
   main { max-width: 1100px; margin: 0 auto; padding: 40px 20px 60px; }
   h1 { font-size: 15px; font-weight: bold; margin: 0 0 6px; }
+  h2 { font-size: 13px; font-weight: bold; margin: 48px 0 16px; }
   p { margin: 0 0 6px; max-width: 640px; }
   a { color: #111; }
-  .top { margin-bottom: 34px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 34px 26px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 34px 26px; }
+  .grid.small { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 26px 20px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
   figure { margin: 0; }
   figure a { display: block; }
   img { display: block; width: 100%; height: auto; border: 1px solid #e4e4e4; box-sizing: border-box; background: #fafafa; }
   figcaption { margin-top: 8px; font-size: 12px; color: #444; }
   figcaption a { color: #888; }
   .wide { grid-column: 1 / -1; }
-  .tall img { max-height: 760px; width: auto; max-width: 100%; margin: 0 auto; }
-  .note { margin-top: 44px; font-size: 12px; color: #666; }
+  .tall img { max-height: 340px; width: auto; max-width: 100%; }
+  .note { margin-top: 48px; font-size: 12px; color: #666; }
 </style>
 </head>
 <body>
 <main>
-  <div class="top">
-    <h1>scorsby's composition: images</h1>
-    <p>screenshots of <a href="../">scorsby's composition</a>, a real composition notebook, drawn in since august 2026, that anyone can draw in together online.</p>
-    <p>click any picture for the full-size file.</p>
-  </div>
+  <h1>scorsby's composition: images</h1>
+  <p>screenshots of <a href="../">scorsby's composition</a>, a real composition notebook, drawn in since august 2026, that anyone can draw in together online.</p>
+  <p>click any picture for the full-size file.</p>
+
+  <h2>drawing in it</h2>
   <div class="grid">
-    <figure class="wide"><a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/02_spread_first-pages.jpg"><img src="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/web/02_spread_first-pages.jpg" alt="the book open to its first spread: a colourful drawing of creatures beside a handwritten page and two bears holding hands" loading="lazy"></a><figcaption>the first spread (08-03-26) · <a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/02_spread_first-pages.jpg">full size</a></figcaption></figure>
-    <figure><a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/03_spread_heart-tree.jpg"><img src="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/web/03_spread_heart-tree.jpg" alt="a spread with a smiling bear-faced tree inside a dotted heart, and a musical machine" loading="lazy"></a><figcaption>the heart tree (09-19-26) · <a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/03_spread_heart-tree.jpg">full size</a></figcaption></figure>
-    <figure><a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/04_spread_hatching.jpg"><img src="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/web/04_spread_hatching.jpg" alt="a spread with a handwritten affirmation and a bear hatching from an egg, beside a page of creatures" loading="lazy"></a><figcaption>the cycle is broken · <a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/04_spread_hatching.jpg">full size</a></figcaption></figure>
-    <figure><a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/05_spread_storm.jpg"><img src="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/web/05_spread_storm.jpg" alt="a spread of dense tangled drawings" loading="lazy"></a><figcaption>10-12-2026 · <a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/05_spread_storm.jpg">full size</a></figcaption></figure>
-    <figure><a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/06_spread_buck.jpg"><img src="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/web/06_spread_buck.jpg" alt="a spread with a drawing of a deer and the words peace love and joy for everyone everywhere" loading="lazy"></a><figcaption>the day i met the buck · <a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/06_spread_buck.jpg">full size</a></figcaption></figure>
-    <figure><a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/08_butterflies.jpg"><img src="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/web/08_butterflies.jpg" alt="the heart tree spread with tiny butterflies resting on the pages" loading="lazy"></a><figcaption>butterflies visit if you stay a while · <a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/08_butterflies.jpg">full size</a></figcaption></figure>
-    <figure class="wide"><a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/07_editor.jpg"><img src="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/web/07_editor.jpg" alt="the drawing tools open around a spread: tools, palette and patterns" loading="lazy"></a><figcaption>drawing in the book · <a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/07_editor.jpg">full size</a></figcaption></figure>
-    <figure class="wide"><a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/11_phone_sideways.jpg"><img src="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/web/11_phone_sideways.jpg" alt="the book open on a phone held sideways" loading="lazy"></a><figcaption>on a phone · <a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/11_phone_sideways.jpg">full size</a></figcaption></figure>
-    <figure class="tall"><a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/01_cover.jpg"><img src="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/web/01_cover.jpg" alt="the closed book: a blue marbled composition book with a hello my name is scorsby tag" loading="lazy"></a><figcaption>the cover · <a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/01_cover.jpg">full size</a></figcaption></figure>
-    <figure class="tall"><a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/09_phone_cover.jpg"><img src="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/web/09_phone_cover.jpg" alt="the closed book on a phone" loading="lazy"></a><figcaption>the cover on a phone · <a href="https://scorsby-hearth.samrobertsbaca.workers.dev/composition/press/full/09_phone_cover.jpg">full size</a></figcaption></figure>
+    <figure class="wide"><a href="full/01_colouring-in.jpg"><img src="web/01_colouring-in.jpg" alt="the drawing tools open around a spread: a bear-faced tree coloured in yellow, pink and blue, a table filled with a heart pattern, and a rainbow brush stroke" loading="lazy"></a><figcaption>colouring in, with the book's colours, patterns and a rainbow brush · <a href="full/01_colouring-in.jpg">full size</a></figcaption></figure>
+    <figure><a href="full/02_fonts.jpg"><img src="web/02_fonts.jpg" alt="the text menu open, each font's name written in that font, and a line of text on the page" loading="lazy"></a><figcaption>writing, each font shown in itself · <a href="full/02_fonts.jpg">full size</a></figcaption></figure>
+    <figure><a href="full/03_stickers.jpg"><img src="web/03_stickers.jpg" alt="the stickers tray open beside the spread, a scorsby sticker being placed" loading="lazy"></a><figcaption>stickers drawn from the book · <a href="full/03_stickers.jpg">full size</a></figcaption></figure>
+    <figure><a href="full/04_layers.jpg"><img src="web/04_layers.jpg" alt="the layers window: above, sam scorsby, below" loading="lazy"></a><figcaption>layers: draw above or below the pages, which stay as they are · <a href="full/04_layers.jpg">full size</a></figcaption></figure>
+    <figure><a href="full/05_phone-drawing.jpg"><img src="web/05_phone-drawing.jpg" alt="the drawing tools on a phone held sideways" loading="lazy"></a><figcaption>drawing on a phone · <a href="full/05_phone-drawing.jpg">full size</a></figcaption></figure>
   </div>
+
+  <h2>reading it</h2>
+  <div class="grid small">
+    <figure><a href="full/06_first-spread.jpg"><img src="web/06_first-spread.jpg" alt="the book open to its first spread: a colourful drawing of creatures beside a handwritten page and two bears holding hands" loading="lazy"></a><figcaption>the first spread (08-03-26) · <a href="full/06_first-spread.jpg">full size</a></figcaption></figure>
+    <figure class="tall"><a href="full/07_cover.jpg"><img src="web/07_cover.jpg" alt="the closed book: a blue marbled composition book with a hello my name is scorsby tag" loading="lazy"></a><figcaption>the cover · <a href="full/07_cover.jpg">full size</a></figcaption></figure>
+    <figure><a href="full/08_the-buck.jpg"><img src="web/08_the-buck.jpg" alt="a spread with a drawing of a deer and the words peace love and joy for everyone everywhere" loading="lazy"></a><figcaption>the day i met the buck · <a href="full/08_the-buck.jpg">full size</a></figcaption></figure>
+    <figure><a href="full/09_butterflies.jpg"><img src="web/09_butterflies.jpg" alt="a spread with tiny butterflies resting on the pages" loading="lazy"></a><figcaption>butterflies visit if you stay a while · <a href="full/09_butterflies.jpg">full size</a></figcaption></figure>
+  </div>
+
   <p class="note">you're welcome to use these to write about the book, credited to scorsby. <a href="https://scorsby.us">scorsby.us</a></p>
 </main>
 </body>

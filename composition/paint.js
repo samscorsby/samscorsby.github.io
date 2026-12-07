@@ -2134,10 +2134,10 @@ function open(opts) {
 
   /* ---------- menus ---------- */
   const menuDefs = () => [
-    [SCORSBY_FACE, [['About this book', () => aboutDialog()], ['www.scorsby.us ↗', () => window.open('https://www.scorsby.us', '_blank', 'noopener')]]],
+    [SCORSBY_FACE, [['About this book', () => aboutDialog()], ...(opts.buyUrl && opts.buyUrl() ? [['Purchase this book ↗', () => window.open(opts.buyUrl(), '_blank', 'noopener')]] : []), ['www.scorsby.us ↗', () => window.open('https://www.scorsby.us', '_blank', 'noopener')]]],
     ['File', [
       ['Close Book', closeBook], '-',
-      ...(canMake() ? [['New Book…', newBookDialog]] : []), ['Open Book…', openBookDialog], ['Book Properties…', propsDialog, null, () => !opts.canEditBook], ['Share Book…', shareDialog, null, () => !opts.shareUrl], ...(opts.buyUrl && opts.buyUrl() ? [['Purchase This Book…', () => window.open(opts.buyUrl(), '_blank', 'noopener')]] : []), ...(opts.onReport ? [['Report This Book…', () => opts.onReport()]] : []), ['Delete This Book…', () => opts.onDeleteBook && ask('Delete Book', 'Delete this book and everything in it? This can’t be undone.', 'Delete', () => opts.onDeleteBook()), null, () => !opts.canDeleteBook], '-',
+      ...(canMake() ? [['New Book…', newBookDialog]] : []), ['Open Book…', openBookDialog], ['Book Properties…', propsDialog, null, () => !opts.canEditBook], ['Share Book…', shareDialog, null, () => !opts.shareUrl], ...(opts.onReport ? [['Report This Book…', () => opts.onReport()]] : []), ['Delete This Book…', () => opts.onDeleteBook && ask('Delete Book', 'Delete this book and everything in it? This can’t be undone.', 'Delete', () => opts.onDeleteBook()), null, () => !opts.canDeleteBook], '-',
       ['Next Spread', () => opts.onNav(1), '→'], ['Previous Spread', () => opts.onNav(-1), '←'], '-',
       ['New Spread After This', newAfter, null, () => !OWNER || !!(opts.maxSpreads && spreadsNow >= opts.maxSpreads)], ['Delete This Spread', delSpread, null, () => !(cur && cur.canDelete && OWNER)], '-',
       ['Export Spread as PNG', exportPNG], ['Export Book as PDF…', pdfDialog], '-',

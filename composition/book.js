@@ -724,7 +724,7 @@ function booksMenu() {
       ...(navigator.share ? [['share…', () => { navigator.share({ title: titleOf(), url: shareUrl }).catch(() => {}); return false; }]] : []),
       ['copy link', async ({ inp, err }) => { try { await navigator.clipboard.writeText(shareUrl); err.textContent = 'copied ✓'; } catch (e) { inp.focus(); inp.select(); err.textContent = ScorsbyPaint.keyCaps('press Ctrl+C (⌘C) to copy it'); } return false; }]] });
   });
-  if (!BOOK) act('purchase this book…', () => window.open(BUY_URL, '_blank', 'noopener'));   // (scorsby's own, the paper one)
+  if (!BOOK) act('purchase this book ↗', () => window.open(BUY_URL, '_blank', 'noopener'));   // (scorsby's own, the paper one)
   if (ONLINE && BOOK && !mine) act('report this book…', reportWindow);   // (someone else's book only: never scorsby's own, or yours)
   act('about this book…', () => {
     aboutWindow();

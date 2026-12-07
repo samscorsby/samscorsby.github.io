@@ -689,7 +689,7 @@ function deleteBook(id) {   // only ones you made; everything in it goes (its pa
   try { indexedDB.deleteDatabase('scorsby-composition-1562-' + id); indexedDB.deleteDatabase('scorsby-composition-3124-' + id); } catch (e) {}
   if (BOOK && BOOK.id === id) location.href = bookUrl(null);
 }
-const BUY_URL = 'https://www.ebay.com/itm/377711354235';   // (the paper book, for sale)
+const BUY_URL = 'https://www.ebay.com/itm/377711392563';   // (the paper book, for sale)
 function booksMenu() {
   const host = document.getElementById('books'); if (!host) return;
   const here = bookUrl, keys = bookKeys(), byNew = (a, b) => String(b.updated || b.said || '').localeCompare(String(a.updated || a.said || ''));

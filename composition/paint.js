@@ -741,7 +741,7 @@ function open(opts) {
   const bctx = buf.getContext('2d'); const imgData = bctx.createImageData(W, H); const idat = imgData.data, id32 = new Uint32Array(idat.buffer);
   for (let i = 3; i < idat.length; i += 4) idat[i] = 255;
   let cur = null;                   // {key, title, canDelete} of the spread on screen
-  let tool = 'brush', lw = 2, bshape = 2, patIdx = 1, shapeStyle = 0, fillAll = true;   // (fill finds its edges in all the layers you can see, on any screen)
+  let tool = 'brush', lw = 0, bshape = 2, patIdx = 1, shapeStyle = 0, fillAll = true;   // (fill finds its edges in all the layers you can see, on any screen)
   let gradOn = false, rainbowOn = false, rainFg = null;   // (the bucket's dithered gradient; the brush's rainbow, and its colour right now)
   // how shaky your hand is (Goodies): lines, shapes, the brush and the eraser. 0 steady (to begin with), 1 a little, 2 lots
   let wobble = 0; try { wobble = Math.max(0, Math.min(2, +localStorage.getItem('composition-wobble') || 0)); } catch (e) {}

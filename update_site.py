@@ -64,7 +64,7 @@ blog_paths.append("/blog/2026-03-29_blessed_tears.html")
 blog_paths.append("/blog/2026-05-17_life_on_shuffle.html")
 blog_paths.append("/blog/2026-08-05_look_at_me!.html")
 blog_paths.append("/blog/2026-11-08_new_mgmt.html")
-blog_paths.append("/blog/2026-12-07_scorsby’s_composition.html")   # (it goes straight to the book)
+blog_paths.append("/blog/2026-12-07_composition.html")   # (it goes straight to the book)
 
 # Add paths from Markdown files
 for md_file in md_files:

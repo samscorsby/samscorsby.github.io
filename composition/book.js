@@ -37,8 +37,10 @@ const withGate = (u) => { const k = gateKey(); return k ? u + (u.includes('?') ?
 const filesFrom = (u) => FILES && typeof u === 'string' && u.startsWith(DIR + '/') ? FILES + u : u;   // (a page file: from the hearth)
 const filesGet = (path) => FILES ? withGate(FILES + path) : './' + path;
 let BOOK = ONLINE ? null : (() => { const id = Q0.get('book'); return id && myBooks().find(b => b.id === id) || null; })();
-const NEW_SPREADS = 8, MAX_SPREADS = 66, SCORSBY_MAX_SPREADS = 79;   // a book starts with 8 spreads and can grow to 66 (scorsby's own, 79: in step with the hearth)
+const NEW_SPREADS = 8, MAX_SPREADS = 66, SCORSBY_MAX_SPREADS = 999;   // a book starts with 8 spreads and can grow to 66 (scorsby's own, 999: in step with the hearth; anyone can add to it)
 const maxSpreads = () => BOOK ? MAX_SPREADS : SCORSBY_MAX_SPREADS;
+const openSpread = (key) => !BOOK && (/^n/.test(key) || /^b\d+$/.test(key));   // scorsby's new and blank spreads: the page there is anyone's to draw on, like its layers (in step with the hearth)
+const lightProps = () => ONLINE && !BOOK && !OWNER;   // (scorsby's book, anyone: its cover's colours and its paper; its name and words stay samuel's)
 // where the title sits on the cover: the sticker's writing band, as fractions of the cover (from make_blank_nametag.py)
 const NAMETAG = { x: 0.3781, y: 0.3073, w: 0.4482, h: 0.1507 };
 const TITLE_FONT = 'Caveat, cursive', TITLE_WEIGHT = 600, TITLE_INK = '#24307d';   // (fonts/Caveat.ttf: every book's name is written in it, scorsby's too)
@@ -629,7 +631,7 @@ const cleanTitle = (t) => String(t).normalize('NFKC').replace(/[\u0000-\u001f<>]
 // Book Properties: a new name (still its own) and colours for your book
 function setBookProps({ title, colors, paper, about, look }) {
   if (about === undefined) about = aboutOf();
-  if (ONLINE) return hearthCall('/props', { title: cleanTitle(title), colors: cleanColors(colors), paper: cleanPaper(paper), about: cleanAbout(about), ...(look === undefined ? {} : { look: !!look }) }).then((j) => {
+  if (ONLINE) return hearthCall('/props', lightProps() ? { colors: cleanColors(colors), paper: cleanPaper(paper) } : { title: cleanTitle(title), colors: cleanColors(colors), paper: cleanPaper(paper), about: cleanAbout(about), ...(look === undefined ? {} : { look: !!look }) }).then((j) => {
     if (j.look !== undefined) LOOK = !!j.look;
     const v = { title: j.title, colors: cleanColors(j.colors), paper: cleanPaper(j.paper), about: cleanAbout(j.about) };
     if (BOOK) Object.assign(BOOK, v); else MINE = v;
@@ -730,8 +732,14 @@ function booksMenu() {
   act('about this book…', () => {
     aboutWindow();
   });
-  if (mine) act('book properties…', () => {
+  if (mine || lightProps()) act(lightProps() ? 'cover & paper…' : 'book properties…', () => {
     if (paint) { paint.bookDialog('props'); return; }
+    if (lightProps()) {   // (scorsby's book, anyone: its cover's colours and its paper)
+      const pick = ScorsbyPaint.coverPicker(coverColors()), ppick = ScorsbyPaint.paperPicker(paperOf());
+      deskCard({ text: 'scorsby’s cover colours and its paper. anyone can change them:', extra: [pick.el, ppick.el],
+        buttons: [['cancel'], ['save', async ({ err }) => { err.textContent = '…'; const w = await setBookProps({ colors: pick.get(), paper: ppick.get() }); if (w) { err.textContent = w; return false; } return true; }]] });
+      return;
+    }
     const pick = ScorsbyPaint.coverPicker(coverColors()), ppick = ScorsbyPaint.paperPicker(paperOf()), ab = Object.assign(document.createElement('textarea'), { className: 'mb-abouted', maxLength: ABOUT_MAX, rows: 3, placeholder: 'a few words about it (shown in “about this book”)', value: aboutOf() });
     ab.addEventListener('keydown', (e) => e.stopPropagation());
     const lk = document.createElement('label'); lk.className = 'mb-look'; lk.innerHTML = '<input type="checkbox"> only I can draw in it (everyone else can still read it)'; lk.firstChild.checked = LOOK; if (!ONLINE) lk.hidden = true;
@@ -1128,7 +1136,7 @@ const bookIdNow = () => BOOK ? BOOK.id : 'scorsby';
 const READ_KEY = 'composition-read-through', SEEN_KEY = 'composition-read-seen';
 const readThrough = () => { try { return localStorage.getItem(READ_KEY) === '1'; } catch (e) { return false; } };
 function canMakeBook() {
-  if (readThrough() || modKey()) return true;
+  if (ONLINE || readThrough() || modKey()) return true;   // (online: anyone, from the start)
   if (!ONLINE) return !/[?&]visitor\b/.test(location.search) || myBooks().length > 0;
   return Object.keys(bookKeys()).length > 0;
 }
@@ -1148,7 +1156,7 @@ let endReady = false, closingAtEnd = false;
 function finishRead() {   // read to the end: a book of your own opens up, and a word to say so (in the book, or on the desk if it's closed)
   clearTimeout(endTimer); endReady = false;
   if (readThrough()) return;
-  const had = canMakeBook();
+  const had = !ONLINE && canMakeBook();   // (online anyone can already: the thank-you still comes, once)
   try { localStorage.setItem(READ_KEY, '1'); localStorage.removeItem(SEEN_KEY); } catch (e) {}
   booksMenu();
   if (had) return;
@@ -1476,7 +1484,7 @@ function loadArgs(sp, i, dir) {   // what the editor needs to show spreads[i] (t
   return {
     key: sp.key, bw: null, overlay: sp.overlay, dir, layers: sp.layers, baseMeta: sp.baseMeta, preview: dir ? cachedPreview(sp) : null, cover: sp.kind === 'cover',
     title: sp.kind === 'cover' ? 'the cover' : sp.kind === 'new' && !BOOK ? 'new spread' : 'spread ' + i,
-    num: i, total: pageCount(), canDelete: (sp.kind === 'new' && !sp.fixed || (!BOOK && sp.kind === 'base' && (ONLINE ? OWNER : fileSaving))) && pageCount() > 1 && !cardSides(sp).some(Boolean),   // (one of scorsby's own spreads: its owner only, online, or at home with serve.py)   // (the first and last spreads hold the covers' insides)
+    num: i, total: pageCount(), pageOpen: ONLINE && openSpread(sp.key), canDelete: (!ONLINE || OWNER) && (sp.kind === 'new' && !sp.fixed || (!BOOK && sp.kind === 'base' && (ONLINE ? OWNER : fileSaving))) && pageCount() > 1 && !cardSides(sp).some(Boolean),   // (one of scorsby's own spreads: its owner only, online, or at home with serve.py)   // (the first and last spreads hold the covers' insides)
     hasPrev: i > 0, hasNext: i < spreads.length - 1, atEnd: false,   // (turning on from the last spread to close the book: off for now. atEnd: true and hasNext: true bring it back)
   };
 }
@@ -1562,9 +1570,10 @@ async function openBook() {
     get stickers() { return stickers; }, instant: true,
     saveTarget: ONLINE ? 'online' : fileSaving ? 'files' : 'browser', online: ONLINE, onStroke: ONLINE ? liveSendStroke : null, onWet: ONLINE ? liveSendWet : null, onCursor: ONLINE ? liveSendCursor : null,
     owner: ONLINE ? OWNER : !/[?&]visitor\b/.test(location.search), pageLockedForVisitors: !BOOK && !ONLINE, pageName: BOOK ? null : 'sam scorsby',   // (the page layer, in scorsby's own book: whose pages they are)
-    bookId: BOOK ? BOOK.id : 'scorsby', maxSpreads: maxSpreads(),
+    bookId: BOOK ? BOOK.id : 'scorsby', maxSpreads: maxSpreads(), canAddSpread: ONLINE ? OWNER || !BOOK : undefined,   // (scorsby's book: anyone adds a spread, at its end)
+    onRenameLayer: ONLINE && !OWNER && !BOOK ? (L, name) => hearthCall('/layername', { id: L.id, name, spread: spreads[idx] && spreads[idx].key }).then(() => '', (e) => e.why || 'couldn’t rename it just now') : undefined,
     badge: ONLINE && OWNER && modKey() ? 'mod mode' : null, badgeTip: 'you’re signed in as the moderator: your edits go straight to the live book, for everyone',
-    books: allBooks, openShelf, onNewBook: makeBook, canMakeBook, bookProps: () => ({ title: titleOf(), colors: coverColors(), paper: paperOf(), about: aboutOf(), look: ONLINE ? LOOK : undefined }), canDraw: () => !LOOK || OWNER, bookAbout: () => ({ title: BOOK ? titleOf() : defaultName(), about: aboutOr() }), bookFacts, showAbout: aboutWindow, onReport: ONLINE && BOOK && !OWNER ? reportWindow : undefined, aboutMax: ABOUT_MAX, canEditBook: ONLINE ? OWNER : !!BOOK || !/[?&]visitor\b/.test(location.search), onBookProps: setBookProps, onEdit: countEdit, onOpenBook: (id) => { location.href = bookUrl(id); },
+    books: allBooks, openShelf, onNewBook: makeBook, canMakeBook, bookProps: () => ({ title: titleOf(), colors: coverColors(), paper: paperOf(), about: aboutOf(), look: ONLINE && !lightProps() ? LOOK : undefined, light: lightProps() }), canDraw: () => !LOOK || OWNER, bookAbout: () => ({ title: BOOK ? titleOf() : defaultName(), about: aboutOr() }), bookFacts, showAbout: aboutWindow, onReport: ONLINE && BOOK && !OWNER ? reportWindow : undefined, aboutMax: ABOUT_MAX, canEditBook: ONLINE ? OWNER || !BOOK : !!BOOK || !/[?&]visitor\b/.test(location.search), onBookProps: setBookProps, onEdit: countEdit, onOpenBook: (id) => { location.href = bookUrl(id); },
     canDeleteBook: !!BOOK, onDeleteBook: (id) => { const b = id || (BOOK && BOOK.id); if (b) deleteBook(b); },   // (paint asks first)   // (the default book's page is yours alone) (add ?visitor to see the book as a visitor will: no layer controls, hiding just for you)
     onSave: (key, diff, pages) => saveSpread(key, diff, pages).catch((e) => { console.warn(e); return { error: String(e.message || e).slice(0, 80) }; }),
     onNav: (d, quiet) => { const t = (navWant !== null ? navWant : idx) + d; if (t > spreads.length - 1) return; go(t, quiet); },   // (past the last page: nothing, for now. closeAtEnd() closes it onto its back cover)
@@ -1580,7 +1589,7 @@ async function openBook() {
       if (pageCount() >= maxSpreads()) return;
       const at = idx === spreads.length - 1 && idx > FIRST ? idx - 1 : idx;   // (on the last spread: in before it, so the back cover stays where it is)
       if (ONLINE) {   // (the owner adds it at the hearth; everyone's list of spreads comes from there)
-        try { const j = await hearthCall('/pages', { op: 'add', after: spreads[at].key }); const fresh = await onlineSpreads(j.spreads), had = new Map(spreads.map(s => [s.key, s])); spreads.splice(1, spreads.length - 1, ...fresh.map(s => had.get(s.key) || s)); spreads.forEach(sp => { if (!sp.layers) applyLayerMeta(sp); }); go(at + 1); }
+        try { const j = await hearthCall('/pages', { op: 'add', after: spreads[at].key }); const fresh = await onlineSpreads(j.spreads), had = new Map(spreads.map(s => [s.key, s])); spreads.splice(1, spreads.length - 1, ...fresh.map(s => had.get(s.key) || s)); spreads.forEach(sp => { if (!sp.layers) applyLayerMeta(sp); }); const nu = spreads.findIndex(s => !had.has(s.key)); go(nu > 0 ? nu : at + 1); }   // (anyone else's: at the end of scorsby's book)
         catch (e) { if (paint) paint.showToast(e.why || 'couldn’t add a spread just now'); }
         return;
       }

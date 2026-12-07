@@ -718,10 +718,12 @@ function open(opts) {
   // The layer objects are shared with book.js ({id, name, visible, locked, px}); a layer nobody has drawn on
   // yet has no pixels (px null) and costs nothing. The page's visibility / lock / place live in baseMeta.
   let upper = [], baseMeta = { visible: true, locked: false, at: 0 }, active = 0;
-  const pageLayer = { id: 'page', base: true, px: basePx, get name() { return cur && cur.cover ? 'cover' : (opts.pageName || 'page'); }, get visible() { return baseMeta.visible !== false; }, set visible(v) { baseMeta.visible = v; }, get locked() { return !!baseMeta.locked || (opts.owner === false && !!opts.pageLockedForVisitors) || !!(cur && cur.cover); }, set locked(v) { baseMeta.locked = v; } };
+  const pageLayer = { id: 'page', base: true, px: basePx, get name() { return cur && cur.cover ? 'cover' : (opts.pageName || 'page'); }, get visible() { return baseMeta.visible !== false; }, set visible(v) { baseMeta.visible = v; }, get locked() { return (!!baseMeta.locked && !(cur && cur.pageOpen)) || (opts.owner === false && !!opts.pageLockedForVisitors) || !!(cur && cur.cover); }, set locked(v) { baseMeta.locked = v; } };
   const pageAt = () => Math.max(0, Math.min(upper.length, baseMeta.at || 0));
   const allLayers = () => { const k = pageAt(); return [...upper.slice(0, k), pageLayer, ...upper.slice(k)]; };
   const OWNER = opts.owner !== false, MAX_LAYERS = 6;   // (layers besides the page)
+  const ADD_OK = opts.canAddSpread !== undefined ? !!opts.canAddSpread : OWNER;   // (who adds spreads: the owner, or in scorsby's book anyone)
+  const canRename = (L) => !L.base && (OWNER || (!!opts.onRenameLayer && !L.locked));   // (in scorsby's book anyone renames a layer that isn't locked)
   // online, nobody but the owner erases a big piece of other people's drawing in one go (delete, cut, moving it away, filling
   // with nothing, a huge eraser): about a tenth of a page at most. their own drawing, as much as they like. (the hearth says the same)
   const ERASE_CAP = Math.round(PW * H * 0.1), ERASE_WHY = 'that’s a lot of other people’s drawing to change at once. try a smaller bit.';   // (erasing it, flipping or turning it, moving it, painting over it: any change to it counts)
@@ -814,7 +816,7 @@ function open(opts) {
     if (sp.num != null) { pgNum.dataset.v = pgNum.value = sp.num; pgNum.style.width = (String(sp.total || sp.num).length + 0.4) + 'ch'; pgTot.textContent = ' / ' + (sp.total || '?'); pgNum.style.display = ''; }
     else { pgNum.style.display = 'none'; pgTot.textContent = sp.label || cur.title; }
   }
-  pager.append(pgFull, rclose, pgPrev, pgLabel, pgNext, pgAdd, pgMode); if (!OWNER) pgAdd.style.display = 'none'; pager.addEventListener('pointerdown', e => e.stopPropagation());
+  pager.append(pgFull, rclose, pgPrev, pgLabel, pgNext, pgAdd, pgMode); if (!ADD_OK) pgAdd.style.display = 'none'; pager.addEventListener('pointerdown', e => e.stopPropagation());
   stage.append(desk, view_c, prev, tray, pager, layersEl); mid.append(tools, stage); root.append(mbar, mid, patsBar, toast, riffleEl);   // (and on phones, the slim toolbar either side: see below)
   document.body.appendChild(root);
   setTimeout(() => { if (!destroyed) { document.body.classList.add('book-open'); document.body.classList.toggle('book-reading', !!reading); } }, 0);
@@ -2008,9 +2010,14 @@ function open(opts) {
     setOrder(order); active = allLayers().indexOf(A); setActiveRaw(); layersChanged();
   }
   function renameLayer(i, span) {
-    const L = allLayers()[i]; if (L.base || !OWNER) return;
-    const inp = el('input'); inp.value = L.name; inp.className = 'lname'; span.replaceWith(inp); inp.focus(); inp.select();
-    let fin = false; const done = (ok) => { if (fin) return; fin = true; if (ok && inp.value.trim()) L.name = inp.value.trim().slice(0, 40); layersChanged(); };
+    const L = allLayers()[i]; if (!canRename(L)) return;
+    const inp = el('input'); inp.value = L.name; inp.className = 'lname'; inp.maxLength = OWNER ? 40 : 24; span.replaceWith(inp); inp.focus(); inp.select();
+    let fin = false; const done = (ok) => {
+      if (fin) return; fin = true; const nm = inp.value.trim().slice(0, 40);
+      if (OWNER || !ok || !nm || nm === L.name) { if (ok && nm) L.name = nm; layersChanged(); return; }
+      const was = L.name; L.name = nm; buildLayersPanel();   // (anyone else's: the hearth checks the name, and tells everyone)
+      opts.onRenameLayer(L, nm).then((why) => { if (why) { L.name = was; buildLayersPanel(); showToast(why); } });
+    };
     inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') done(true); else if (e.key === 'Escape') done(false); });
     inp.addEventListener('blur', () => done(true));
     inp.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -2057,7 +2064,7 @@ function open(opts) {
       const lk = el(OWNER ? 'button' : 'span', 'lic', L.locked ? IC.lock : (OWNER ? IC.unlock : ''));
       lk.title = OWNER ? (L.locked ? 'Unlock this layer' : 'Lock this layer (only you can draw on it)') : (L.locked ? 'locked by the book’s owner' : '');
       if (OWNER) lk.addEventListener('click', (e) => { e.stopPropagation(); settle(); L_.locked = !L_.locked; layersChanged(); });
-      const nm = el('span', 'lname'); nm.textContent = L.name; nm.title = L.base ? 'the page itself' : OWNER ? 'double-click (or double-tap) to rename' : '';
+      const nm = el('span', 'lname'); nm.textContent = L.name; nm.title = L.base ? 'the page itself' : canRename(L) ? 'double-click (or double-tap) to rename' : '';
       row.append(grip, eye, lk, nm); row.dataset.i = i; list.appendChild(row); rows.push(row);
       // click to draw on it; drag to move it up or down the stack
       row.addEventListener('pointerdown', (e) => {
@@ -2137,9 +2144,9 @@ function open(opts) {
     [SCORSBY_FACE, [['About this book', () => aboutDialog()], ...(opts.buyUrl && opts.buyUrl() ? [['Purchase this book ↗', () => window.open(opts.buyUrl(), '_blank', 'noopener')]] : []), ['www.scorsby.us ↗', () => window.open('https://www.scorsby.us', '_blank', 'noopener')]]],
     ['File', [
       ['Close Book', closeBook], '-',
-      ...(canMake() ? [['New Book…', newBookDialog]] : []), ['Open Book…', openBookDialog], ['Book Properties…', propsDialog, null, () => !opts.canEditBook], ['Share Book…', shareDialog, null, () => !opts.shareUrl], ...(opts.onReport ? [['Report This Book…', () => opts.onReport()]] : []), ['Delete This Book…', () => opts.onDeleteBook && ask('Delete Book', 'Delete this book and everything in it? This can’t be undone.', 'Delete', () => opts.onDeleteBook()), null, () => !opts.canDeleteBook], '-',
+      ...(canMake() ? [['New Book…', newBookDialog]] : []), ['Open Book…', openBookDialog], [opts.bookProps && opts.bookProps().light ? 'Cover & Paper…' : 'Book Properties…', propsDialog, null, () => !opts.canEditBook], ['Share Book…', shareDialog, null, () => !opts.shareUrl], ...(opts.onReport ? [['Report This Book…', () => opts.onReport()]] : []), ['Delete This Book…', () => opts.onDeleteBook && ask('Delete Book', 'Delete this book and everything in it? This can’t be undone.', 'Delete', () => opts.onDeleteBook()), null, () => !opts.canDeleteBook], '-',
       ['Next Spread', () => opts.onNav(1), '→'], ['Previous Spread', () => opts.onNav(-1), '←'], '-',
-      ['New Spread After This', newAfter, null, () => !OWNER || !!(opts.maxSpreads && spreadsNow >= opts.maxSpreads)], ['Delete This Spread', delSpread, null, () => !(cur && cur.canDelete && OWNER)], '-',
+      [OWNER ? 'New Spread After This' : 'New Spread at the End', newAfter, null, () => !ADD_OK || !!(opts.maxSpreads && spreadsNow >= opts.maxSpreads)], ['Delete This Spread', delSpread, null, () => !(cur && cur.canDelete && OWNER)], '-',
       ['Export Spread as PNG', exportPNG], ['Export Book as PDF…', pdfDialog], '-',
       ['Revert Spread to Last Save', revertAll]]],
     ['Edit', [
@@ -2258,7 +2265,7 @@ function open(opts) {
   }
   function apply(sp, progressive) {
     for (const me of wetBy.values()) clearTimeout(me.t); wetBy.clear(); wet.clear();
-    cur = { key: sp.key, title: sp.title || '', canDelete: !!sp.canDelete, hasPrev: !!sp.hasPrev, hasNext: !!sp.hasNext, atEnd: !!sp.atEnd, cover: !!sp.cover };
+    cur = { key: sp.key, title: sp.title || '', canDelete: !!sp.canDelete, hasPrev: !!sp.hasPrev, hasNext: !!sp.hasNext, atEnd: !!sp.atEnd, cover: !!sp.cover, pageOpen: !!sp.pageOpen };
     baseBW.set(sp.bw || bwFrom(sp.base));   // sp.bw: the pages already unpacked (book.js does that ahead, in a worker)
     basePx.set(baseBW);
     if (sp.overlay) for (let i = 0, n = W * H; i < n; i++) { const v = sp.overlay[i]; if (v) basePx[i] = fromDiff(v); }
@@ -2419,7 +2426,7 @@ function open(opts) {
   const pAdd = el('button', 'pt', '<span class="pmore">+</span>'), pClose = el('button', 'pt', rclose.innerHTML), pDone = el('button', 'pt', '<span class="pmore">✓</span>');
   pAdd.setAttribute('aria-label', 'Add a spread after this one'); pClose.setAttribute('aria-label', 'Close the book'); pDone.setAttribute('aria-label', 'Done: back to reading');
   tapHold(pAdd, () => { closePop(); pgAdd.click(); }); tapHold(pClose, () => { closePop(); closeBook(); }); tapHold(pDone, () => { closePop(); setReading(true); });
-  if (!OWNER) pAdd.style.display = 'none';
+  if (!ADD_OK) pAdd.style.display = 'none';
   pside.append(pCol, pPat, pSize, pMore, pLay, el('div', 'pgap'), pAdd, pClose, pDone, fsButton('pt'));
   // phones, reading: just fullscreen and a pencil (to draw), in the top corner; and on both, the page number (bottom
   // right, still typed into to go to a page) and scorsby.us (bottom left) over the page, instead of the page bar
@@ -2479,7 +2486,7 @@ function open(opts) {
   function togglePaper() { paperOn = !paperOn; try { localStorage.setItem('composition-paper', paperOn ? 'on' : 'off'); } catch (e) {} paintRegion(0, 0, W - 1, H - 1); needRender = true; kick(); }
   function closeBook() { if (pending) finishPending(); settle(); saveNow(); teardown(); }
   let spreadsNow = 0, numNow = null;
-  function newAfter() { if (!OWNER) return; if (opts.maxSpreads && spreadsNow >= opts.maxSpreads) { showToast(`a book can have ${opts.maxSpreads} spreads`); return; } settle(); saveNow(); opts.onAddAfter(); }
+  function newAfter() { if (!ADD_OK) return; if (opts.maxSpreads && spreadsNow >= opts.maxSpreads) { showToast(`a book can have ${opts.maxSpreads} spreads`); return; } settle(); saveNow(); opts.onAddAfter(); }
   function delSpread() {
     if (!cur || !cur.canDelete || !OWNER) return;
     ask('Delete Spread', 'Delete this spread and everything on it?', 'Delete', async () => {
@@ -2528,19 +2535,20 @@ function open(opts) {
     const ab = el('textarea', 'babout'); ab.maxLength = opts.aboutMax || 400; ab.rows = 3; ab.placeholder = 'a few words about it (shown in “about this book”)'; ab.value = cur0.about || ''; ab.addEventListener('keydown', (e) => e.stopPropagation());
     const lk = el('label', 'blook'); lk.innerHTML = '<input type="checkbox"> only I can draw in it (everyone else can still read it)'; lk.firstChild.checked = !!cur0.look; if (cur0.look === undefined) lk.style.display = 'none';
     const pick = coverPicker(cur0.colors), ppick = paperPicker(cur0.paper, tryPaper); w.append(ab, lk, pick.el, ppick.el);
+    if (cur0.light) { inp.style.display = 'none'; ab.style.display = 'none'; lk.style.display = 'none'; const n = el('p', 'babd'); n.textContent = 'scorsby’s cover colours and its paper. anyone can change them.'; w.prepend(n); }   // (scorsby's book, anyone: just these)
     const err = el('p', 'berr'); w.appendChild(err);
     inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { const b = m.querySelector('.row button:last-child'); b && b.click(); } });
     const putBack = () => { if (ppick.get() !== cur0.paper) tryPaper(cur0.paper); };
     const m = dialog('Book Properties', w, [['Cancel', () => { putBack(); return true; }], ['Save', () => {
-      const t = inp.value.trim(); if (!/[\p{L}\p{N}]/u.test(t)) { err.textContent = 'give it a name first'; inp.focus(); return false; }
+      const t = inp.value.trim(); if (!cur0.light && !/[\p{L}\p{N}]/u.test(t)) { err.textContent = 'give it a name first'; inp.focus(); return false; }
       const why = opts.onBookProps({ title: t, colors: pick.get(), paper: ppick.get(), about: ab.value, look: cur0.look === undefined ? undefined : lk.firstChild.checked });
-      const done = () => { paintRegion(0, 0, W - 1, H - 1); needRender = true; kick(); showToast('saved the book’s name, colours and paper'); };
+      const done = () => { paintRegion(0, 0, W - 1, H - 1); needRender = true; kick(); showToast(cur0.light ? 'saved the cover’s colours and the paper' : 'saved the book’s name, colours and paper'); };
       if (why && why.then) { err.textContent = '…'; why.then((w) => { if (w) { err.textContent = w; inp.focus(); } else { m.remove(); done(); } }); return false; }   // (online: the hearth answers in a moment)
       if (why) { err.textContent = why; inp.focus(); return false; }
       done(); return true;
     }]]);
     m.onCancel = putBack;
-    if (!phoneNow()) setTimeout(() => { inp.focus(); inp.select(); }, 30);
+    if (!phoneNow() && !cur0.light) setTimeout(() => { inp.focus(); inp.select(); }, 30);
   }
   function aboutDialog() {   // the book's own few words (or, without any, what it is)
     if (opts.showAbout) { closePop(); opts.showAbout(); return; }   // (the book's own little window)

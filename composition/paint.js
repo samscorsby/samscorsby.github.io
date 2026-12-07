@@ -750,7 +750,8 @@ function open(opts) {
   let fg = 1, bg = WHITE;           // palette indices
   const pats = PATS.map(p => p.slice());
   let font = Math.max(0, FONTS.findIndex(f => f[0] === 'IBM Plex Mono')), fontPx = 36, styleBold = false, styleItalic = false, styleOutline = false, onLines = true, gridOn = true;
-  let stickerSel = 0; const stickerScale = 1;   // stickers come at their own size; resize / turn them once they're down
+  let stickerSel = 0, stickerFill = true; const stickerScale = 1;   // (stickerFill: what a sticker's lines close in is filled with the inside colour, as a paper sticker is; off: just its lines)
+  const stickerFillC = () => stickerFill ? bg : null;   // stickers come at their own size; resize / turn them once they're down
   let sel = null, clip = null;
   let undoS = [], redoS = [], dirty = false, saveTimer = null;
   let ebb = null, dbb = null;       // edit bbox, display bbox
@@ -1178,7 +1179,7 @@ function open(opts) {
     return { w, h, data: d, mask: m };
   }
   function retransform(cx, cy) {   // redraw the floating selection at its new size / angle, about the same centre
-    const t = sel.tf, b = t.kind === 'sticker' ? stickerBitmap(t.i, t.scale, t.ang, t.col) : transformPixels(t.src, t.scale, t.sy ?? t.scale, t.ang); if (!b) return;
+    const t = sel.tf, b = t.kind === 'sticker' ? stickerBitmap(t.i, t.scale, t.ang, t.col, t.fill) : transformPixels(t.src, t.scale, t.sy ?? t.scale, t.ang); if (!b) return;
     dirtyRect(sel.x, sel.y, sel.w, sel.h);
     Object.assign(sel, { w: b.w, h: b.h, data: b.data, mask: b.mask, x: Math.round(cx - b.w / 2), y: Math.round(cy - b.h / 2) });
     dirtyRect(sel.x, sel.y, sel.w, sel.h); flush();
@@ -1201,7 +1202,7 @@ function open(opts) {
   // a selection that's been resized or turned keeps that: the change goes into what it's drawn from, then it's redrawn
   function srcOfTf() {
     const t = sel.tf; if (t.kind !== 'sticker') return t;
-    const b = stickerBitmap(t.i, t.scale, 0, t.col); if (!b) return null;   // (a sticker becomes plain pixels at its size)
+    const b = stickerBitmap(t.i, t.scale, 0, t.col, t.fill); if (!b) return null;   // (a sticker becomes plain pixels at its size)
     sel.tf = { kind: 'pixels', src: { w: b.w, h: b.h, data: b.data, mask: b.mask }, bw: b.w, bh: b.h, scale: 1, sy: 1, ang: t.ang }; return sel.tf;
   }
   function changeTf(fn) {
@@ -1758,7 +1759,7 @@ function open(opts) {
     } else m.set(ink);
     return { w, h, data: d, mask: m };
   }
-  function stickerBitmap(i, scale, ang = 0, col = fg) {   // drawn fresh from the sticker sheet at any size and angle, so resizing never blurs it
+  function stickerBitmap(i, scale, ang = 0, col = fg, fillc = stickerFillC()) {   // drawn fresh from the sticker sheet at any size and angle, so resizing never blurs it
     const st = opts.stickers; if (!st) return null; const it = st.items[i]; scale *= K;
     const w0 = it.w * scale, h0 = it.h * scale, cs = Math.abs(Math.cos(ang)), sn = Math.abs(Math.sin(ang));
     const w = Math.max(4, Math.ceil(w0 * cs + h0 * sn)), h = Math.max(4, Math.ceil(w0 * sn + h0 * cs));
@@ -1767,6 +1768,17 @@ function open(opts) {
     const d = new Uint8Array(w * h), m = new Uint8Array(w * h);
     // just the ink: the sheet's white backing isn't stamped, so a sticker sits on the page as drawn, with no white outline
     for (let k = 0; k < w * h; k++) { if (id[k * 4 + 3] >= 128 && (id[k * 4] * .3 + id[k * 4 + 1] * .59 + id[k * 4 + 2] * .11) < 175) { m[k] = 1; d[k] = col; } }
+    if (fillc != null) {   // filled: what's reached from outside stays clear; whatever the lines close in takes the inside colour
+      const wall = m.slice();   // (the lines a pixel thicker first, so a hairline gap in a drawn outline doesn't let the outside in)
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (m[y * w + x]) { if (x > 0) wall[y * w + x - 1] = 1; if (x < w - 1) wall[y * w + x + 1] = 1; if (y > 0) wall[(y - 1) * w + x] = 1; if (y < h - 1) wall[(y + 1) * w + x] = 1; }
+      const out = new Uint8Array(w * h), q = new Int32Array(w * h); let qn = 0;
+      const seed = (k) => { if (!wall[k] && !out[k]) { out[k] = 1; q[qn++] = k; } };
+      for (let x = 0; x < w; x++) { seed(x); seed((h - 1) * w + x); } for (let y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
+      for (let qi = 0; qi < qn; qi++) { const k = q[qi], x = k % w; if (x > 0) seed(k - 1); if (x < w - 1) seed(k + 1); if (k >= w) seed(k - w); if (k < w * (h - 1)) seed(k + w); }
+      const out2 = out.slice();   // (and back out by that pixel, so the outside comes right up to the lines: no rim of fill around the sticker)
+      for (let k = 0; k < w * h; k++) if (out[k]) { const x = k % w; if (x > 0 && !m[k - 1]) out2[k - 1] = 1; if (x < w - 1 && !m[k + 1]) out2[k + 1] = 1; if (k >= w && !m[k - w]) out2[k - w] = 1; if (k < w * (h - 1) && !m[k + w]) out2[k + w] = 1; }
+      for (let k = 0; k < w * h; k++) if (!m[k] && !out2[k]) { m[k] = 1; d[k] = fillc; }
+    }
     return { w, h, data: d, mask: m };
   }
   let txtEl = null;
@@ -1868,7 +1880,7 @@ function open(opts) {
   const optBox = el('div', 'opt');
   const lwEls = LWIDTHS.map((w, i) => { const d = el('div', 'lw', `<i style="height:${Math.min(w, 11)}px"></i>`); d.title = 'line width ' + w; d.addEventListener('click', () => { lw = i; syncUI(); }); optBox.appendChild(d); return d; });
   const brushBtn = el('div', 'brushbtn'); const brushPrev = el('canvas'); brushPrev.width = 60; brushPrev.height = 30; brushBtn.appendChild(brushPrev); brushBtn.title = 'Brush & eraser shape'; brushBtn.addEventListener('click', brushDialog);
-  const shapeBtn = el('div', 'shapebtn'); shapeBtn.title = 'Shape style: outline / filled / filled, no border'; shapeBtn.addEventListener('click', () => { shapeStyle = (shapeStyle + 1) % 3; syncUI(); });
+  const shapeBtn = el('div', 'shapebtn'); shapeBtn.title = 'Shape style: outline / filled / filled, no border'; shapeBtn.addEventListener('click', () => { if (tool === 'stamp') { stickerFill = !stickerFill; if (sel && sel.tf && sel.tf.kind === 'sticker') { sel.tf.fill = stickerFillC(); retransform(sel.x + sel.w / 2, sel.y + sel.h / 2); dirtyRect(sel.x, sel.y, sel.w, sel.h); flush(); } } else shapeStyle = (shapeStyle + 1) % 3; syncUI(); });
   const curPat = el('canvas', 'curpat'); curPat.width = 42; curPat.height = 23; curPat.title = 'Current pattern (double-click to edit)';
   const fillBtn = el('div', 'shapebtn fillbtn'); fillBtn.title = 'Fill finds its edges in: this layer only / all the layers you can see'; fillBtn.addEventListener('click', () => { fillAll = !fillAll; syncUI(); });
   const gradBtn = el('div', 'shapebtn fillbtn'); gradBtn.title = 'Gradient (on: drag from where the pattern is full to where it has faded into the inside colour; a click fades top to bottom)'; gradBtn.addEventListener('click', () => { gradOn = !gradOn; syncUI(); });
@@ -1905,7 +1917,7 @@ function open(opts) {
     const bp = brushPrev.getContext('2d'); bp.clearRect(0, 0, 60, 30); const s = brushShape(); const sc = Math.min(1, 26 / s.w, 26 / s.h);
     const id = bp.createImageData(60, 30); for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) if (s.bits[j * s.w + i]) { const X = Math.floor(30 - s.w * sc / 2 + i * sc), Y = Math.floor(15 - s.h * sc / 2 + j * sc), o = (Y * 60 + X) * 4; if (X >= 0 && X < 60 && Y >= 0 && Y < 30) { id.data[o + 3] = 255; } }
     bp.putImageData(id, 0, 0);
-    shapeBtn.textContent = ['▭ outline', '▣ filled', '■ no border'][shapeStyle];
+    shapeBtn.textContent = tool === 'stamp' ? (stickerFill ? '▣ filled' : '▭ outline') : ['▭ outline', '▣ filled', '■ no border'][shapeStyle]; shapeBtn.title = tool === 'stamp' ? 'Sticker style: filled with the inside colour / just the outline' : 'Shape style: outline / filled / filled, no border';
     fillBtn.textContent = fillAll ? '◩ all layers' : '◧ this layer'; fillBtn.style.display = tool === 'fill' || tool === 'magic' ? '' : 'none'; shapeBtn.style.display = tool === 'fill' || tool === 'magic' || tool === 'brush' ? 'none' : '';
     gradBtn.textContent = gradOn ? '◉ gradient' : '○ gradient'; gradBtn.style.display = tool === 'fill' ? '' : 'none';
     rainBtn.textContent = rainbowOn ? '◉ rainbow' : '○ rainbow'; rainBtn.style.display = tool === 'brush' ? '' : 'none';
@@ -2643,7 +2655,7 @@ function open(opts) {
         g = { type: 'move', lx: p.x, ly: p.y, placed: true }; return;
       }
       commitSel(); clearSel(); const b = stickerBitmap(stickerSel, stickerScale, up); if (!b) { showToast('stickers not loaded'); return; }
-      newFloat(Math.round(p.fx - b.w / 2), Math.round(p.fy - b.h / 2), b.w, b.h, b.data, b.mask); const it = opts.stickers.items[stickerSel]; sel.tf = { kind: 'sticker', i: stickerSel, col: fg, scale: stickerScale, sy: stickerScale, ang: up, bw: it.w * K, bh: it.h * K };
+      newFloat(Math.round(p.fx - b.w / 2), Math.round(p.fy - b.h / 2), b.w, b.h, b.data, b.mask); const it = opts.stickers.items[stickerSel]; sel.tf = { kind: 'sticker', i: stickerSel, col: fg, fill: stickerFillC(), scale: stickerScale, sy: stickerScale, ang: up, bw: it.w * K, bh: it.h * K };
       g = { type: 'move', lx: p.x, ly: p.y, placed: true }; return;   // (placed: a second finger now means a pinch, and takes it back)
     }
     if (tool === 'text') { if (txtEl) { closeText(false); return; } if (hitSel(p) && sel.data) { g = { type: 'move', lx: p.x, ly: p.y }; return; } commitSel(); clearSel(); g = { type: 'textwait', p, sx: e.clientX, sy: e.clientY, moved: false }; return; }

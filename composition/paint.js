@@ -2834,9 +2834,9 @@ function open(opts) {
     if (turn && turn.mode === 'auto') { turn = null; needRender = true; }   // a tap mid-turn finishes it
     if (e.button === 1) { g = { type: 'pan', sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y }; view_c.classList.add('hand'); return; }
     if (rDown) { const r = view_c.getBoundingClientRect(), c = pivot(); g = { type: 'rot', a0: Math.atan2(e.clientY - r.top - c.y, e.clientX - r.left - c.x), r0: view.r }; return; }
-    { const q = toImg(e);   // beside the spread (left or right of it), or below it: a tap turns the page (left half: back, right half: on)
-      const beside = q.fy >= 0 && q.fy < H && (q.fx < 0 || q.fx >= W), below = q.fy >= H;
-      if (e.button === 0 && !spaceDown && (beside || below) && (reading ? !turn : !['hand', 'marquee', 'lasso', 'magic', 'magnifier'].includes(tool))) {
+    { const q = toImg(e);   // beside the spread (left or right of it), above or below it: a tap turns the page (left half: back, right half: on)
+      const beside = q.fy >= 0 && q.fy < H && (q.fx < 0 || q.fx >= W), below = q.fy >= H, above = q.fy < 0;
+      if (e.button === 0 && !spaceDown && (beside || below || above) && (reading ? !turn : !['hand', 'marquee', 'lasso', 'magic', 'magnifier'].includes(tool))) {
         g = { type: 'side', dir: q.fx < W / 2 ? -1 : 1, sx: e.clientX, sy: e.clientY, moved: false }; return;
       } }
     if (reading) { if (!turn) g = { type: 'flip', sx: e.clientX, sy: e.clientY, moved: false }; return; }

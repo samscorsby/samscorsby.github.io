@@ -510,7 +510,7 @@ const CSS = `
 #paint-root .tray .grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-content:start}
 #paint-root .tray .grid div{aspect-ratio:1;border:1px solid #000;margin:-1px 0 0 -1px;display:flex;align-items:center;justify-content:center;cursor:var(--cur-point);background:#fff}
 #paint-root .tray .grid div.on{outline:3px solid #000;outline-offset:-4px}
-#paint-root .tray .grid i{display:block;background-repeat:no-repeat}
+#paint-root .tray .grid i,#paint-root .tray .grid canvas{display:block;background-repeat:no-repeat}
 #paint-root .tray .grid div.mine{position:relative}#paint-root .tray .grid div.mine img{max-width:58px;max-height:58px;image-rendering:pixelated}
 #paint-root .tray .grid div.mine b{position:absolute;top:1px;right:3px;font-weight:normal;font-size:13px;line-height:1;opacity:.45}#paint-root .tray .grid div.mine b:hover{opacity:1}
 #paint-root .modal{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:60;display:flex;align-items:center;justify-content:center}
@@ -1917,6 +1917,7 @@ function open(opts) {
     const bp = brushPrev.getContext('2d'); bp.clearRect(0, 0, 60, 30); const s = brushShape(); const sc = Math.min(1, 26 / s.w, 26 / s.h);
     const id = bp.createImageData(60, 30); for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) if (s.bits[j * s.w + i]) { const X = Math.floor(30 - s.w * sc / 2 + i * sc), Y = Math.floor(15 - s.h * sc / 2 + j * sc), o = (Y * 60 + X) * 4; if (X >= 0 && X < 60 && Y >= 0 && Y < 30) { id.data[o + 3] = 255; } }
     bp.putImageData(id, 0, 0);
+    paintTrayIcons();
     shapeBtn.textContent = tool === 'stamp' ? (stickerFill ? '▣ filled' : '▭ outline') : ['▭ outline', '▣ filled', '■ no border'][shapeStyle]; shapeBtn.title = tool === 'stamp' ? 'Sticker style: filled with the inside colour / just the outline' : 'Shape style: outline / filled / filled, no border';
     fillBtn.textContent = fillAll ? '◩ all layers' : '◧ this layer'; fillBtn.style.display = tool === 'fill' || tool === 'magic' ? '' : 'none'; shapeBtn.style.display = tool === 'fill' || tool === 'magic' || tool === 'brush' ? 'none' : '';
     gradBtn.textContent = gradOn ? '◉ gradient' : '○ gradient'; gradBtn.style.display = tool === 'fill' ? '' : 'none';
@@ -2107,12 +2108,27 @@ function open(opts) {
       pick(d, 'u' + st.id, () => { myStampPick = st.id; });
     }
     // (each shown at near the same scale, not each grown to fill its square: a little drawing's lines would look heavy and big beside the rest)
-    const A = opts.stickers.img; opts.stickers.items.forEach((it, i) => {
-      const d = el('div'); const s = Math.min(58 / it.w, 58 / it.h, 0.5), i1 = el('i'); i1.style.cssText = `width:${it.w * s}px;height:${it.h * s}px;background-image:url("${A.src}");background-size:${A.width * s}px ${A.height * s}px;background-position:-${it.x * s}px -${it.y * s}px`;
-      d.appendChild(i1); if (i === 0 && myStamps.length) d.style.gridColumnStart = 1;   // (the sticker sheet starts on a row of its own, after your stamps)
+    trayIcons = []; trayIcons.key = ''; opts.stickers.items.forEach((it, i) => {
+      const d = el('div'); const s = Math.min(58 / it.w, 58 / it.h, 0.5), cv = document.createElement('canvas'); cv.style.width = Math.round(it.w * s) + 'px'; cv.style.height = Math.round(it.h * s) + 'px';
+      d.appendChild(cv); trayIcons.push({ cv, d, i, s }); if (i === 0 && myStamps.length) d.style.gridColumnStart = 1;   // (the sticker sheet starts on a row of its own, after your stamps)
       pick(d, 's' + i, () => { stickerSel = i; myStampPick = null; });
     });
     const now = myStampPick ? 'u' + myStampPick : 's' + stickerSel; [...grid.children].forEach((c) => c.classList.toggle('on', c.dataset.k === now));
+    paintTrayIcons();
+  }
+  // the tray's stickers in the colours they'll go down in (the outside colour's lines, filled with the inside colour), on the paper
+  var trayIcons = [];
+  function paintTrayIcons() {
+    if (!trayIcons.length || !opts.stickers) return;
+    const key = fg + ',' + bg + ',' + stickerFill + ',' + paperTint; if (trayIcons.key === key) return; trayIcons.key = key;
+    const dpr = Math.min(3, window.devicePixelRatio || 1), [pr, pg, pb] = (TINTS.find(([id]) => id === paperTint) || TINTS[0])[2];
+    for (const t of trayIcons) {
+      t.d.style.background = `rgb(${pr},${pg},${pb})`;
+      const b = stickerBitmap(t.i, t.s * dpr / K, 0, fg, stickerFillC()); if (!b) continue;
+      t.cv.width = b.w; t.cv.height = b.h; const x = t.cv.getContext('2d'), id = x.createImageData(b.w, b.h), u = new Uint32Array(id.data.buffer);
+      for (let k = 0; k < b.w * b.h; k++) if (b.mask[k]) u[k] = PAL32[b.data[k]];
+      x.putImageData(id, 0, 0);
+    }
   }
   buildTray();
 

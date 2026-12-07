@@ -10,6 +10,7 @@ import re
 
 
 import argparse
+from urllib.parse import quote
 
 # 1. Initialize the parser
 parser = argparse.ArgumentParser(description="A script that uses a flag.")
@@ -205,7 +206,7 @@ pages = ["/", "/peace", "/love", "/joy", "/books/blueroses/", "/books/gold.html"
 urls = [(SITE + p, today) for p in pages]
 for path in blog_paths:
     d = extract_date_from_path(path)
-    urls.append((SITE + path, d.strftime("%Y-%m-%d") if d != datetime.min else today))
+    urls.append((SITE + quote(path, safe='/!'), d.strftime("%Y-%m-%d") if d != datetime.min else today))
 xml_escape = lambda s: s.replace("&", "&amp;").replace("'", "&apos;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 with open(root / "sitemap.xml", "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

@@ -37,11 +37,8 @@
     .shelf .twitter-text::after { content: ''; flex: 1; border-top: 1px dashed rgba(29, 26, 94, .3); }
     .shelf a { text-decoration: none; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 22px 18px; }
-    /* five books: three on top, two below, centered under them */
-    .grid.books { grid-template-columns: repeat(6, 1fr); max-width: 760px; margin: 0 auto; gap: 26px 22px; }
-    .grid.books .item { grid-column: span 2; }
-    .grid.books .item:nth-child(4) { grid-column: 2 / 4; }
-    .grid.books .item:nth-child(5) { grid-column: 4 / 6; }
+    /* six books: three and three */
+    .grid.books { grid-template-columns: repeat(3, 1fr); max-width: 760px; margin: 0 auto; gap: 26px 22px; }
     .grid.games { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin: 0 auto; }
     .games .cover { aspect-ratio: 16 / 9; }
     /* the four records to start with, big; the rest in a quiet list underneath */
@@ -92,8 +89,6 @@
     @media (max-width: 600px) {
       .shelf { padding: 22px 16px 60px; }
       .grid, .grid.books, .grid.games { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
-      .grid.books .item, .grid.books .item:nth-child(4), .grid.books .item:nth-child(5) { grid-column: auto; }
-      .grid.books .item:nth-child(5) { grid-column: 1 / 3; justify-self: center; width: calc(50% - 7px); } /* the fifth, centered under the others */
       .grid.games { grid-template-columns: 1fr; }
       .grid.three { grid-template-columns: repeat(2, 1fr); }
       .more { grid-template-columns: 1fr; }

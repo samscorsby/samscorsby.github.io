@@ -2094,8 +2094,9 @@ function open(opts) {
       const x = el('b', null, '×'); x.title = 'Remove this stamp'; x.addEventListener('click', (e) => { e.stopPropagation(); ask('Remove Stamp', 'Remove this stamp from your stamps?', 'Remove', () => dropStamp(st.id)); }); d.appendChild(x);
       pick(d, 'u' + st.id, () => { myStampPick = st.id; });
     }
+    // (each shown at near the same scale, not each grown to fill its square: a little drawing's lines would look heavy and big beside the rest)
     const A = opts.stickers.img; opts.stickers.items.forEach((it, i) => {
-      const d = el('div'); const s = Math.min(58 / it.w, 58 / it.h, 1), i1 = el('i'); i1.style.cssText = `width:${it.w * s}px;height:${it.h * s}px;background-image:url("${A.src}");background-size:${A.width * s}px ${A.height * s}px;background-position:-${it.x * s}px -${it.y * s}px`;
+      const d = el('div'); const s = Math.min(58 / it.w, 58 / it.h, 0.5), i1 = el('i'); i1.style.cssText = `width:${it.w * s}px;height:${it.h * s}px;background-image:url("${A.src}");background-size:${A.width * s}px ${A.height * s}px;background-position:-${it.x * s}px -${it.y * s}px`;
       d.appendChild(i1); if (i === 0 && myStamps.length) d.style.gridColumnStart = 1;   // (the sticker sheet starts on a row of its own, after your stamps)
       pick(d, 's' + i, () => { stickerSel = i; myStampPick = null; });
     });

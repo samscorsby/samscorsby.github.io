@@ -193,6 +193,7 @@ export const IMAGE_URLS = [
   "/images/lifeonshuffle.webp",
   "/images/love/book-blueroses.webp",
   "/images/love/book-comix2025.webp",
+  "/images/love/book-composition.webp",
   "/images/love/book-gold.webp",
   "/images/love/book-littlebook.webp",
   "/images/love/book-snow.webp",

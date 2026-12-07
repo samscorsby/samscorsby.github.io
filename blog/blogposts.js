@@ -1,4 +1,5 @@
 window.postFiles = [
+  "/blog/2026-12-07_scorsby’s_composition.html",
   "/blog/2026-12-03_world-class_super-copy.html",
   "/blog/2026-11-08_new_mgmt.html",
   "/blog/2026-11-05.html",

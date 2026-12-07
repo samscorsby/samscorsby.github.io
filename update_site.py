@@ -63,6 +63,7 @@ blog_paths.append("/blog/2026-03-29_blessed_tears.html")
 blog_paths.append("/blog/2026-05-17_life_on_shuffle.html")
 blog_paths.append("/blog/2026-08-05_look_at_me!.html")
 blog_paths.append("/blog/2026-11-08_new_mgmt.html")
+blog_paths.append("/blog/2026-12-07_scorsby’s_composition.html")   # (it goes straight to the book)
 
 # Add paths from Markdown files
 for md_file in md_files:
@@ -200,7 +201,7 @@ root = Path(__file__).parent
 today = datetime.now().strftime("%Y-%m-%d")
 pages = ["/", "/peace", "/love", "/joy", "/books/blueroses/", "/books/gold.html", "/books/comix2025.html",
          "/books/littlebookofscorsby.html", "/books/gentlefallingsnow.html", "/exp/", "/exp/gleamingfold/", "/exp/sacred-geometry/", "/exp/chance/",
-         "/exp/chance/score/", "/exp/memorywheel/", "/exp/meltbg/", "/exp/apr14/scorsby_vcr.html", "/media/bubbleboo.html"]
+         "/exp/chance/score/", "/exp/memorywheel/", "/exp/meltbg/", "/exp/apr14/scorsby_vcr.html", "/media/bubbleboo.html", "/composition/", "/composition/press/"]
 urls = [(SITE + p, today) for p in pages]
 for path in blog_paths:
     d = extract_date_from_path(path)

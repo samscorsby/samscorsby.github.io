@@ -2147,7 +2147,7 @@ function open(opts) {
       ['Select All', selectAll, '⌘A'], ['Deselect', () => { dropSel(); }, 'Esc'], '-', ['Swap Colours', swapColors, 'X']]],
     ['Goodies', [
       ['Fatbits', () => fatbits(null), 'F', null, () => view.z >= 6], ['Show Grid', () => { gridOn = !gridOn; needRender = true; kick(); refreshMenus(); }, null, null, () => gridOn], ['Fit to Window', fit], ['Notebook Paper', togglePaper, null, null, () => paperOn], ['Kaleidoscope Background', toggleDesk, null, null, () => deskOn], '-', ['Steady Hand', () => setWobble(0), null, null, () => wobble === 0], ['Wobbly Hand', () => setWobble(1), null, null, () => wobble === 1], ['Very Wobbly Hand', () => setWobble(2), null, null, () => wobble === 2], '-',
-      ['Flip Horizontal', () => flipSel(true)], ['Flip Vertical', () => flipSel(false)], ['Rotate 90°', rotateSel], ['Invert Selection', invertSel, null, () => !sel], '-',
+      ['Flip Horizontal', () => flipSel(true)], ['Flip Vertical', () => flipSel(false)], ['Rotate 90°', rotateSel], '-',   // (Invert Selection: out of the menu for now; invertSel stays)
       ['Layers…', openLayers], ['Brush & Eraser Shape…', brushDialog], ['Edit Pattern…', () => patternDialog(patIdx)], ['Stickers…', () => { setTool('stamp'); tray.classList.add('on'); }]]],
     ['Text', [   // the font, its size and its style: each a menu of its own inside this one (beside it, the one you have)
       ['Font', FONTS.map(([n], i) => fontOffered(i) && [n, () => { font = i; warmFont(); refreshMenus(); }, null, null, () => font === i, FONTS[i][1]]).filter(Boolean), FONTS[font][0]],
@@ -2465,7 +2465,7 @@ function open(opts) {
         last = t; const dpr = Math.min(2, window.devicePixelRatio || 1);
         const cw = Math.max(1, Math.round(sw() * dpr)), ch = Math.max(1, Math.round(sh() * dpr));
         if (desk.width !== cw || desk.height !== ch) { desk.width = cw; desk.height = ch; }
-        deskGL.draw(t / 1000, fg, fg === bg ? INV[bg] : bg, 460 * dpr);   // flecks about the size they are on the notebook
+        { const F = rSwap ? bg : fg, B = rSwap ? fg : bg; deskGL.draw(t / 1000, F, F === B ? INV[B] : B, 460 * dpr); }   // (a right-button stroke borrows the inside colour; the desk keeps yours as they are)   // flecks about the size they are on the notebook
       }
       deskRaf = requestAnimationFrame(step);
     };

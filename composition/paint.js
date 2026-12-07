@@ -2149,7 +2149,7 @@ function open(opts) {
       ['Close Book', closeBook], '-',
       ...(canMake() ? [['New Book…', newBookDialog]] : []), ['Open Book…', openBookDialog], [opts.bookProps && opts.bookProps().light ? 'Cover & Paper…' : 'Book Properties…', propsDialog, null, () => !opts.canEditBook], ['Share Book…', shareDialog, null, () => !opts.shareUrl], ...(opts.onReport ? [['Report This Book…', () => opts.onReport()]] : []), ['Delete This Book…', () => opts.onDeleteBook && ask('Delete Book', 'Delete this book and everything in it? This can’t be undone.', 'Delete', () => opts.onDeleteBook()), null, () => !opts.canDeleteBook], '-',
       ['Next Spread', () => opts.onNav(1), '→'], ['Previous Spread', () => opts.onNav(-1), '←'], '-',
-      [OWNER ? 'New Spread After This' : 'New Spread at the End', newAfter, null, () => !ADD_OK || !!(opts.maxSpreads && spreadsNow >= opts.maxSpreads)], ['Delete This Spread', delSpread, null, () => !(cur && cur.canDelete && OWNER)], '-',
+      ['New Spread After This', newAfter, null, () => !ADD_OK || !!(opts.maxSpreads && spreadsNow >= opts.maxSpreads)], ['Delete This Spread', delSpread, null, () => !(cur && cur.canDelete && OWNER)], '-',
       ['Export Spread as PNG', exportPNG], ['Export Book as PDF…', pdfDialog], '-',
       ['Revert Spread to Last Save', revertAll]]],
     ['Edit', [
@@ -2418,7 +2418,7 @@ function open(opts) {
     ['text…', () => setTimeout(() => textPop(pMore), 0)], ['shapes…', () => setTimeout(() => shapesPop(pMore), 0)],
     ['line quality…', () => setTimeout(() => pop(pMore, (m) => rows(m, ['steady', 'wobbly', 'very wobbly'].map((n, i) => [n, () => setWobble(i), () => wobble === i]))), 0)],
     ['kaleidoscope background', () => { toggleDesk(); needRender = true; kick(); }, () => deskOn],
-    ...(ADD_OK ? [[OWNER ? 'new spread after this' : 'new spread at the end', () => newAfter()]] : []),   // (the marbled desk behind the book: on or off, remembered)
+    ...(ADD_OK ? [['new spread after this', () => newAfter()]] : []),   // (the marbled desk behind the book: on or off, remembered)
     ['select', () => setTool('marquee')], ['magic select', () => setTool('magic')], ['spray can', () => setTool('spray')], ['eyedropper', () => setTool('eyedrop')],
     ['about this book', () => setTimeout(() => opts.showAbout ? (closePop(), opts.showAbout()) : pop(pMore, (m) => {
       const b = opts.bookAbout ? opts.bookAbout() : { title: 'scorsby’s composition', about: 'a composition book by scorsby' };

@@ -39,6 +39,7 @@ const filesGet = (path) => FILES ? withGate(FILES + path) : './' + path;
 let BOOK = ONLINE ? null : (() => { const id = Q0.get('book'); return id && myBooks().find(b => b.id === id) || null; })();
 const NEW_SPREADS = 8, MAX_SPREADS = 66, SCORSBY_MAX_SPREADS = 999;   // a book starts with 8 spreads and can grow to 66 (scorsby's own, 999: in step with the hearth; anyone can add to it)
 const maxSpreads = () => BOOK ? MAX_SPREADS : SCORSBY_MAX_SPREADS;
+const VISITOR_SPREADS = false;   // (anyone adding a spread to scorsby's book, at its end: off for now; in step with the hearth)
 const PAGE_UNLOCK = false;   // (the sam scorsby layer's lock opening for anyone: ready, off till samuel says, and the hearth's side deployed with it)
 const openSpread = (key) => !BOOK && (/^n/.test(key) || /^b\d+$/.test(key));   // scorsby's new and blank spreads: the page there is anyone's to draw on, like its layers (in step with the hearth)
 const lightProps = () => ONLINE && !BOOK && !OWNER;   // (scorsby's book, anyone: its cover's colours and its paper; its name and words stay samuel's)
@@ -1137,7 +1138,7 @@ const bookIdNow = () => BOOK ? BOOK.id : 'scorsby';
 const READ_KEY = 'composition-read-through', SEEN_KEY = 'composition-read-seen';
 const readThrough = () => { try { return localStorage.getItem(READ_KEY) === '1'; } catch (e) { return false; } };
 function canMakeBook() {
-  if (ONLINE || readThrough() || modKey()) return true;   // (online: anyone, from the start)
+  if (readThrough() || modKey()) return true;
   if (!ONLINE) return !/[?&]visitor\b/.test(location.search) || myBooks().length > 0;
   return Object.keys(bookKeys()).length > 0;
 }
@@ -1157,7 +1158,7 @@ let endReady = false, closingAtEnd = false;
 function finishRead() {   // read to the end: a book of your own opens up, and a word to say so (in the book, or on the desk if it's closed)
   clearTimeout(endTimer); endReady = false;
   if (readThrough()) return;
-  const had = !ONLINE && canMakeBook();   // (online anyone can already: the thank-you still comes, once)
+  const had = canMakeBook();
   try { localStorage.setItem(READ_KEY, '1'); localStorage.removeItem(SEEN_KEY); } catch (e) {}
   booksMenu();
   if (had) return;
@@ -1571,7 +1572,7 @@ async function openBook() {
     get stickers() { return stickers; }, instant: true,
     saveTarget: ONLINE ? 'online' : fileSaving ? 'files' : 'browser', online: ONLINE, onStroke: ONLINE ? liveSendStroke : null, onWet: ONLINE ? liveSendWet : null, onCursor: ONLINE ? liveSendCursor : null,
     owner: ONLINE ? OWNER : !/[?&]visitor\b/.test(location.search), pageLockedForVisitors: !BOOK && !ONLINE, pageUnlockable: ONLINE && !BOOK && PAGE_UNLOCK, pageName: BOOK ? null : 'sam scorsby',   // (the page layer, in scorsby's own book: whose pages they are. online it looks locked, till anyone tries the lock)
-    bookId: BOOK ? BOOK.id : 'scorsby', maxSpreads: maxSpreads(), canAddSpread: ONLINE ? OWNER || !BOOK : undefined,   // (scorsby's book: anyone adds a spread, at its end)
+    bookId: BOOK ? BOOK.id : 'scorsby', maxSpreads: maxSpreads(), canAddSpread: ONLINE ? OWNER || (!BOOK && VISITOR_SPREADS) : undefined,   // (scorsby's book: samuel adds them; anyone too, at its end, if VISITOR_SPREADS)
     onRenameLayer: ONLINE && !OWNER && !BOOK ? (L, name) => hearthCall('/layername', { id: L.id, name, spread: spreads[idx] && spreads[idx].key }).then(() => '', (e) => e.why || 'couldn’t rename it just now') : undefined,
     badge: ONLINE && OWNER && modKey() ? 'mod mode' : null, badgeTip: 'you’re signed in as the moderator: your edits go straight to the live book, for everyone',
     books: allBooks, openShelf, onNewBook: makeBook, canMakeBook, bookProps: () => ({ title: titleOf(), colors: coverColors(), paper: paperOf(), about: aboutOf(), look: ONLINE && !lightProps() ? LOOK : undefined, light: lightProps() }), canDraw: () => !LOOK || OWNER, bookAbout: () => ({ title: BOOK ? titleOf() : defaultName(), about: aboutOr() }), bookFacts, showAbout: aboutWindow, onReport: ONLINE && BOOK && !OWNER ? reportWindow : undefined, aboutMax: ABOUT_MAX, canEditBook: ONLINE ? OWNER || !BOOK : !!BOOK || !/[?&]visitor\b/.test(location.search), onBookProps: setBookProps, onEdit: countEdit, onOpenBook: (id) => { location.href = bookUrl(id); },
@@ -1590,7 +1591,7 @@ async function openBook() {
       if (pageCount() >= maxSpreads()) return;
       const at = idx === spreads.length - 1 && idx > FIRST ? idx - 1 : idx;   // (on the last spread: in before it, so the back cover stays where it is)
       if (ONLINE) {   // (the owner adds it at the hearth; everyone's list of spreads comes from there)
-        try { const j = await hearthCall('/pages', { op: 'add', after: spreads[at].key }); const fresh = await onlineSpreads(j.spreads), had = new Map(spreads.map(s => [s.key, s])); spreads.splice(1, spreads.length - 1, ...fresh.map(s => had.get(s.key) || s)); spreads.forEach(sp => { if (!sp.layers) applyLayerMeta(sp); }); const nu = spreads.findIndex(s => !had.has(s.key)); go(nu > 0 ? nu : at + 1); }   // (anyone else's: at the end of scorsby's book)
+        try { const j = await hearthCall('/pages', { op: 'add', after: spreads[at].key }); const fresh = await onlineSpreads(j.spreads), had = new Map(spreads.map(s => [s.key, s])); spreads.splice(1, spreads.length - 1, ...fresh.map(s => had.get(s.key) || s)); spreads.forEach(sp => { if (!sp.layers) applyLayerMeta(sp); }); const nu = spreads.findIndex(s => !had.has(s.key)); go(nu > 0 ? nu : at + 1); }   // (wherever the hearth put it)
         catch (e) { if (paint) paint.showToast(e.why || 'couldn’t add a spread just now'); }
         return;
       }

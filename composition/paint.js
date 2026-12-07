@@ -718,7 +718,8 @@ function open(opts) {
   // The layer objects are shared with book.js ({id, name, visible, locked, px}); a layer nobody has drawn on
   // yet has no pixels (px null) and costs nothing. The page's visibility / lock / place live in baseMeta.
   let upper = [], baseMeta = { visible: true, locked: false, at: 0 }, active = 0;
-  const pageLayer = { id: 'page', base: true, px: basePx, get name() { return cur && cur.cover ? 'cover' : (opts.pageName || 'page'); }, get visible() { return baseMeta.visible !== false; }, set visible(v) { baseMeta.visible = v; }, get locked() { return (!!baseMeta.locked && !(cur && cur.pageOpen)) || (opts.owner === false && !!opts.pageLockedForVisitors) || !!(cur && cur.cover); }, set locked(v) { baseMeta.locked = v; } };
+  let pageMine = false;   // (scorsby's book: the page looks locked, but anyone who tries the lock finds it opens, for them, this visit)
+  const pageLayer = { id: 'page', base: true, px: basePx, get name() { return cur && cur.cover ? 'cover' : (opts.pageName || 'page'); }, get visible() { return baseMeta.visible !== false; }, set visible(v) { baseMeta.visible = v; }, get locked() { return (!!baseMeta.locked && !(cur && cur.pageOpen) && !pageMine) || (opts.owner === false && !!opts.pageLockedForVisitors) || !!(cur && cur.cover); }, set locked(v) { baseMeta.locked = v; } };
   const pageAt = () => Math.max(0, Math.min(upper.length, baseMeta.at || 0));
   const allLayers = () => { const k = pageAt(); return [...upper.slice(0, k), pageLayer, ...upper.slice(k)]; };
   const OWNER = opts.owner !== false, MAX_LAYERS = 6;   // (layers besides the page)
@@ -2061,9 +2062,11 @@ function open(opts) {
       const grip = el('span', 'lgrip', OWNER ? '⋮⋮' : ''); grip.title = OWNER ? 'drag to move this layer up or down' : '';
       const eye = el('button', 'lic', see ? IC.eye : IC.eyeOff); eye.title = see ? 'Hide this layer (just for you)' : 'Show this layer (just for you)';
       eye.addEventListener('click', (e) => { e.stopPropagation(); settle(); setMyView(L_, !see); paintRegion(0, 0, W - 1, H - 1); needRender = true; kick(); buildLayersPanel(); });
-      const lk = el(OWNER ? 'button' : 'span', 'lic', L.locked ? IC.lock : (OWNER ? IC.unlock : ''));
-      lk.title = OWNER ? (L.locked ? 'Unlock this layer' : 'Lock this layer (only you can draw on it)') : (L.locked ? 'locked by the book’s owner' : '');
+      const mayOpen = !OWNER && L.base && !!opts.pageUnlockable && !(cur && (cur.cover || cur.pageOpen)) && (!!baseMeta.locked || pageMine);   // (the page, in scorsby's book: an ordinary lock, for anyone; it opens just for them)
+      const lk = el(OWNER || mayOpen ? 'button' : 'span', 'lic', L.locked ? IC.lock : (OWNER || mayOpen ? IC.unlock : ''));
+      lk.title = OWNER ? (L.locked ? 'Unlock this layer' : 'Lock this layer (only you can draw on it)') : mayOpen ? (L.locked ? 'locked by the book’s owner' : 'Lock this layer') : (L.locked ? 'locked by the book’s owner' : '');
       if (OWNER) lk.addEventListener('click', (e) => { e.stopPropagation(); settle(); L_.locked = !L_.locked; layersChanged(); });
+      else if (mayOpen) lk.addEventListener('click', (e) => { e.stopPropagation(); settle(); pageMine = !pageMine; buildLayersPanel(); });
       const nm = el('span', 'lname'); nm.textContent = L.name; nm.title = L.base ? 'the page itself' : canRename(L) ? 'double-click (or double-tap) to rename' : '';
       row.append(grip, eye, lk, nm); row.dataset.i = i; list.appendChild(row); rows.push(row);
       // click to draw on it; drag to move it up or down the stack
@@ -2414,7 +2417,8 @@ function open(opts) {
   tapHold(pMore, () => popFrom === pMore ? closePop() : pop(pMore, (m) => rows(m, [   // (tapped again: closed)
     ['text…', () => setTimeout(() => textPop(pMore), 0)], ['shapes…', () => setTimeout(() => shapesPop(pMore), 0)],
     ['line quality…', () => setTimeout(() => pop(pMore, (m) => rows(m, ['steady', 'wobbly', 'very wobbly'].map((n, i) => [n, () => setWobble(i), () => wobble === i]))), 0)],
-    ['kaleidoscope background', () => { toggleDesk(); needRender = true; kick(); }, () => deskOn],   // (the marbled desk behind the book: on or off, remembered)
+    ['kaleidoscope background', () => { toggleDesk(); needRender = true; kick(); }, () => deskOn],
+    ...(ADD_OK ? [[OWNER ? 'new spread after this' : 'new spread at the end', () => newAfter()]] : []),   // (the marbled desk behind the book: on or off, remembered)
     ['select', () => setTool('marquee')], ['magic select', () => setTool('magic')], ['spray can', () => setTool('spray')], ['eyedropper', () => setTool('eyedrop')],
     ['about this book', () => setTimeout(() => opts.showAbout ? (closePop(), opts.showAbout()) : pop(pMore, (m) => {
       const b = opts.bookAbout ? opts.bookAbout() : { title: 'scorsby’s composition', about: 'a composition book by scorsby' };
@@ -2427,7 +2431,7 @@ function open(opts) {
   pAdd.setAttribute('aria-label', 'Add a spread after this one'); pClose.setAttribute('aria-label', 'Close the book'); pDone.setAttribute('aria-label', 'Done: back to reading');
   tapHold(pAdd, () => { closePop(); pgAdd.click(); }); tapHold(pClose, () => { closePop(); closeBook(); }); tapHold(pDone, () => { closePop(); setReading(true); });
   if (!ADD_OK) pAdd.style.display = 'none';
-  pside.append(pCol, pPat, pSize, pMore, pLay, el('div', 'pgap'), pAdd, pClose, pDone, fsButton('pt'));
+  pside.append(pCol, pPat, pSize, pMore, pLay, el('div', 'pgap'), pClose, pDone, fsButton('pt'));   // (a new spread: in the ⋯ menu, to keep the column clear)
   // phones, reading: just fullscreen and a pencil (to draw), in the top corner; and on both, the page number (bottom
   // right, still typed into to go to a page) and scorsby.us (bottom left) over the page, instead of the page bar
   const pTop = el('div', 'ptop'), pDraw = el('button', 'pt', '<svg viewBox="0 0 24 24"><path d="M4 20l1-4 11-11 3 3L8 19z"/><path d="M14 7l3 3"/></svg>'); pDraw.setAttribute('aria-label', 'Draw');

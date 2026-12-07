@@ -39,6 +39,7 @@ const filesGet = (path) => FILES ? withGate(FILES + path) : './' + path;
 let BOOK = ONLINE ? null : (() => { const id = Q0.get('book'); return id && myBooks().find(b => b.id === id) || null; })();
 const NEW_SPREADS = 8, MAX_SPREADS = 66, SCORSBY_MAX_SPREADS = 999;   // a book starts with 8 spreads and can grow to 66 (scorsby's own, 999: in step with the hearth; anyone can add to it)
 const maxSpreads = () => BOOK ? MAX_SPREADS : SCORSBY_MAX_SPREADS;
+const PAGE_UNLOCK = false;   // (the sam scorsby layer's lock opening for anyone: ready, off till samuel says, and the hearth's side deployed with it)
 const openSpread = (key) => !BOOK && (/^n/.test(key) || /^b\d+$/.test(key));   // scorsby's new and blank spreads: the page there is anyone's to draw on, like its layers (in step with the hearth)
 const lightProps = () => ONLINE && !BOOK && !OWNER;   // (scorsby's book, anyone: its cover's colours and its paper; its name and words stay samuel's)
 // where the title sits on the cover: the sticker's writing band, as fractions of the cover (from make_blank_nametag.py)
@@ -1569,7 +1570,7 @@ async function openBook() {
   paint = ScorsbyPaint.open({
     get stickers() { return stickers; }, instant: true,
     saveTarget: ONLINE ? 'online' : fileSaving ? 'files' : 'browser', online: ONLINE, onStroke: ONLINE ? liveSendStroke : null, onWet: ONLINE ? liveSendWet : null, onCursor: ONLINE ? liveSendCursor : null,
-    owner: ONLINE ? OWNER : !/[?&]visitor\b/.test(location.search), pageLockedForVisitors: !BOOK && !ONLINE, pageName: BOOK ? null : 'sam scorsby',   // (the page layer, in scorsby's own book: whose pages they are)
+    owner: ONLINE ? OWNER : !/[?&]visitor\b/.test(location.search), pageLockedForVisitors: !BOOK && !ONLINE, pageUnlockable: ONLINE && !BOOK && PAGE_UNLOCK, pageName: BOOK ? null : 'sam scorsby',   // (the page layer, in scorsby's own book: whose pages they are. online it looks locked, till anyone tries the lock)
     bookId: BOOK ? BOOK.id : 'scorsby', maxSpreads: maxSpreads(), canAddSpread: ONLINE ? OWNER || !BOOK : undefined,   // (scorsby's book: anyone adds a spread, at its end)
     onRenameLayer: ONLINE && !OWNER && !BOOK ? (L, name) => hearthCall('/layername', { id: L.id, name, spread: spreads[idx] && spreads[idx].key }).then(() => '', (e) => e.why || 'couldn’t rename it just now') : undefined,
     badge: ONLINE && OWNER && modKey() ? 'mod mode' : null, badgeTip: 'you’re signed in as the moderator: your edits go straight to the live book, for everyone',

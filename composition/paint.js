@@ -98,10 +98,9 @@ const CLEAR = 255, SAME = 254;   // (SAME: in a patch, a pixel to leave as it is
 // (baseMeta.at: how many of the layers sit below the page; the page's white is clear paper, so they show through it)
 function flatten(bw, overlay, baseMeta, layers) {
   const out = new Uint8Array(W * H), ls = layers || [], at = Math.max(0, Math.min(ls.length, (baseMeta && baseMeta.at) || 0));
-  // (white, anywhere, is see-through: it covers nothing under it, like the paper's own white)
-  const lay = (L) => { if (!L.visible || !L.px) return; const a = L.px; for (let i = 0, n = W * H; i < n; i++) { const v = a[i]; if (v !== CLEAR && v !== 0 && v !== WHITE) out[i] = v; } };
+  const lay = (L) => { if (!L.visible || !L.px) return; const a = L.px; for (let i = 0, n = W * H; i < n; i++) { const v = a[i]; if (v !== CLEAR) out[i] = v; } };
   ls.slice(0, at).forEach(lay);
-  if (!baseMeta || baseMeta.visible !== false) for (let i = 0, n = W * H; i < n; i++) { const o = overlay && overlay[i], v = o ? fromDiff(o) : bw[i]; if (v && v !== WHITE && (v < CARD || !out[i])) out[i] = v; }   // (card is ground, like paper: what's drawn below shows on it)
+  if (!baseMeta || baseMeta.visible !== false) for (let i = 0, n = W * H; i < n; i++) { const o = overlay && overlay[i], v = o ? fromDiff(o) : bw[i]; if (v && (v < CARD || !out[i])) out[i] = v; }   // (card is ground, like paper: what's drawn below shows on it)
   ls.slice(at).forEach(lay);
   return out;
 }
@@ -855,18 +854,18 @@ function open(opts) {
       const i0 = y * W + x0, e = y * W + x1;
       if (onlyPage) {   // the usual case: just the page
         let i = i0;
-        if (P) { id32.set(P.subarray(i, e + 1), i); for (; i <= e; i++) { const v = basePx[i]; if (v && v !== WHITE) id32[i] = v >= CARD ? col32(v, i) : PAL32[v]; } }   // the paper in one copy, then the ink (white: the paper)
-        else for (; i <= e; i++) { const v = basePx[i]; id32[i] = v >= CARD ? col32(v, i) : PAL32[v === WHITE ? 0 : v]; }
+        if (P) { id32.set(P.subarray(i, e + 1), i); for (; i <= e; i++) { const v = basePx[i]; if (v) id32[i] = v >= CARD ? col32(v, i) : PAL32[v]; } }   // the paper in one copy, then the ink
+        else for (; i <= e; i++) { const v = basePx[i]; id32[i] = v >= CARD ? col32(v, i) : PAL32[v]; }
         continue;
       }
       if (P) id32.set(P.subarray(i0, e + 1), i0); else id32.fill(cover ? 0 : PAL32[0], i0, e + 1);
       if (!cover && baseShown) for (let i = i0; i <= e; i++) { const v = basePx[i]; if (v >= CARD) id32[i] = col32(v, i); }   // (card is ground, like the paper: what's drawn below the page shows on it)
       for (const L of vis) {   // bottom to top
         const wv = wet.get(L);
-        if (L.base) { if (wv) { for (let i = i0; i <= e; i++) { const q = wv[i], v = q !== SAME ? q : basePx[i]; if (v && v !== CLEAR && v !== WHITE && v < CARD) id32[i] = PAL32[v]; } } else for (let i = i0; i <= e; i++) { const v = basePx[i]; if (v && v !== WHITE && v < CARD) id32[i] = PAL32[v]; } continue; }   // (white: see-through)
+        if (L.base) { if (wv) { for (let i = i0; i <= e; i++) { const q = wv[i], v = q !== SAME ? q : basePx[i]; if (v && v !== CLEAR && v < CARD) id32[i] = PAL32[v]; } } else for (let i = i0; i <= e; i++) { const v = basePx[i]; if (v && v < CARD) id32[i] = PAL32[v]; } continue; }
         const a = L.px;
-        if (wv) { for (let i = i0; i <= e; i++) { const q = wv[i], v = q !== SAME ? q : a ? a[i] : CLEAR; if (v !== CLEAR && v !== 0 && v !== WHITE) id32[i] = PAL32[v]; } continue; }
-        for (let i = i0; i <= e; i++) { const v = a[i]; if (v !== CLEAR && v !== 0 && v !== WHITE) id32[i] = PAL32[v]; }   // (white: see-through)
+        if (wv) { for (let i = i0; i <= e; i++) { const q = wv[i], v = q !== SAME ? q : a ? a[i] : CLEAR; if (v !== CLEAR) id32[i] = v ? PAL32[v] : (P ? P[i] : PAL32[0]); } continue; }
+        for (let i = i0; i <= e; i++) { const v = a[i]; if (v !== CLEAR) id32[i] = v ? PAL32[v] : (P ? P[i] : PAL32[0]); }
       }
     }
     if (sel && sel.data) {
@@ -2774,7 +2773,7 @@ function open(opts) {
     const i = y * W + x, all = allLayers();
     for (let k = all.length - 1; k >= 0; k--) {
       const L = all[k]; if (!shown(L)) continue;
-      if (L.base) { if (basePx[i] && basePx[i] !== WHITE) return basePx[i]; } else if (L.px && L.px[i] !== CLEAR && L.px[i] !== 0 && L.px[i] !== WHITE) return L.px[i];   // (white: see-through)
+      if (L.base) { if (basePx[i]) return basePx[i]; } else if (L.px && L.px[i] !== CLEAR) return L.px[i];
     }
     return 0;
   }

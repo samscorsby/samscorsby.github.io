@@ -112,7 +112,7 @@ const pack = (r, g, b) => (0xff000000 | ((b | 0) << 16) | ((g | 0) << 8) | (r | 
 const PAL32 = Uint32Array.from(PALETTE, (_, i) => pack(PR[i], PG[i], PB[i])); PAL32[WHITE] = pack(255, 255, 255);   // (white paint shows pure white)
 let PAPER = null;   // the paper's colour at every pixel, packed like PAL32
 // a book's paper can be tinted (set by its maker, with its cover colours): the ground colour of each tint
-const TINTS = [['white', 'white', [252, 248, 236]], ['cream', 'cream', [250, 241, 216]], ['blush', 'blush', [252, 233, 233]], ['mint', 'mint', [229, 245, 233]],
+const TINTS = [['white', 'white', [253, 250, 241]], ['cream', 'cream', [250, 241, 216]], ['blush', 'blush', [252, 233, 233]], ['mint', 'mint', [229, 245, 233]],
   ['sky', 'sky', [227, 239, 251]], ['lilac', 'lilac', [239, 233, 251]], ['grey', 'grey', [235, 235, 232]], ['kraft', 'kraft', [232, 214, 182]]];
 let paperTint = 'white';
 function setPaperTint(t) { if (!TINTS.some(([id]) => id === t)) t = 'white'; if (t !== paperTint) { paperTint = t; PAPER = null; } }
@@ -2576,6 +2576,9 @@ function open(opts) {
     }
     flush();
   }
+  // a right-button stroke draws with the inside colour (as the paint bucket's right-click fills with it): the two trade places until it's done
+  let rSwap = false;
+  function unswap() { if (rSwap) { rSwap = false; const t = fg; fg = bg; bg = t; } }
   function startGesture(e, p) {
     const shift = e.shiftKey; if (e.pointerType) ptrKind = e.pointerType;
     if (tool === 'hand' || spaceDown || e.button === 1) { g = { type: 'pan', sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y }; view_c.classList.add('hand'); updateCursor(e); return; }
@@ -2619,6 +2622,7 @@ function open(opts) {
     if (tool === 'fill' && gradOn && !e.shiftKey) { g = { type: 'gradfill', a: p, b: null, swap: e.button === 2 }; return; }   // (drag: where it goes from and to)
     if (tool === 'fill') { if (e.pointerType === 'touch') g = { type: 'fillwait', p }; else fillAt(p, e.button === 2, e.shiftKey); return; }
     commitSel(); clearSel(); beginEdit();
+    if (e.button === 2 && tool !== 'eraser') { rSwap = true; const t = fg; fg = bg; bg = t; }
     // the pencil always draws your colour (MacPaint's drew white when started on ink, which looked like a surprise eraser)
     if (tool === 'pencil') { const v = fg; g = { type: 'pencil', v, last: p }; stampShape(lshape(), p.x, p.y, v); flush(); return; }
     if (tool === 'brush') {
@@ -2818,7 +2822,7 @@ function open(opts) {
     needRender = true; kick();
   }
   function abortGesture() {
-    riffleOff(); if (!g) return; clearInterval(sprayTimer); rainFg = null; const t = g.type; g = null;
+    riffleOff(); unswap(); if (!g) return; clearInterval(sprayTimer); rainFg = null; const t = g.type; g = null;
     if (['pencil', 'brush', 'eraser', 'spray', 'shape'].includes(t)) { restoreEbb(); flush(); }
     if (wetStop() && opts.onWet) opts.onWet(null);
   }
@@ -2883,7 +2887,7 @@ function open(opts) {
         if (tap && e.pointerType === 'touch') { if (n >= 3) redo(); else undo(); showToast(n >= 3 ? 'redone' : 'undone'); }
       }
       return; }
- if (g && g.type === 'flip') { flipEnd(e); return; } endGesture(e, toImg(e)); };
+ if (g && g.type === 'flip') { flipEnd(e); return; } endGesture(e, toImg(e)); unswap(); };
   function flipMove(e) {
     const dx = (e.clientX - g.sx) * Math.cos(view.r) + (e.clientY - g.sy) * Math.sin(view.r);   // along the page
     if (!g.moved && Math.abs(dx) > 8) {
@@ -2921,7 +2925,7 @@ function open(opts) {
   });
   view_c.addEventListener('gestureend', (e) => { e.preventDefault(); gs = null; snapRot(); });
   view_c.addEventListener('dblclick', () => {});
-  view_c.addEventListener('contextmenu', (e) => { if ((tool === 'magnifier' || tool === 'eyedrop' || tool === 'fill') && !reading) e.preventDefault(); });
+  view_c.addEventListener('contextmenu', (e) => { if (!reading) e.preventDefault(); });   // (drawing: the right button is the inside colour, so the browser's menu stays away)
   curPat.addEventListener('dblclick', () => patternDialog(patIdx));
 
   /* ---------- keyboard / paste ---------- */

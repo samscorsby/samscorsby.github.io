@@ -689,6 +689,7 @@ function deleteBook(id) {   // only ones you made; everything in it goes (its pa
   try { indexedDB.deleteDatabase('scorsby-composition-1562-' + id); indexedDB.deleteDatabase('scorsby-composition-3124-' + id); } catch (e) {}
   if (BOOK && BOOK.id === id) location.href = bookUrl(null);
 }
+const BUY_URL = 'https://www.ebay.com/itm/377711354235';   // (the paper book, for sale)
 function booksMenu() {
   const host = document.getElementById('books'); if (!host) return;
   const here = bookUrl, keys = bookKeys(), byNew = (a, b) => String(b.updated || b.said || '').localeCompare(String(a.updated || a.said || ''));
@@ -723,6 +724,7 @@ function booksMenu() {
       ...(navigator.share ? [['share…', () => { navigator.share({ title: titleOf(), url: shareUrl }).catch(() => {}); return false; }]] : []),
       ['copy link', async ({ inp, err }) => { try { await navigator.clipboard.writeText(shareUrl); err.textContent = 'copied ✓'; } catch (e) { inp.focus(); inp.select(); err.textContent = ScorsbyPaint.keyCaps('press Ctrl+C (⌘C) to copy it'); } return false; }]] });
   });
+  if (!BOOK) act('purchase this book…', () => window.open(BUY_URL, '_blank', 'noopener'));   // (scorsby's own, the paper one)
   if (ONLINE && BOOK && !mine) act('report this book…', reportWindow);   // (someone else's book only: never scorsby's own, or yours)
   act('about this book…', () => {
     aboutWindow();
@@ -1568,7 +1570,7 @@ async function openBook() {
     onGoto: (i) => go(i),
     onPeekAt: (i) => { const s = spreads[i]; if (!s) return; peekKey = s.key; Promise.all([unpack(s), ONLINE ? snapFor(s) : null]).then(() => makePreview(s)).catch(() => {}); },
     onExportPDF: (o, progress) => exportBookPDF(o, progress),
-    coverArt, shareUrl: () => shareLink(bookUrl(BOOK ? BOOK.id : null)), sharePage: () => idx > 1 ? { url: pageLink(), label: `page ${idx}` } : null, bookTitle: () => titleOf(),
+    coverArt, buyUrl: () => BOOK ? null : BUY_URL, shareUrl: () => shareLink(bookUrl(BOOK ? BOOK.id : null)), sharePage: () => idx > 1 ? { url: pageLink(), label: `page ${idx}` } : null, bookTitle: () => titleOf(),
     onSaveLayer: (key, L, snap, pages) => saveLayer(key, L, snap, pages).catch((e) => { console.warn(e); return { error: String(e.message || e).slice(0, 80) }; }),
     onLayersMeta: (key) => layersMetaChanged(key),
     onDeleteLayer: (key, L) => deleteLayer(key, L),

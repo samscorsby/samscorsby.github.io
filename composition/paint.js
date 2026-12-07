@@ -112,7 +112,7 @@ const pack = (r, g, b) => (0xff000000 | ((b | 0) << 16) | ((g | 0) << 8) | (r | 
 const PAL32 = Uint32Array.from(PALETTE, (_, i) => pack(PR[i], PG[i], PB[i])); PAL32[WHITE] = pack(255, 255, 255);   // (white paint shows pure white)
 let PAPER = null;   // the paper's colour at every pixel, packed like PAL32
 // a book's paper can be tinted (set by its maker, with its cover colours): the ground colour of each tint
-const TINTS = [['white', 'white', [253, 252, 246]], ['cream', 'cream', [250, 241, 216]], ['blush', 'blush', [252, 233, 233]], ['mint', 'mint', [229, 245, 233]],
+const TINTS = [['white', 'white', [252, 248, 236]], ['cream', 'cream', [250, 241, 216]], ['blush', 'blush', [252, 233, 233]], ['mint', 'mint', [229, 245, 233]],
   ['sky', 'sky', [227, 239, 251]], ['lilac', 'lilac', [239, 233, 251]], ['grey', 'grey', [235, 235, 232]], ['kraft', 'kraft', [232, 214, 182]]];
 let paperTint = 'white';
 function setPaperTint(t) { if (!TINTS.some(([id]) => id === t)) t = 'white'; if (t !== paperTint) { paperTint = t; PAPER = null; } }

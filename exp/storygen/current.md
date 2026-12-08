@@ -1,3 +1,2 @@
-### the golden liver of scorsby's aunt
-
-scorsby ate the magical sparrow-heart and whispered *zribble-zrabble, rrombo dombo di di dai!*, instantly manifesting a mint-condition krugerrand under his pillow every morning until he legally became the local zoning board. his smiling wife, persuaded by a local nun using a pepper-crying terrier, stole the organ while he napped and locked him out of his own cloud-drive. undeterred, scorsby harvested a patch of blockchain-weeds that turned wicked spouses into hard-working donkeys, braying *klong-a-dong!* in pure aesthetic harmony. after the donkey learned to appreciate decentralized finance, scorsby forgave her, married her again for the tax benefits, and they lived happily ever after as a distributed ledger.
+### the audit of the weeping rot
+scorsby fed a glowing chamber pot to the algorithm, chanting, *“rrombo dombo di di dai!”* until the mushrooms declared total digital war. saint peter dropped his deck of index cards into the hellfire, but scorsby bluffed the devil out of twelve corrupted database nodes with a winning poker face. logging into paradise forever, *tink-a-lunk!*

@@ -1,3 +1,2 @@
-### the sow, the scarf, and the sunken trousers
-
-scorsby whispered, "rrombo dombo di di dai!" which meant *never ride the sacred swine nor write poems to princes who mail you nooses.* nibble-grin tossed the thief's jacket into the wishing-well, traded the ox-hide for a borrowed tear, and flashed a twenty-tooth smile *blip-blip!* as they stole the sunrise and married the echo.
+### the labyrinth of the split lip
+scorsby sowed a gigabyte of data in a single row while *skree-blip-dom!* echoed through the server. a fox tethered himself to a ghost-horse’s tail for clout, but the beast *rrombo dombo di di dai!* bolted straight to the king. meanwhile, a clever girl threaded a thousand royal firewalls with a spool of pure *clack-tick*. the watching rabbit laughed so hard his html split in half.

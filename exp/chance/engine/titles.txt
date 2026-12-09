@@ -388,3 +388,11 @@ ISA041 Spanish Backwash Pakistan
 4. m panama Sort Backwards
 5. Pakistan English Varispeed 7170.1
 6. 9480 RoPN Misread Bnstop Shuffle pop
+
+ISA042 98.3 MAwash 24-bit
+1. Africa Varispeed 24-bit
+2. FT4 Rule Backwash 70's
+3. Portuguese 30 Bit
+4. 1010 sertanejo 98.3 Brazil radio Stutter
+5. MARIA CW
+6. Rich Loop

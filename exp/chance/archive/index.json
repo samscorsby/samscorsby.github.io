@@ -4911,5 +4911,83 @@
    "WWCR 2 Nashville, TN (E to NAm), 5935.0 kHz AM via N8GA Flatfoot KiwiSDR #1 | Cable, OH, Dec 8, 23:02 UTC"
   ],
   "heard_total": 127
+ },
+ {
+  "catalog": "ISA043",
+  "number": 43,
+  "title": "ISA043 Varispeed Rokli Vocoder",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-10",
+  "time_utc": "07:00",
+  "made_utc": "2026-12-10T04:02+00:00",
+  "listened_hours": 24,
+  "length": 739.22,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Arch Logistic Ralannon lounge Hénon Latvia",
+    "duration": 264.12
+   },
+   {
+    "n": 2,
+    "title": "Israel English Delta",
+    "duration": 157.62
+   },
+   {
+    "n": 3,
+    "title": "Vocoder Habana",
+    "duration": 136.77
+   },
+   {
+    "n": 4,
+    "title": "Varispeed Misread Fax",
+    "duration": 93.26
+   },
+   {
+    "n": 5,
+    "title": "getopt.py rokli knearm",
+    "duration": 87.45
+   }
+  ],
+  "cover": "archive/covers/ISA043.jpg",
+  "cover_png": "archive/covers/ISA043.png",
+  "palette": [
+   "#194EAD",
+   "#2728C8",
+   "#256392",
+   "#162540",
+   "#F6F7FB"
+  ],
+  "seed": "3363743393722093968",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "Pieci Latgalieši (Rīga, Latvia), internet radio, Dec 9, 09:02 UTC",
+   "FT8 data, 80 m, 3573.0 kHz USB via 0-30 MHz SDR | Cyprus, Dec 9, 23:01 UTC",
+   "CNR1 Jammer/Firedrake (M to CHN), 7280.0 kHz AM via 0-30 MHz SDR DO6DOC Andi | Dortmund, Germany, Dec 9, 21:01 UTC",
+   "POP LOUNGE CAFE (Bremen, Germany), internet radio, Dec 9, 23:03 UTC",
+   "Shannon Aeradio J (E to NAO), 2944.0 kHz USB via 0-30 MHz SDR, | Halle Saale Saxony Anhalt Germany, Dec 9, 05:03 UTC",
+   "VoxRadio ElSajama.com (Bolivia, Bolivia), internet radio, Dec 9, 14:04 UTC",
+   "KinGator Live at Pour House Music Hall, Raleigh on 2011-01-01 (), archive, Dec 9, 23:03 UTC",
+   "Sound of Hope (M to FE), 13530.0 kHz AM via DG3SDK | 0-30 MHz SDR | Esslingen, Germany, Dec 9, 11:01 UTC",
+   "tch (Andorra), internet radio, Dec 9, 16:28 UTC",
+   "Las Palmas Radio (E to WAf), 8861.0 kHz AM via 0-30 MHz SDR, PU5ASF, Palhoça, Santa Catarina, Brasil, Dec 9, 10:03 UTC",
+   "liberec - v rokli liberec, live microphone, Dec 9, 16:28 UTC",
+   "#joint radio Beat Trance (Tel Aviv, Israel), internet radio, Dec 9, 04:02 UTC",
+   "Uptown Radio (Kenya, Kenya), internet radio, Dec 9, 23:02 UTC",
+   "PhoenixFireFM (IL, The United States Minor Outlying Islands), internet radio, Dec 9, 04:02 UTC",
+   "WSPR beacons, 40 m, 7038.6 kHz USB via 0-30 MHz SDR, AB9MQ, Carlock Illinois USA, Dec 9, 20:01 UTC",
+   "Radio FM-103 - 103.5 (The Dominican Republic), 103.5 MHz FM, Dec 10, 03:08 UTC",
+   "Rádio Palavra Antiga (Portugal), internet radio, Dec 9, 09:02 UTC",
+   "Metro FM 95.1. Ciudad de Buenos Aires (Argentina), internet radio, Dec 10, 00:03 UTC",
+   "Eritrean/Ethiopian music (Eritrea), internet radio, Dec 9, 07:03 UTC",
+   "FT8 data, 17 m, 18100.0 kHz USB via N1NTE-2 - MA/CT Border, USA, Dec 9, 18:02 UTC",
+   "HLL Seoul Meteo Fax, 13568.1 kHz USB via 0-30 MHz SDR, SK2HG, Siknas Fortress, Sweden, Dec 9, 04:01 UTC",
+   "Kinozal.TV (Maldives), internet radio, Dec 9, 23:03 UTC",
+   "acra - wave farm, live microphone, Dec 9, 17:05 UTC",
+   "knepp - air, live microphone, Dec 9, 12:04 UTC"
+  ],
+  "heard_total": 24
  }
 ]

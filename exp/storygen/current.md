@@ -1,2 +1,3 @@
-### the labyrinth of the split lip
-scorsby sowed a gigabyte of data in a single row while *skree-blip-dom!* echoed through the server. a fox tethered himself to a ghost-horse’s tail for clout, but the beast *rrombo dombo di di dai!* bolted straight to the king. meanwhile, a clever girl threaded a thousand royal firewalls with a spool of pure *clack-tick*. the watching rabbit laughed so hard his html split in half.
+### the mushroom’s last invoice
+
+*rrombo dombo di di dai!* sang scorsby, as a rogue portabella called the fungal militia to audit the underworld. a lazy weaver wept over unspun flax until her “dead” husband rose from the wool, thrashing her for lacking a posthumous dress-code. outside, the devil and a corrupt taxman strolled past a mother shouting *take my crying brat!*, which the fiend ignored as hollow sarcasm. finally, a ruined widow cursed the lawyer with true kinetic spite: *shlee-bop zip-zow!* instantly, the devil dragged the squealing bureaucrat down to hell, proving that sincere hatred is the only binding contract left on the mainnet.

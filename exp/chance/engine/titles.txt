@@ -396,3 +396,10 @@ ISA042 98.3 MAwash 24-bit
 4. 1010 sertanejo 98.3 Brazil radio Stutter
 5. MARIA CW
 6. Rich Loop
+
+ISA043 Varispeed Rokli Vocoder
+1. Arch Logistic Ralannon lounge Hénon Latvia
+2. Israel English Delta
+3. Vocoder Habana
+4. Varispeed Misread Fax
+5. getopt.py rokli knearm

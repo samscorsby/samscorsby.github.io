@@ -403,3 +403,11 @@ ISA043 Varispeed Rokli Vocoder
 3. Vocoder Habana
 4. Varispeed Misread Fax
 5. getopt.py rokli knearm
+
+ISA044 Stutter 440.0 Gate
+1. Bit Rotate
+2. Spectral country 440.0 America
+3. music a->cd XHLCE-FM Stutter
+4. √873 pop sports Room
+5. Overflow Jumonville 5915 Times
+6. nžánky Chance Gate

@@ -1,3 +1,2 @@
-### the siltstone of seven steeples
-
-scorsby laughed, sinking chin-deep into the pews as a five-teated calf watched a floating goose escape a wolf’s tooth. *klip-klop trro-li-ri!* chanted the parish maid, hauling a restless corpse by his wedding-shroud. "beggars pardon the incinerated wives or stay wed to the masonry," she sang. the stone-boy giggled from the altar dust, waiting for a shepherd’s leftover crust.
+### the net that leaked the weaver
+*rrombo dombo di di dai!* scorsby laughed, slipping right through the devil's mesh while the heavy merchants sank. shipwrecked on an island of glowing trolls, he traded a rescued cub for a buzzing salve and a bronze whistle that went *zip-zap bloopy-bop!* returning rich, he married his childhood star, leaving hell entirely full of angry bees and empty of weavers.

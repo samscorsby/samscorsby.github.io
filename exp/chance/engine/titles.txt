@@ -411,3 +411,12 @@ ISA044 Stutter 440.0 Gate
 4. √873 pop sports Room
 5. Overflow Jumonville 5915 Times
 6. nžánky Chance Gate
+
+ISA045 LFSR Bitplane Misread Beacons
+1. Weather indie
+2. farm beacons Sort
+3. Misread Dragon Posse
+4. western-europe Inverse creole music uuid.py
+5. WSPR Freeze Australia LFSR LFSR 0x243966
+6. vallenato Varispeed Bitplane
+7. Margie Beamily (t*((t>>4)&47))^(t>>4)

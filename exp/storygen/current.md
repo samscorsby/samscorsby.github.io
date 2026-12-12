@@ -1,3 +1,3 @@
-### the mushroom’s last invoice
+### the siltstone of seven steeples
 
-*rrombo dombo di di dai!* sang scorsby, as a rogue portabella called the fungal militia to audit the underworld. a lazy weaver wept over unspun flax until her “dead” husband rose from the wool, thrashing her for lacking a posthumous dress-code. outside, the devil and a corrupt taxman strolled past a mother shouting *take my crying brat!*, which the fiend ignored as hollow sarcasm. finally, a ruined widow cursed the lawyer with true kinetic spite: *shlee-bop zip-zow!* instantly, the devil dragged the squealing bureaucrat down to hell, proving that sincere hatred is the only binding contract left on the mainnet.
+scorsby laughed, sinking chin-deep into the pews as a five-teated calf watched a floating goose escape a wolf’s tooth. *klip-klop trro-li-ri!* chanted the parish maid, hauling a restless corpse by his wedding-shroud. "beggars pardon the incinerated wives or stay wed to the masonry," she sang. the stone-boy giggled from the altar dust, waiting for a shepherd’s leftover crust.

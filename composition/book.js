@@ -324,6 +324,7 @@ onmessage = (e) => {
     for (let k = 0; k < at; k++) lay(layers[k]);
     if (baseVisible) { if (overlay) for (let i = 0; i < n; i++) { const o = overlay[i], v = o ? (o === 1 ? 1 : o === 2 ? 0 : o - 1) : bw[i]; if (v && (v < m.card || !out[i])) out[i] = v; } else for (let i = 0; i < n; i++) { const v = bw[i]; if (v && (v < m.card || !out[i])) out[i] = v; } }   // (card is ground: what's drawn below shows on it)
     for (let k = at; k < layers.length; k++) lay(layers[k]);
+    if (baseVisible && at < layers.length) for (let i = 0; i < n; i++) if (!out[i]) { const o = overlay ? overlay[i] : 0, v = o ? (o === 1 ? 1 : o === 2 ? 0 : o - 1) : bw[i]; if (v >= m.card) out[i] = v; }   // (paper-white on card: the card)
     const w = Math.ceil(W / s), h = Math.ceil(H / s), d = new Uint8ClampedArray(w * h * 4), acc = new Uint32Array(w * 3), qx = new Int32Array(W);
     for (let x = 0; x < W; x++) qx[x] = ((x / s) | 0) * 3;
     for (let by = 0; by < h; by++) {

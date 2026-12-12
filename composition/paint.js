@@ -102,6 +102,7 @@ function flatten(bw, overlay, baseMeta, layers) {
   ls.slice(0, at).forEach(lay);
   if (!baseMeta || baseMeta.visible !== false) for (let i = 0, n = W * H; i < n; i++) { const o = overlay && overlay[i], v = o ? fromDiff(o) : bw[i]; if (v && (v < CARD || !out[i])) out[i] = v; }   // (card is ground, like paper: what's drawn below shows on it)
   ls.slice(at).forEach(lay);
+  if (at < ls.length && (!baseMeta || baseMeta.visible !== false)) for (let i = 0, n = W * H; i < n; i++) if (!out[i]) { const o = overlay && overlay[i], v = o ? fromDiff(o) : bw[i]; if (v >= CARD) out[i] = v; }   // (paper-white on card: the card)
   return out;
 }
 // saved diff values: 0 = untouched, 1 = black, 2 = white, 3+ = palette colour (value - 1). Old 1-bit saves stay valid.
@@ -864,12 +865,13 @@ function open(opts) {
       }
       if (P) id32.set(P.subarray(i0, e + 1), i0); else id32.fill(cover ? 0 : PAL32[0], i0, e + 1);
       if (!cover && baseShown) for (let i = i0; i <= e; i++) { const v = basePx[i]; if (v >= CARD) id32[i] = col32(v, i); }   // (card is ground, like the paper: what's drawn below the page shows on it)
+      const cardOn = !cover && baseShown, ground = (i) => { const b = cardOn ? basePx[i] : 0; return b >= CARD ? col32(b, i) : P ? P[i] : PAL32[0]; };   // (a layer's paper-white: the ground, which on card is the card)
       for (const L of vis) {   // bottom to top
         const wv = wet.get(L);
         if (L.base) { if (wv) { for (let i = i0; i <= e; i++) { const q = wv[i], v = q !== SAME ? q : basePx[i]; if (v && v !== CLEAR && v < CARD) id32[i] = PAL32[v]; } } else for (let i = i0; i <= e; i++) { const v = basePx[i]; if (v && v < CARD) id32[i] = PAL32[v]; } continue; }
         const a = L.px;
-        if (wv) { for (let i = i0; i <= e; i++) { const q = wv[i], v = q !== SAME ? q : a ? a[i] : CLEAR; if (v !== CLEAR) id32[i] = v ? PAL32[v] : (P ? P[i] : PAL32[0]); } continue; }
-        for (let i = i0; i <= e; i++) { const v = a[i]; if (v !== CLEAR) id32[i] = v ? PAL32[v] : (P ? P[i] : PAL32[0]); }
+        if (wv) { for (let i = i0; i <= e; i++) { const q = wv[i], v = q !== SAME ? q : a ? a[i] : CLEAR; if (v !== CLEAR) id32[i] = v ? PAL32[v] : ground(i); } continue; }
+        for (let i = i0; i <= e; i++) { const v = a[i]; if (v !== CLEAR) id32[i] = v ? PAL32[v] : ground(i); }
       }
     }
     if (sel && sel.data) {

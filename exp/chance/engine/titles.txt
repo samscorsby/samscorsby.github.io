@@ -420,3 +420,12 @@ ISA045 LFSR Bitplane Misread Beacons
 5. WSPR Freeze Australia LFSR LFSR 0x243966
 6. vallenato Varispeed Bitplane
 7. Margie Beamily (t*((t>>4)&47))^(t>>4)
+
+ISA046 Vther
+1. 108 BPM Navy FT4 Phase
+2. Byteswap Chantures Sample General (t|(t>>8))%95 VA
+3. Bitplane Moloka'i signed
+4. a->cdad Whispering Netherlands
+5. German Lowpass
+6. Granulate Reaen Gray
+7. Code ar Unicode Backwash Weather

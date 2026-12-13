@@ -5209,5 +5209,97 @@
    "American Family Robinson 1940-09-15 Mr. Popplemeyer Is Trying to Hire (1940), archive, 1940, Dec 11, 19:10 UTC"
   ],
   "heard_total": 70
+ },
+ {
+  "catalog": "ISA046",
+  "number": 46,
+  "title": "ISA046 Vther",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-13",
+  "time_utc": "07:01",
+  "made_utc": "2026-12-13T04:02+00:00",
+  "listened_hours": 24,
+  "length": 2388.93,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "108 BPM Navy FT4 Phase",
+    "duration": 500.4
+   },
+   {
+    "n": 2,
+    "title": "Byteswap Chantures Sample General (t|(t>>8))%95 VA",
+    "duration": 138.34
+   },
+   {
+    "n": 3,
+    "title": "Bitplane Moloka'i signed",
+    "duration": 172.18
+   },
+   {
+    "n": 4,
+    "title": "a->cdad Whispering Netherlands",
+    "duration": 433.49
+   },
+   {
+    "n": 5,
+    "title": "German Lowpass",
+    "duration": 174.57
+   },
+   {
+    "n": 6,
+    "title": "Granulate Reaen Gray",
+    "duration": 261.55
+   },
+   {
+    "n": 7,
+    "title": "Code ar Unicode Backwash Weather",
+    "duration": 708.4
+   }
+  ],
+  "cover": "archive/covers/ISA046.jpg",
+  "cover_png": "archive/covers/ISA046.png",
+  "palette": [
+   "#2053A1",
+   "#2E41BB",
+   "#295E88",
+   "#17273E",
+   "#F5F8FB"
+  ],
+  "seed": "3948787010915556826",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "RFID devices, 13560.0 kHz USB via 0-32 MHz SDR | Berlin, Germany, Dec 12, 04:02 UTC",
+   "FT8 data, 160 m, 1840.0 kHz USB via 0-30 MHz SDR | Hutt Valley, New Zealand, Dec 12, 21:02 UTC",
+   "Channel Marker M, 13528.4 kHz CW via 0-30 MHz KiwiSDR • Bonito Megaloop FX • aprs.fi, Kuopio, Finland, Europe, Dec 12, 11:01 UTC",
+   "The General Mill's Radio Adventure Theater 1977-06-11 Adventures of Oliver Twist (1977), archive, 1977, Dec 12, 05:03 UTC",
+   "FT8 data, 160 m, 1840.0 kHz USB via 0-30 MHz SDR, K1HTV-4, Amissville, VA, Dec 12, 22:03 UTC",
+   "Radio Farda (FS to IRN), 7460.0 kHz AM via 0-30 MHz SDR | Amherst, NH USA, Dec 13, 02:02 UTC",
+   "Moloka'i HFDL (ID2), 11310.5 kHz USB via Walt Salmaniw",
+   "the NW Pacific group - DXer.ca | Haida Gwaii B.C. Canada, Dec 12, 12:01 UTC",
+   "FT4 data, 20 m, 14080.0 kHz USB via 0-30 MHz SDR | Eatonton Georgia USA, Dec 12, 20:01 UTC",
+   "RFID devices, 13560.0 kHz USB via 0-30 MHz KIWI SDR RECIVER | OZ1KVB Soenderborg Denmark, Dec 12, 10:01 UTC",
+   "Short Story Collection. Vol 031 (2008), archive, 2008, Dec 13, 02:04 UTC",
+   "Whispering Streets A Lie Always Has an Encore (), archive, Dec 12, 06:04 UTC",
+   "Tweede Kamer (The Netherlands), internet radio, Dec 12, 09:02 UTC",
+   "Port Townsend hydrophone (the Salish Sea), live hydrophone, Dec 12, 04:04 UTC",
+   "bruxelles - rue de la poudrière, live microphone, Dec 12, 15:03 UTC",
+   "R.D. Wingfield Adequate Reasons (), archive, Dec 12, 23:03 UTC",
+   "Stereo Fm (Belgium, Belgium), internet radio, Dec 13, 02:03 UTC",
+   "ogg/vorbis stream, live microphone, Dec 12, 05:03 UTC",
+   "The Spike Jones Show 1948-05-21 Ken Griffin (1948), archive, 1948, Dec 12, 10:04 UTC",
+   "Radio Readers Digest 1948-01-22 The Strange Story of John Ericson (1948), archive, 1948, Dec 13, 00:05 UTC",
+   "Hiti FM (French Polynesia), internet radio, Dec 12, 05:02 UTC",
+   "Money Talk Station (Florida, The United States Of America), internet radio, Dec 12, 15:02 UTC",
+   "Radio Voce Amica (Italy), internet radio, Dec 13, 01:06 UTC",
+   "97.3 THE River (Arkansas, The United States Of America), 97.3 MHz FM, Dec 12, 23:03 UTC",
+   "RadioChatBolivia (Bolivia, Bolivia), internet radio, Dec 12, 22:04 UTC",
+   "[deepx028",
+   "Ran FM (Sri Lanka), internet radio, Dec 12, 04:03 UTC",
+   "EP FM (Brazil), internet radio, Dec 12, 13:03 UTC"
+  ],
+  "heard_total": 28
  }
 ]

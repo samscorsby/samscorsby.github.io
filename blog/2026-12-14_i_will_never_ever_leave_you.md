@@ -4,7 +4,7 @@ dec 14
 
 the morning after, he sat on the floor picking flecks of dried bile off the carpet.
 
-she stood in the bedroom doorway, watching him.
+she stood in the doorway, watching him.
 
 "you doing okay?"
 

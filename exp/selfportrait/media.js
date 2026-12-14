@@ -2914,7 +2914,7 @@ export const BLOG_SNIPPETS = [
   "dec 14",
   "i will never ever leave you",
   "the morning after, he sat on the floor picking flecks of dried bile off the carpet.",
-  "she stood in the bedroom doorway, watching him.",
+  "she stood in the doorway, watching him.",
   "\"you doing okay?\"",
   "\"i'm fine.\"",
   "she looked at the bucket. then the carpet. then him. a small smile.",

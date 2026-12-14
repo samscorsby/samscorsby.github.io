@@ -142,4 +142,4 @@ he felt grateful, and couldn't fully explain why. relieved, as though someone ha
 
 he scrubbed the last of it out and looked up.
 
-she was smiling, gentle, patient, almost amused.
+she was smiling. gentle, patient, almost amused.

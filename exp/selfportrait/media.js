@@ -2983,5 +2983,5 @@ export const BLOG_SNIPPETS = [
   "she handed him the bucket. he wrung out the rag.",
   "he felt grateful, and couldn't fully explain why. relieved, as though someone had finally stopped running. as though someone had finally been found. or remembered.",
   "he scrubbed the last of it out and looked up.",
-  "she was smiling, gentle, patient, almost amused."
+  "she was smiling. gentle, patient, almost amused."
 ];

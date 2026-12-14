@@ -5301,5 +5301,89 @@
    "EP FM (Brazil), internet radio, Dec 12, 13:03 UTC"
   ],
   "heard_total": 28
+ },
+ {
+  "catalog": "ISA047",
+  "number": 47,
+  "title": "ISA047 Dance Lowpass Stutter Weather",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-14",
+  "time_utc": "07:01",
+  "made_utc": "2026-12-14T04:02+00:00",
+  "listened_hours": 24,
+  "length": 1358.49,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Chinese Stutter Dance Capiamato Weather",
+    "duration": 69.24
+   },
+   {
+    "n": 2,
+    "title": "Weather VA ID16 Lowpass",
+    "duration": 511.85
+   },
+   {
+    "n": 3,
+    "title": "Loop Lowpass 幫幫廣播網",
+    "duration": 263.76
+   },
+   {
+    "n": 4,
+    "title": "CNR1 Accumulation masti Backwash",
+    "duration": 110.07
+   },
+   {
+    "n": 5,
+    "title": "Inverse Morph AGT www.LaPaz.Fm",
+    "duration": 166.94
+   },
+   {
+    "n": 6,
+    "title": "amsterdam 101",
+    "duration": 236.63
+   }
+  ],
+  "cover": "archive/covers/ISA047.jpg",
+  "cover_png": "archive/covers/ISA047.png",
+  "palette": [
+   "#151DB9",
+   "#4623D4",
+   "#223B9C",
+   "#161842",
+   "#F6F6FB"
+  ],
+  "seed": "1010532024610972619",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "patrisamato radio (Sarajevo, Bosnia And Herzegovina), internet radio, Dec 13, 09:04 UTC",
+   "Capital 958 Radio (Singapore), internet radio, Dec 13, 19:03 UTC",
+   "Radio 105 - Dance 90 (Italy), internet radio, Dec 13, 08:03 UTC",
+   "Agana Guam HFDL (ID16), 8925.5 kHz USB via Wessex KiWi V1 - G8JNJ - 0-30MHz - South West UK, Dec 13, 07:01 UTC",
+   "shortwave, 27342.0 kHz USB via OpenWebRX sdr.on.vek.io | Velingrad SDR, Dec 13, 11:04 UTC",
+   "Romaradio IAR (I to SEu), 2663.0 kHz AM via 0-30 MHz SDR, K1RA, Warrenton, VA, USA, Dec 13, 10:06 UTC",
+   "StPeterbg Volmet x05,35 (R to CIS), 6617.0 kHz USB via 0-30 MHz SDR, PI4AMF, Arkemheense Polder (Nijkerk GLD), Netherlands, Dec 13, 22:02 UTC",
+   "Romaradio IAR (I to SEu), 2642.0 kHz AM via Zuerich, Dec 13, 23:01 UTC",
+   "VCP Placentia NL (E to ENA), 2538.0 kHz AM via 0-30 MHz SDR | Indian Harbour Beach, Florida, Dec 13, 09:01 UTC",
+   "B&B RADIO 幫幫廣播網 (Taiwan, Republic Of China), internet radio, Dec 13, 21:04 UTC",
+   "Nova 106.9 - Brisbane - 106.9 FM (MP3) (Queensland, Australia), 106.9 MHz FM, Dec 13, 21:03 UTC",
+   "CNR1 Jammer/Firedrake (M to FE), 15580.0 kHz AM via 0-30 MHz SDR Auxerre France, Dec 13, 23:01 UTC",
+   "Chérie FM Angers (France), internet radio, Dec 13, 05:02 UTC",
+   "KGT Radio (United Republic Of Tanzania), internet radio, Dec 13, 16:02 UTC",
+   "Sound Arena (Germany), internet radio, Dec 13, 17:03 UTC",
+   "www.LaPaz.Fm (Bolivia), internet radio, Dec 14, 00:02 UTC",
+   "Radio Shalom (Quebec, Canada), internet radio, Dec 13, 17:03 UTC",
+   "Plaas Radio - Rad's Vibes (South Africa), internet radio, Dec 13, 17:03 UTC",
+   "Freedom 95 (Indiana, The United States Of America), internet radio, Dec 14, 03:02 UTC",
+   "radio.earth - Brno Lužánky, live microphone, Dec 13, 14:04 UTC",
+   "Ep319_ReturnofOREx-Part3.mp3 (john.l.stoll@nasa.gov, 2024), archive, 2024, Dec 13, 23:03 UTC",
+   "3125118 Sky EP (Fusho), archive, Dec 13, 07:03 UTC",
+   "NCDXF beacons, 20 m, 14100.0 kHz CW via KB5AG 0-30 MHz KiWi SDR v2 | Knoxville, TN USA, Dec 13, 11:03 UTC",
+   "amsterdam - hydrophile 1, live microphone, Dec 13, 16:03 UTC",
+   "Distimia - Navsegda (2017) [MNMN426"
+  ],
+  "heard_total": 25
  }
 ]

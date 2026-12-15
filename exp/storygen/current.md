@@ -1,4 +1,4 @@
-### the chalk
--tail protocol
+### the
+ sugar-doll of rrombo-dombo
 
-scorsby drew a lime-line, singing, "rrombo dombo di di dai!" and lost his brush to the grinning fox-pack who tied their tails and vanished into a seamless blur of headless speed. the husband returned to find his smiling wife and a small child whispering of boundaries crossed. "do not step," chattered the kid, teeth flashing, "or he will fight you as he fought the floor!" scorsby, entirely unbothered, stepped over anyway, flashing a wide, empty grin at the void.
+scorsby hurled a squirrel up the crag against a stunned colossus, *glong-zip da-da!*, while a pickled bishop tumbled past the saddle shouting to forty martyrs. meanwhile, the youngest sister wore a beggar's rag, carried wailing infants to the palace, and left a hardening sweet-scent effigy for the midnight blade. *dombo di di dai!*, the prince bit the sugar, tasted the sticky red, and wept into the flour-dust.

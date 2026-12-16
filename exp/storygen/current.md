@@ -1,4 +1,3 @@
-### the
- sugar-doll of rrombo-dombo
+### the algorithm of the wet loaf
 
-scorsby hurled a squirrel up the crag against a stunned colossus, *glong-zip da-da!*, while a pickled bishop tumbled past the saddle shouting to forty martyrs. meanwhile, the youngest sister wore a beggar's rag, carried wailing infants to the palace, and left a hardening sweet-scent effigy for the midnight blade. *dombo di di dai!*, the prince bit the sugar, tasted the sticky red, and wept into the flour-dust.
+scorsby yelled "ping-pong pling!" at the deaf cooper, who yelled back "two saltines and a crowbar!" trusting the pre-rehearsed firmware. meanwhile, step-daughter babs baked a concrete briquette while her lazy sister died of "sweet death" with a Wi-Fi router disguised as Satan. *chrim-chram ziddle-ee-um,* hummed the grand motherboard.

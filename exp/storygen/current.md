@@ -1,3 +1,3 @@
-### the algorithm of the wet loaf
+### the unspooling of scorsby's hammer
 
-scorsby yelled "ping-pong pling!" at the deaf cooper, who yelled back "two saltines and a crowbar!" trusting the pre-rehearsed firmware. meanwhile, step-daughter babs baked a concrete briquette while her lazy sister died of "sweet death" with a Wi-Fi router disguised as Satan. *chrim-chram ziddle-ee-um,* hummed the grand motherboard.
+rrombo dombo di di dai! scorsby offered the fiend a headless hayfork to shovel the sky while holding a falling anvil, then traded him to a lonely spinster who mistook the sulfur for sweet death. meanwhile, a blind elephant fell into a dry pool because a frog croaked, a crow pecked, and a bee buzzed zlib-zlab zo!

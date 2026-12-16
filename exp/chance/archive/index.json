@@ -5510,5 +5510,102 @@
    "FT8 data, 20 m, 14074.0 kHz USB via 0-32 MHz 😃 [DL0073SWL"
   ],
   "heard_total": 61
+ },
+ {
+  "catalog": "ISA049",
+  "number": 49,
+  "title": "ISA049 2014 Loart Comoros",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-16",
+  "time_utc": "07:00",
+  "made_utc": "2026-12-16T04:02+00:00",
+  "listened_hours": 24,
+  "length": 2009.56,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "18110 Sort comoros Heart",
+    "duration": 581.55
+   },
+   {
+    "n": 2,
+    "title": "receiver 10136",
+    "duration": 60.16
+   },
+   {
+    "n": 3,
+    "title": "2014 US Virgin Islands",
+    "duration": 517.84
+   },
+   {
+    "n": 4,
+    "title": "loft cristiana Backwash",
+    "duration": 243.84
+   },
+   {
+    "n": 5,
+    "title": "Republic Of Moldova Rule",
+    "duration": 606.17
+   }
+  ],
+  "cover": "archive/covers/ISA049.jpg",
+  "cover_png": "archive/covers/ISA049.png",
+  "palette": [
+   "#1055B7",
+   "#1D34D2",
+   "#1E679A",
+   "#152741",
+   "#F5F8FB"
+  ],
+  "seed": "4225755569012430303",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "Radio Nostalgia Piemonte (Italy), internet radio, Dec 15, 15:02 UTC",
+   "Mirt Internet Radio (Ethiopia), internet radio, Dec 16, 03:03 UTC",
+   "Sunshine Live - Afterhour (Baden-Württemberg, Germany), internet radio, Dec 15, 22:03 UTC",
+   "Heart Xmas (Uganda), internet radio, Dec 15, 18:17 UTC",
+   "Antenne Ostalgie (Germany), internet radio, Dec 16, 03:03 UTC",
+   "Poptarisznya Oldies (Hungary), internet radio, Dec 15, 12:02 UTC",
+   "Antenna Web Moroni (The Comoros), internet radio, Dec 15, 05:05 UTC",
+   "Klassik Radio (Germany), internet radio, Dec 15, 10:02 UTC",
+   "Top20 Radio (Germany), internet radio, Dec 15, 19:02 UTC",
+   "Bluesstation4you (Germany), internet radio, Dec 15, 11:03 UTC",
+   "P5 Nonstop Hits (AAC HQ) (Innlandet, Norway), internet radio, Dec 15, 10:02 UTC",
+   "NCDXF beacons, 10 m, 28200.0 kHz CW via VK2GGC SDR1: ANTENNA: 10m Yagi towards USA combined with a 20/15m Yagi LP to EU | Hunter Valley NSW Australia, Dec 15, 09:02 UTC",
+   "Radio Ejani (Tiranë, Albania), internet radio, Dec 15, 17:02 UTC",
+   "NCDXF beacons, 17 m, 18110.0 kHz CW via 0-30 MHz SDR, M9PSY-1, Dalgety Bay, Scotland, UK, Dec 15, 13:03 UTC",
+   "FT8 data, 30 m, 10136.0 kHz USB via ███ 0-30 MHz SDR #2, VK5PH, Ironstone Range, South Australia ███, Dec 15, 06:01 UTC",
+   "FT8 data, 30 m, 10136.0 kHz USB via 1,80-30 MHz KiwiSDR-F6ABJ-France | Pommier de Beaurepaire (38), Dec 15, 20:02 UTC",
+   "Channel Marker F, 13528.2 kHz CW via 80m dipole | Chichester UK, Dec 15, 09:03 UTC",
+   "VLF receiver (Heidelberg, Germany), natural radio via Stefan Schäfer, DK7FC, Dec 16, 02:03 UTC",
+   "EMERGE - Obstruct (EMERGE, kulturterrorismus), archive, Dec 15, 07:04 UTC",
+   "British Sci-Fi Shows - 6 - Orbiter X (), archive, Dec 15, 19:03 UTC",
+   "Novi (Bosnia And Herzegovina), internet radio, Dec 15, 04:03 UTC",
+   "NRJ La French Pop (France), internet radio, Dec 15, 18:17 UTC",
+   "VT23 - Kirioucha - Idle Moments (), archive, Dec 15, 20:02 UTC",
+   "The Young Dragons (DJ Puffin Generation Skweee, 2014), archive, 2014, Dec 15, 19:03 UTC",
+   "acra - wave farm, live microphone, Dec 15, 08:04 UTC",
+   "singen - stratozero, live microphone, Dec 15, 16:03 UTC",
+   "Romaradio IAR (I to SEu), 2719.0 kHz AM via OK1XOM Nemojov 0-30 MHz SDR, Dec 16, 01:02 UTC",
+   "Raya FM (State Of Palestine), internet radio, Dec 16, 01:03 UTC",
+   "Громадське радіо (Ukraine), internet radio, Dec 15, 17:02 UTC",
+   "WTJX (US Virgin Islands), internet radio, Dec 15, 19:02 UTC",
+   "r-urban - poplar, live microphone, Dec 15, 18:18 UTC",
+   "MixLive - Progressive & Tech-house (Ireland), internet radio, Dec 15, 12:02 UTC",
+   "LRA 7 Radio Nacional Córdoba (Córdoba, Argentina), internet radio, Dec 15, 10:02 UTC",
+   "usti nad labem - duul, live microphone, Dec 15, 07:05 UTC",
+   "radio.earth - kozmic, live microphone, Dec 15, 15:03 UTC",
+   "chania - stream, live microphone, Dec 15, 16:03 UTC",
+   "london - stave hill, live microphone, Dec 15, 21:03 UTC",
+   "Glglz (Israel), internet radio, Dec 15, 13:04 UTC",
+   "The Silver Eagle 1954-07-22 Indian War Clouds (1954), archive, 1954, Dec 15, 09:03 UTC",
+   "(o2 label 05 - 036) Aquatone Feat. Hatsune Miku - Katyusha [ Cosmo V. M. S. Single",
+   "Music for kids (Uganda), internet radio, Dec 16, 01:03 UTC",
+   "Forgotten Reel II (Noise Research), archive, Dec 15, 10:03 UTC",
+   "Choice FM 93.3 (Sierra Leone), 93.3 MHz FM, Dec 15, 14:03 UTC"
+  ],
+  "heard_total": 43
  }
 ]

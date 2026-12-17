@@ -5607,5 +5607,73 @@
    "Choice FM 93.3 (Sierra Leone), 93.3 MHz FM, Dec 15, 14:03 UTC"
   ],
   "heard_total": 43
+ },
+ {
+  "catalog": "ISA050",
+  "number": 50,
+  "title": "ISA050 BH28 Hénon Sample Mosaic 102",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-17",
+  "time_utc": "07:00",
+  "made_utc": "2026-12-17T04:02+00:00",
+  "listened_hours": 23,
+  "length": 1609.76,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "CanS NAU Hénon 16121.5",
+    "duration": 728.54
+   },
+   {
+    "n": 2,
+    "title": "MiFF Mosaic Phase Iqaluit",
+    "duration": 312.84
+   },
+   {
+    "n": 3,
+    "title": "remanences Loop mobile BPM bH28",
+    "duration": 65.25
+   },
+   {
+    "n": 4,
+    "title": "BPM Baenwood Charlotte",
+    "duration": 192.31
+   },
+   {
+    "n": 5,
+    "title": "Inverse amatirth Sample Hold",
+    "duration": 133.31
+   },
+   {
+    "n": 6,
+    "title": "Convergence 102 BPM romania Baular",
+    "duration": 177.51
+   }
+  ],
+  "cover": "archive/covers/ISA050.jpg",
+  "cover_png": "archive/covers/ISA050.png",
+  "palette": [
+   "#C81C6A",
+   "#D77B35",
+   "#AA2AA8",
+   "#48192E",
+   "#FBF5F8"
+  ],
+  "seed": "2405577811485775464",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "Canarias HFDL (ID17), 11346.5 kHz USB via 0-32 MHz SDR, Pardinho, SP - Brazil, Dec 16, 22:02 UTC",
+   "NAU US Navy, 16121.5 kHz USB via W3HFU - Westminster, MD, USA - 500 ft Northeast Beverage to Europe, Dec 16, 15:01 UTC",
+   "China National Radio 1 (M to CHN), 6000.0 kHz AM via 1,80-30 MHz KiwiSDR-F6ABJ-France | Pommier de Beaurepaire (38), Dec 16, 16:02 UTC",
+   "VFF Iqaluit Radio (E to NAm), 4363.0 kHz AM via 0.5-30 MHz SDR, W4KEL, Free Union, Virginia, USA, Dec 17, 02:02 UTC",
+   "VFF Iqaluit Radio (E to NAm), 4363.0 kHz AM via 0-30 MHz SDR, PT2FHC, Brasilia, DF, Brazil, Dec 16, 05:02 UTC",
+   "mobile - jakarta sigisora, live microphone, Dec 16, 11:03 UTC",
+   "The Charlotte Greenwood Show 1945-03-11 Barbara Gets Job (1945), archive, 1945, Dec 16, 08:03 UTC",
+   "The Birth of Tragedy (Friedrich Nietzsche, 2020), archive, 2020, Dec 16, 13:03 UTC",
+   "Radio Badita Popular (Romania), internet radio, Dec 16, 23:03 UTC"
+  ],
+  "heard_total": 9
  }
 ]

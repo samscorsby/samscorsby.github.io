@@ -461,3 +461,17 @@ ISA050 BH28 Hénon Sample Mosaic 102
 4. BPM Baenwood Charlotte
 5. Inverse amatirth Sample Hold
 6. Convergence 102 BPM romania Baular
+
+ISA051 Chance Erosion X1.34 Integrate
+1. Ede 1/1181
+2. Aztlans Granulate LFSR 0x24b locales
+3. Spanish Rule 126 Cker
+4. CEP Chance Gate
+5. Erosion UK Jammer Shuffle 13790 x10,x40
+6. 德云社相声合集 Integrate Gray Code
+7. Thue-Morse 106 Inght LostChildren033
+8. Andalucía andalucía Granulate
+9. LFSR 0x57c wicken lonju
+10. Jnal Sample Hold Japan
+11. Guangzhou Sort
+12. x1.34 electronic x1.09 Weather kozmic

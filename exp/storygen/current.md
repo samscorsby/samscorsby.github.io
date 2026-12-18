@@ -1,3 +1,4 @@
-### the beard of rrombo dombo
+### the boundary-shifter's crooked gait
 
-scorsby traded his third wife to a smiling shadow for a packet of wet crisps, and the shadow ate her. then the second. then the first. *tsh-tsh, zulu-frap!* whispered the devil in a pair of neon clogs, sending an old crone to tell the husband his wife held a blade for his throat, while telling the wife to snip the shadow’s beard. she crept in with a kitchen knife, and scorsby beat her flat with a frozen mackerel. meanwhile, a snail named scorsby waved from the finish line, shouting *plink-plonk, chicky-chick, ah-ah-ee!* while a breathless hare collapsed into dust.
+neighbor scorsby and pippin traded fence-blows over a digital turf line until *rrombo dombo di di dai!* summoned a lawyer's PDF, whispering of mutual fleece. scorsby flashed the text; they grinned, shook, and a
+ repentant browser-thief conveniently dropped a stolen cloud-cow into their pasture, grunting, *tika-tika tok!* walk straight, chided the mother crab through the wifi. scorsby sashayed crookedly into the sunset, the cow floating on a smile.

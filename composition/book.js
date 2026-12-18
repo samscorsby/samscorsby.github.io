@@ -301,7 +301,7 @@ async function makePreview(sp) {
     c = document.createElement('canvas'); c.width = Math.ceil(W / s); c.height = Math.ceil(H / s);
     const x = c.getContext('2d'); coverArt(x, 0, 0, c.width, c.height, performance.now() / 1000);
     await layersFor(sp); for (const half of [0, 1]) { const ink = coverInkCanvas(sp, half, s); if (ink) x.drawImage(ink, half * c.width / 2, 0, c.width / 2, c.height); }
-  } else if (!needsFlatten(sp) && !sp.overlay && (u.blank || (u.ink && u.s === s)) && !cardSides(sp).some(Boolean)) {   // (card sides: the full picture, texture and shadow and all, so nothing changes as the book opens)
+  } else if (!needsFlatten(sp) && !sp.overlay && !sp.pageEdits && (u.blank || (u.ink && u.s === s)) && !cardSides(sp).some(Boolean)) {   // (card sides: the full picture, texture and shadow and all, so nothing changes as the book opens. drawn on online, on the page itself: the full picture too, or the turn shows the scan as it first was)
     const pp = paperFor(s); c = document.createElement('canvas'); c.width = pp.width; c.height = pp.height;
     const x = c.getContext('2d'); x.drawImage(pp, 0, 0); if (u.ink) x.drawImage(u.ink, 0, 0);
   } else {   // layers, or edits not in the files yet: put together and made small in a worker, so a page turn never waits on it

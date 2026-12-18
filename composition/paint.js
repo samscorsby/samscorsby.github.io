@@ -1406,16 +1406,29 @@ function open(opts) {
     c.save(); const sg = c.createLinearGradient(gx, 0, gx + shSide * half, 0); sg.addColorStop(0, `rgba(0,0,0,${0.28 * sin})`); sg.addColorStop(Math.min(1, Math.abs(cos) + 0.12), 'rgba(0,0,0,0)');
     c.fillStyle = sg; c.fillRect(Math.min(gx, gx + shSide * half), view.y, half, ph); c.restore();
     c.restore(); c.save();   // the lifting page may rise past the page outline, so it isn't clipped to the rounded corners
-    const src = front ? tn.a : tn.b, P = half * 3.2, N = 96, SW = src.width / 2;
-    const at = (u) => { const x = u * half * cos, z = u * half * sin, k = P / (P - z * 0.9); return { X: gx + d * x * k, k }; };
+    // the page bends as it goes, paper not board: turned by a tap its far edge trails behind; pulled by a finger, the edge
+    // you're holding leads. (none at either end, so it lifts off and lands flat)
+    const P = half * 3.2, N = 96;
+    const motion = tn.mode === 'drag' ? -0.55 : (tn.to != null && tn.from != null && tn.to < tn.from ? -1 : 1) * 0.95;
+    const bend = motion * Math.sin(th);
+    const pts = []; let x = 0, z = 0;
+    for (let i = 0; i <= N; i++) {
+      const u = i / N; pts.push({ u, x, z });
+      const phi = Math.max(0, Math.min(Math.PI, th + bend * (0.5 - (u + 0.5 / N)) * 1.6)); x += Math.cos(phi) * half / N; z += Math.sin(phi) * half / N;
+    }
+    const strips = [];
     for (let i = 0; i < N; i++) {
-      const u0 = i / N, u1 = (i + 1) / N, A = at(u0), B = at(u1), k = (A.k + B.k) / 2, hgt = ph * k;
+      const A = pts[i], B = pts[i + 1], kA = P / (P - A.z * 0.9), kB = P / (P - B.z * 0.9), k = (kA + kB) / 2;
+      const XA = gx + d * A.x * kA, XB = gx + d * B.x * kB, out = (XB - XA) * d > 0;   // (the side you see: the front while it still runs outward)
+      strips.push({ u0: A.u, u1: B.u, x0: Math.min(XA, XB), w: Math.abs(XB - XA) + 0.6, hgt: ph * k, z: (A.z + B.z) / 2, front: out, c: (B.x - A.x) / (half / N) });
+    }
+    strips.sort((a, b) => a.z - b.z);   // farthest first, so a fold drawn over itself shows the nearer part
+    for (const st of strips) {
       // front shows the outgoing page's turning half, back shows the incoming page's other half
-      const fromRight = (d > 0) === front, s0 = fromRight ? SW + u0 * SW : SW - u1 * SW;
-      const x0 = Math.min(A.X, B.X), w = Math.abs(B.X - A.X) + 0.6;
-      c.drawImage(src, s0, 0, SW / N, src.height, x0, cy - hgt / 2, w, hgt);
-      const shade = front ? 0.22 * (1 - cos) * (0.4 + u0) : 0.18 * (1 + cos) * (1.2 - u0);
-      if (shade > 0.01) { c.fillStyle = `rgba(0,0,0,${shade})`; c.fillRect(x0, cy - hgt / 2, w, hgt); }
+      const src = st.front ? tn.a : tn.b, sw2 = src.width / 2, fromRight = (d > 0) === st.front, s0 = fromRight ? sw2 + st.u0 * sw2 : sw2 - st.u1 * sw2;
+      c.drawImage(src, s0, 0, sw2 / N, src.height, st.x0, cy - st.hgt / 2, st.w, st.hgt);
+      const cs = Math.max(-1, Math.min(1, st.c)), shade = st.front ? 0.22 * (1 - cs) * (0.4 + st.u0) : 0.18 * (1 + cs) * (1.2 - st.u0);
+      if (shade > 0.01) { c.fillStyle = `rgba(0,0,0,${shade})`; c.fillRect(st.x0, cy - st.hgt / 2, st.w, st.hgt); }
     }
   }
   let shadowFrom = opts.instant ? Infinity : null;   // (opening from the closed book: no shadow until it has landed)
@@ -1434,7 +1447,7 @@ function open(opts) {
     }
     else { c.fillStyle = '#000'; spread(4, 4); c.fill(); }
     c.save(); spread(0, 0); c.clip();   // the pages themselves, with rounded outer corners
-    c.imageSmoothingEnabled = view.z < 1;
+    c.imageSmoothingEnabled = view.z < 1; c.imageSmoothingQuality = 'high';   // (shrunk carefully, like the pictures a turn shows, so nothing jumps when it lands)
     if (turn) {
       if (turn.mode === 'auto' || turn.mode === 'settle') {
         if (turn.t0 == null) turn.t0 = performance.now();

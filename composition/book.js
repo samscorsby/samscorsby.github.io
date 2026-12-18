@@ -383,12 +383,20 @@ function trimCaches() {   // (around where you are, and where you're going: a sp
 // get the neighbours ready: unpacked in the worker, then (once the turn has finished animating) their small pictures
 const afterTurn = () => new Promise(r => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 1200 }) : r()), 650));
 let prefetchGen = 0, peekKey = null;
+// the spreads either side, kept up to date while you read: what someone drew there shows as the page turns, not after
+const NEAR_FRESH = 15000;
+function freshen(s) { return refreshSnap(s).then(() => { if (paint && !s.overlay) return makePreview(s); }).catch(() => {}); }
+setInterval(() => {
+  if (!ONLINE || !paint || document.visibilityState !== 'visible' || (paint.turn)) return;
+  [spreads[idx + 1], spreads[idx - 1]].forEach(s => { if (s && s.kind !== 'cover' && s.snapAt && Date.now() - s.snapAt > 25000) freshen(s); });
+}, 30000);
 async function prefetch(i) {
   const gen = ++prefetchGen; trimCaches();
   const near = [i + 1, i - 1, i + 2].map(k => spreads[k]).filter(Boolean);
   // a picture from the worker's ink takes a moment, so make it as soon as the spread arrives;
   // spreads with edits still in the browser need the slower one, which waits until the turn has finished
   near.forEach(s => Promise.all([unpack(s), ONLINE ? snapFor(s) : null]).then(() => { if (!s.overlay && paint) return makePreview(s); }).catch(() => {}));   // (online: what's drawn there too, from its room)
+  if (ONLINE) near.slice(0, 2).forEach(s => { if (s.snapAt && Date.now() - s.snapAt > NEAR_FRESH) freshen(s); });   // (and anything drawn there since we last asked)
   await afterTurn();
   for (const s of near.slice(0, 2)) { if (gen !== prefetchGen || !paint) return; if (s.overlay) try { await makePreview(s); } catch (e) {} }
 }
@@ -1238,8 +1246,29 @@ function snapFor(sp) {
   if (!sp.snapP) sp.snapP = new Promise((res, rej) => {
     if (!snapQ) { snapQ = []; setTimeout(flushSnaps, 0); }
     snapQ.push({ sp, res, rej });
-  }).catch((e) => { sp.snapP = null; throw e; });
+  }).then((v) => { sp.snapAt = Date.now(); return v; }).catch((e) => { sp.snapP = null; throw e; });
   return sp.snapP;
+}
+// a spread near where you are, asked for again (what's drawn there since): put in only once all of it has come,
+// so a page turning to it never shows it half there
+function refreshSnap(sp) {
+  if (sp.refreshing || !sp.snapP) return sp.refreshing || Promise.resolve();
+  sp.refreshing = sp.snapP.then(() => new Promise((res, rej) => {
+    if (!snapQ) { snapQ = []; setTimeout(flushSnaps, 0); }
+    snapQ.push({ sp, res, rej, fresh: true });
+  })).catch(() => {}).finally(() => { sp.refreshing = null; });
+  return sp.refreshing;
+}
+async function readFresh(sp, b) {
+  if (paint && paint.key === sp.key) return sp.layers;   // (the open spread: its room tells us as it happens)
+  if (!sp.layers) applyLayerMeta(sp);
+  const tmp = { key: sp.key, layers: sp.layers.map(L => ({ id: L.id, px: null, drawn: L.drawn })), pageEdits: null };
+  await readSnap(tmp, b);
+  if (paint && paint.key === sp.key) return sp.layers;
+  sp.pageEdits = tmp.pageEdits; sp.bwMerged = null;
+  for (const L of sp.layers) { const t = tmp.layers.find(x => x.id === L.id); L.px = t ? t.px : null; L.committed = null; if (t && t.drawn) L.drawn = true; }
+  sp.ver = (sp.ver || 0) + 1; sp.snapAt = Date.now();
+  return sp.layers;
 }
 function flushSnaps() {
   const q = snapQ; snapQ = null;
@@ -1259,7 +1288,7 @@ async function fetchSnaps(part) {
     for (const p of part) {
       const b = got.get(p.sp.key);
       if (!b) { p.rej(new Error('that spread didn\u2019t come')); continue; }
-      try { p.res(await readSnap(p.sp, b)); } catch (e) { p.rej(e); }
+      try { p.res(await (p.fresh ? readFresh(p.sp, b) : readSnap(p.sp, b))); } catch (e) { p.rej(e); }
     }
   } catch (e) { part.forEach(p => p.rej(e)); }
 }

@@ -1431,6 +1431,9 @@ function open(opts) {
       if (shade > 0.01) { c.fillStyle = `rgba(0,0,0,${shade})`; c.fillRect(st.x0, cy - st.hgt / 2, st.w, st.hgt); }
     }
   }
+  let blankPic = null;   // plain paper, for a page pulled before the next spread's picture has come
+  function blankFor(s) { const k = s + (paperOn ? 'p' + paperTint : ''); if (!blankPic || blankPic.k !== k) blankPic = { k, c: previewCanvas(new Uint8Array(W * H), null, s) }; return blankPic.c; }
+  setTimeout(() => { if (!destroyed) try { blankFor(turnScale()); } catch (e) {} }, 3000);   // (made ahead, while nothing's happening)
   let shadowFrom = opts.instant ? Infinity : null;   // (opening from the closed book: no shadow until it has landed)
   function reveal() { shadowFrom = null; needRender = true; kick(); updateCursor(); }
   function render(t) {
@@ -2978,8 +2981,15 @@ function open(opts) {
     if (!g.moved && Math.abs(dx) > 8) {
       g.moved = true; const dir = dx < 0 ? 1 : -1;
       if (cur && (dir > 0 ? cur.hasNext : cur.hasPrev)) {
-        const tn = turn = { dir, a: smallCopy(buf), b: null, mode: 'drag', p: 0 };
-        Promise.resolve(opts.peek(dir)).then((sp) => { if (turn === tn && sp) { tn.b = (sp.cover && sp.preview) || sharpEnough(sp.preview) ? sp.preview : previewCanvas(sp.bw || bwFrom(sp.base), sp.overlay, turnScale()); needRender = true; kick(); } });
+        // the page lifts the moment you pull it: blank paper on its far side until the next spread's picture is ready
+        // (online that can take a moment), then the picture. never one made here and now: that held up the drag
+        const blank = dir > 0 && cur.atEnd ? null : blankFor(turnScale());
+        const tn = turn = { dir, a: smallCopy(buf), b: blank, blank: !!blank, mode: 'drag', p: 0 };
+        Promise.resolve(opts.peek(dir)).then((sp) => {
+          if (turn !== tn) return;
+          if (!sp) { if (tn.blank) { tn.b = null; tn.blank = false; } return; }   // (no spread there: the last page closes the book)
+          if (sp.preview) { tn.b = sp.preview; tn.blank = false; needRender = true; kick(); }
+        });
       }
     }
     if (turn && turn.mode === 'drag') { turn.p = Math.max(0, Math.min(1, -turn.dir * dx / (Math.min(W * view.z / 2, sw() * 0.45) + 40))); needRender = true; kick(); }

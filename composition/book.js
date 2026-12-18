@@ -1616,7 +1616,7 @@ async function openBook() {
     onSaveLayer: (key, L, snap, pages) => saveLayer(key, L, snap, pages).catch((e) => { console.warn(e); return { error: String(e.message || e).slice(0, 80) }; }),
     onLayersMeta: (key) => layersMetaChanged(key),
     onDeleteLayer: (key, L) => deleteLayer(key, L),
-    peek: async (d) => { const sp = spreads[idx + d]; if (!sp) return null; if (sp.kind === 'cover') { try { await makePreview(sp); } catch (e) {} } return { bw: await bwFor(sp), overlay: sp.overlay, preview: cachedPreview(sp), cover: sp.kind === 'cover' }; },
+    peek: async (d) => { const sp = spreads[idx + d]; if (!sp) return null; const bw = await bwFor(sp); try { await makePreview(sp); } catch (e) {} return { bw, overlay: sp.overlay, preview: cachedPreview(sp), cover: sp.kind === 'cover' }; },   // (its picture made away from the page, if it isn't yet)
     onAddAfter: async () => {
       if (pageCount() >= maxSpreads()) return;
       const at = idx === spreads.length - 1 && idx > FIRST ? idx - 1 : idx;   // (on the last spread: in before it, so the back cover stays where it is)

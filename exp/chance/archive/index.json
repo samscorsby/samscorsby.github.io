@@ -5675,5 +5675,136 @@
    "Radio Badita Popular (Romania), internet radio, Dec 16, 23:03 UTC"
   ],
   "heard_total": 9
+ },
+ {
+  "catalog": "ISA051",
+  "number": 51,
+  "title": "ISA051 Chance Erosion X1.34 Integrate",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-18",
+  "time_utc": "07:01",
+  "made_utc": "2026-12-18T04:03+00:00",
+  "listened_hours": 24,
+  "length": 2560.96,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Ede 1/1181",
+    "duration": 185.1
+   },
+   {
+    "n": 2,
+    "title": "Aztlans Granulate LFSR 0x24b locales",
+    "duration": 149.72
+   },
+   {
+    "n": 3,
+    "title": "Spanish Rule 126 Cker",
+    "duration": 59.92
+   },
+   {
+    "n": 4,
+    "title": "CEP Chance Gate",
+    "duration": 72.39
+   },
+   {
+    "n": 5,
+    "title": "Erosion UK Jammer Shuffle 13790 x10,x40",
+    "duration": 107.93
+   },
+   {
+    "n": 6,
+    "title": "德云社相声合集 Integrate Gray Code",
+    "duration": 177.37
+   },
+   {
+    "n": 7,
+    "title": "Thue-Morse 106 Inght LostChildren033",
+    "duration": 357.42
+   },
+   {
+    "n": 8,
+    "title": "Andalucía andalucía Granulate",
+    "duration": 332.72
+   },
+   {
+    "n": 9,
+    "title": "LFSR 0x57c wicken lonju",
+    "duration": 126.06
+   },
+   {
+    "n": 10,
+    "title": "Jnal Sample Hold Japan",
+    "duration": 579.51
+   },
+   {
+    "n": 11,
+    "title": "Guangzhou Sort",
+    "duration": 120.33
+   },
+   {
+    "n": 12,
+    "title": "x1.34 electronic x1.09 Weather kozmic",
+    "duration": 292.49
+   }
+  ],
+  "cover": "archive/covers/ISA051.jpg",
+  "cover_png": "archive/covers/ISA051.png",
+  "palette": [
+   "#2810C1",
+   "#671DDC",
+   "#1F21A3",
+   "#1C1643",
+   "#F6F5FB"
+  ],
+  "seed": "108610221501999212",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "The Commercial Collection 1943-06-11 Chevrolet (1943), archive, 1943, Dec 17, 07:03 UTC",
+   "Sid Takuldar-Gethenian Disco-[Telepathy Tapes 008",
+   "Ed Wynn the Fire Chief 1933-01-10 Home Sweet Home (1933), archive, 1933, Dec 18, 01:05 UTC",
+   "100.3 Aztlán Radio FM (Tepic) - 100.3 FM - XHTNY-FM - Sistema de Radio y Televisión de Nayarit - Tepic, Nayarit (Nayarit, Mexico), 100.3 MHz FM, Dec 17, 21:03 UTC",
+   "The Romans 200-20 BC (Leonel Cardoso), archive, Dec 17, 06:05 UTC",
+   "Radio Messina (Sicilia, Italy), internet radio, Dec 18, 03:03 UTC",
+   "VFF Iqaluit Radio (E to NAm), 8794.0 kHz AM via 0-30 MHz SDR @ W1XIV, Shelburne, VT USA, Dec 17, 10:01 UTC",
+   "Channel Marker P, 13527.8 kHz CW via G3SDR, 0-32 MHz Kiwi 8073. Weston-super-Mare. Parallel dipoles for 160m, 80m, 60m & 40m. 5/8th Vertical for 28MHz. Wellbrook Loop for VLF & MW 🕾, Dec 17, 15:03 UTC",
+   "China Radio Int. (R to EEu), 9685.0 kHz AM via 0 - 30 MHz SDR | 🇮🇪 🇮🇪 🇮🇪 🇮🇪 URL: http://rx3.radio101.de 🇮🇪 🇮🇪 🇮🇪 🇮🇪 Glenbeigh, Kerry / Ireland, Dec 17, 12:02 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via 0-30 MHz SDR, HB9CWK Heimiswil, Switzerland, Dec 17, 07:02 UTC",
+   "La Mejor Culiacán - 104.1 FM - XHECQ-FM - GPM (Grupo Promomedios) - Culiacán, SI (Sinaloa, Mexico), 104.1 MHz FM, Dec 18, 02:03 UTC",
+   "China National Radio 8 (K to CHN), 5975.0 kHz AM via 0-30 MHz KIWI SDR( 4ch ), HL5NTR, Daegu_City Republic of Korea. Loop-type Antenna., Dec 17, 09:02 UTC",
+   "San Francisco HFDL(ID1), 5506.5 kHz USB via TF4M -Active TX site. QRM to be expected. | (65.660000, -23.570000), Dec 17, 19:02 UTC",
+   "KVM70 Fax Honolulu, 11088.1 kHz USB via KFS SW KiwiSDR | Half Moon Bay, California, Dec 17, 19:02 UTC",
+   "Voice of Korea (R to Eu), 13760.0 kHz AM via 0-30 MHz SDR | Nailsea, Bristol, Dec 17, 07:01 UTC",
+   "FT8 data, 160 m, 1840.0 kHz USB via G3SDH. 0-30 MHz KiwiSDR. Wellbrook Loop. | Near Bristol, UK, Dec 17, 06:02 UTC",
+   "CNR1 Jammer/Firedrake (M to FE), 13790.0 kHz AM via 0-30 MHz SDR, 14HAM01 / Daviken - Chantilly (60) North France, Dec 18, 02:02 UTC",
+   "德云社相声合集 (Tianjin Shi, China), internet radio, Dec 18, 01:04 UTC",
+   "Easy Rock Cebu (The Philippines), internet radio, Dec 17, 10:02 UTC",
+   "Josh Elliott - In Light Passing [LostChildren033",
+   "ČRo Radiožurnál (Czechia), internet radio, Dec 17, 16:03 UTC",
+   "SER Comarca (Andalucía, Spain), internet radio, Dec 17, 22:03 UTC",
+   "Jeju - georo, live microphone, Dec 17, 07:03 UTC",
+   "Radio_F8, live microphone, Dec 17, 06:05 UTC",
+   "wicken_wicken_fen.mp3, live microphone, Dec 17, 14:04 UTC",
+   "london - camberwell, live microphone, Dec 17, 09:04 UTC",
+   "Bergers-Schlagerparadies (Germany), internet radio, Dec 17, 22:03 UTC",
+   "JMH Japan Meteo Fax, 7793.1 kHz USB via 0-30 MHz SDR | Kyoto, Japan, Dec 18, 02:02 UTC",
+   "Voice of Turkey (S to SAm), 7265.0 kHz AM via OA4DFF | LIMA - PERU, Dec 18, 02:02 UTC",
+   "Shannon Volmet (E to Eu), 3413.0 kHz USB via Milano Sdr, Dec 18, 02:02 UTC",
+   "Silens Clamor (Región Metropolitana de Santiago, Chile), internet radio, Dec 18, 03:02 UTC",
+   "The Yiddish Radio Project The Bridegroom Special (), archive, Dec 17, 11:03 UTC",
+   "CHQR 770 (Calgary, AB) (Alberta, Canada), internet radio, Dec 17, 06:04 UTC",
+   "TAH Turk Radio Istanbul (E to ME), 4414.0 kHz AM via 0-30 MHz SDR, DX6RAN, Negros Occidental, Philippines, Dec 17, 19:02 UTC",
+   "RTBF VivaCité Charleroi (Belgium), internet radio, Dec 17, 23:02 UTC",
+   "WWCR 2 Nashville, TN (E to NAm), 5935.0 kHz AM via 0-30 MHz SDR, K1RA, Warrenton, VA, USA, Dec 17, 06:04 UTC",
+   "Radio BurgerFuel (Auckland, New Zealand), internet radio, Dec 17, 16:04 UTC",
+   "Radio Art - Roots Reggae (Greece), internet radio, Dec 17, 05:02 UTC",
+   "Alnas FM (Jordan), internet radio, Dec 18, 03:03 UTC",
+   "radio.earth - kozmic, live microphone, Dec 17, 07:03 UTC",
+   "r-urban - poplar, live microphone, Dec 17, 23:03 UTC",
+   "TVM3.TV (Switzerland), internet radio, Dec 18, 03:02 UTC"
+  ],
+  "heard_total": 42
  }
 ]

@@ -5806,5 +5806,89 @@
    "TVM3.TV (Switzerland), internet radio, Dec 18, 03:02 UTC"
   ],
   "heard_total": 42
+ },
+ {
+  "catalog": "ISA052",
+  "number": 52,
+  "title": "ISA052 Calning Sidge 1944 Listening",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-19",
+  "time_utc": "07:00",
+  "made_utc": "2026-12-19T04:03+00:00",
+  "listened_hours": 23,
+  "length": 956.53,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "88.7 South Africa hn",
+    "duration": 109.04
+   },
+   {
+    "n": 2,
+    "title": "Convergence 5860 easy listening",
+    "duration": 147.15
+   },
+   {
+    "n": 3,
+    "title": "Revelation JMMS Serbia Playhead Seeds Morning",
+    "duration": 213.32
+   },
+   {
+    "n": 4,
+    "title": "x0.89 Advent5 1944 mobile",
+    "duration": 312.59
+   },
+   {
+    "n": 5,
+    "title": "Sidge Overflow Revelation Calvin Coolidge",
+    "duration": 174.43
+   }
+  ],
+  "cover": "archive/covers/ISA052.jpg",
+  "cover_png": "archive/covers/ISA052.png",
+  "palette": [
+   "#133FB6",
+   "#2124D1",
+   "#21539A",
+   "#162141",
+   "#F5F7FB"
+  ],
+  "seed": "268377766004102038",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "FM Galaxia 88.7 (Córdoba, Argentina), 88.7 MHz FM, Dec 19, 01:05 UTC",
+   "Galaxia Digital (Honduras), internet radio, Dec 19, 01:06 UTC",
+   "Radio Maya Online (Malaysia), internet radio, Dec 19, 00:04 UTC",
+   "Radio Farda (FS to IRN), 5860.0 kHz AM via 0.5-30 MHz SDR (KiwiSDR 3 of 3), Marahau, Tasman District, New Zealand, Dec 18, 21:02 UTC",
+   "Radio Dudi FM (Israel), internet radio, Dec 18, 18:02 UTC",
+   "Radio S Narodni (Serbia), internet radio, Dec 18, 06:03 UTC",
+   "Tuesday Morning Huricane (JMMS), archive, Dec 18, 22:03 UTC",
+   "Morecambe - Bare Village, live microphone, Dec 18, 12:03 UTC",
+   "mobile - jakarta sigisora, live microphone, Dec 18, 07:04 UTC",
+   "amsterdam - hydrophile 5, live microphone, Dec 18, 12:03 UTC",
+   "North San Juan Channel hydrophone (the Salish Sea), live hydrophone, Dec 18, 21:05 UTC",
+   "The Adventures of Leonidas Witherall 1944-06-04 Square Nazi Jack Boot (1944), archive, 1944, Dec 18, 09:04 UTC",
+   "Fox Stone & Iguana Genetic - Namaste (2012) [MNMN167",
+   "acra - wave farm, live microphone, Dec 18, 16:04 UTC",
+   "A11_T870_HR2L_CH5_11-50-46_19-15-13-2015-08-27Recording.wav (john.l.stoll@nasa.gov, 2018), archive, 2018, Dec 19, 00:03 UTC",
+   "2 m amateur, 144.9545 MHz NFM via OpenWebRX sdr.patske.be | ON1PT, Dec 18, 16:05 UTC",
+   "flucc - wien, live microphone, Dec 18, 08:04 UTC",
+   "Beach Camp at Sunset Bay hydrophone (the Salish Sea), live hydrophone, Dec 18, 21:05 UTC",
+   "A11_T884_HR1U_CH6_18-39-15_01-56-57-2015-09-17Recording.wav (john.l.stoll@nasa.gov, 2018), archive, 2018, Dec 18, 19:03 UTC",
+   "ortler - end der welt ferner, live microphone, Dec 18, 10:04 UTC",
+   "Trend (Croatia), internet radio, Dec 18, 11:06 UTC",
+   "Son of Porthos 1939-07-24 The Secret Passage from the Manor (1939), archive, 1939, Dec 18, 12:02 UTC",
+   "ABC Mystery Time 1956 The Picture of Dorian Gray (1956), archive, 1956, Dec 18, 23:04 UTC",
+   "PSK31, 20 m, 14070.0 kHz USB via 0-30 MHz SDR | Brettnach F57320, Dec 18, 14:03 UTC",
+   "Music for kids (Uganda), internet radio, Dec 18, 19:02 UTC",
+   "Home Songs (John Charles McNeill, 2018), archive, 2018, Dec 18, 15:04 UTC",
+   "A13_T927_HR1U_CH7.wav (john.l.stoll@nasa.gov, 2020), archive, 2020, Dec 18, 17:03 UTC",
+   "The Autobiography of Calvin Coolidge (Calvin Coolidge, 2025), archive, 2025, Dec 19, 00:03 UTC",
+   "knepp - air, live microphone, Dec 18, 09:04 UTC",
+   "FT4 data, 40 m, 7047.5 kHz USB via 20 kHz - 30 MHz Roelof Bakker , pa0rdt [ACTIVE!"
+  ],
+  "heard_total": 30
  }
 ]

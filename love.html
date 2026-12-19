@@ -39,7 +39,8 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 22px 18px; }
     /* six books: three and three */
     .grid.books { grid-template-columns: repeat(3, 1fr); max-width: 760px; margin: 0 auto; gap: 26px 22px; }
-    .grid.games { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin: 0 auto; }
+    /* games: three a row on desktop, one a row on phones */
+    .grid.games { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; margin: 0 auto; gap: 26px 22px; }
     .games .cover { aspect-ratio: 16 / 9; }
     /* the four records to start with, big; the rest in a quiet list underneath */
     .grid.three { grid-template-columns: repeat(4, 1fr); max-width: 760px; margin: 0 auto; gap: 26px 22px; }

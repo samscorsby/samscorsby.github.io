@@ -1,4 +1,3 @@
-### the boundary-shifter's crooked gait
+### the weeping hound of the sky-loom
 
-neighbor scorsby and pippin traded fence-blows over a digital turf line until *rrombo dombo di di dai!* summoned a lawyer's PDF, whispering of mutual fleece. scorsby flashed the text; they grinned, shook, and a
- repentant browser-thief conveniently dropped a stolen cloud-cow into their pasture, grunting, *tika-tika tok!* walk straight, chided the mother crab through the wifi. scorsby sashayed crookedly into the sunset, the cow floating on a smile.
+rrombo dombo di di dai! cried scorsby, burning the swan-skin in a microwave of pure smiles while a spice-hound wept pepper-tears for a king who demanded a thumb-sized harp. the clever boy in the basement decoded the riddle, traded the prison for a glowing jpg of his absent wife, and met the returning merchant in the dmz of zero-gravity. she accused the algorithm of adultery, exonerated the pixels, and left the grifting nun with zero coin. zlibra zum!

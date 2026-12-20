@@ -1,3 +1,3 @@
-### the weeping hound of the sky-loom
+### the trousers of the blood-horse
 
-rrombo dombo di di dai! cried scorsby, burning the swan-skin in a microwave of pure smiles while a spice-hound wept pepper-tears for a king who demanded a thumb-sized harp. the clever boy in the basement decoded the riddle, traded the prison for a glowing jpg of his absent wife, and met the returning merchant in the dmz of zero-gravity. she accused the algorithm of adultery, exonerated the pixels, and left the grifting nun with zero coin. zlibra zum!
+*rrombo dombo di di dai!* scorsby leaped from the rafter into his trousers while his wife held the waistbands wide, smiling wide as a sliced melon. a foreign princess, weeping near a talking goose-head nailed by the gate, traded her magic blood-rag for a thief’s knife. she whispered secrets to a stove until the false bride self-destructed in a fit of legalistic poetry. *zclong zclong,* laughed the one-legged baby wrapped in a single banner, finally learning to stand without logic.

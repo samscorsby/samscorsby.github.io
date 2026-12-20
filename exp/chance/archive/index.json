@@ -5890,5 +5890,101 @@
    "FT4 data, 40 m, 7047.5 kHz USB via 20 kHz - 30 MHz Roelof Bakker , pa0rdt [ACTIVE!"
   ],
   "heard_total": 30
+ },
+ {
+  "catalog": "ISA053",
+  "number": 53,
+  "title": "ISA053 Signed Italy From 1951 Netzwerk",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-20",
+  "time_utc": "07:01",
+  "made_utc": "2026-12-20T04:02+00:00",
+  "listened_hours": 24,
+  "length": 1445.42,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Big 11384 Australia USB 1954",
+    "duration": 228.58
+   },
+   {
+    "n": 2,
+    "title": "ck-flor #ying USB 1951",
+    "duration": 164.69
+   },
+   {
+    "n": 3,
+    "title": "Rule 110 Rule 122 A11 macedonian from",
+    "duration": 243.7
+   },
+   {
+    "n": 4,
+    "title": "USB 1/3313 Utah gair",
+    "duration": 66.23
+   },
+   {
+    "n": 5,
+    "title": "synth-pop Rule 149 alternative",
+    "duration": 290.75
+   },
+   {
+    "n": 6,
+    "title": "netzwerk Stutter laiko Italy Erosion Weather",
+    "duration": 201.76
+   },
+   {
+    "n": 7,
+    "title": "beacons signed 16-bit",
+    "duration": 249.71
+   }
+  ],
+  "cover": "archive/covers/ISA053.jpg",
+  "cover_png": "archive/covers/ISA053.png",
+  "palette": [
+   "#7D23AF",
+   "#C633C8",
+   "#5A2E95",
+   "#341943",
+   "#F9F6FB"
+  ],
+  "seed": "3209295132797441778",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "FT8 data, 17 m, 18100.0 kHz USB via 0-30 MHz SDR, PHONEMA SPEAKERS | Rajadell, Catalonia, Dec 19, 09:02 UTC",
+   "Anthology 1954-05-02 Thoughts and Stories of England (1954), archive, 1954, Dec 19, 17:03 UTC",
+   "r-urban - poplar, live microphone, Dec 19, 14:03 UTC",
+   "San Francisco Radio CWP (E to WOc), 11384.0 kHz AM via 2-30MHZ SDR #2, VK5ARG Remote Receiver Site | Near Tarlee, South Australia, Dec 19, 22:02 UTC",
+   "Big Jon and Sparkie Who Is Yuki Rustlaw? (), archive, Dec 19, 19:03 UTC",
+   "WFAU 1977 Enjoying Maine with Bill Caldwell (1977), archive, 1977, Dec 19, 15:03 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via Dokkum Friesland NL, Dec 19, 15:01 UTC",
+   "lancaster - ck-flor, live microphone, Dec 19, 14:03 UTC",
+   "[TAN240",
+   "Stil Radio Live Macedonia (Republic Of North Macedonia), internet radio, Dec 20, 03:02 UTC",
+   "Eagle FM 95.5 (The Philippines), 95.5 MHz FM, Dec 20, 00:03 UTC",
+   "A11_T883_HR2L_CH19_11-40-05_19-12-40-2015-09-16Recording.wav (john.l.stoll@nasa.gov, 2018), archive, 2018, Dec 19, 20:03 UTC",
+   "Club Fifteen 1950-11-03 Wedding Samba (1950), archive, 1950, Dec 19, 06:03 UTC",
+   "FT8 data, 160 m, 1840.0 kHz USB via Northern Utah Kiwisdr #1 (0-30 MHz, TCI-530 Omni), Dec 19, 05:02 UTC",
+   "mobile - jakarta sigisora, live microphone, Dec 19, 08:05 UTC",
+   "gair wood - 001, live microphone, Dec 19, 12:04 UTC",
+   "NCDXF beacons, 20 m, 14100.0 kHz CW via 0-30 MHz SDR, KK6PR Crooked River Ranch, OR - USA, Dec 19, 16:02 UTC",
+   "FT8 data, 30 m, 10136.0 kHz USB via 0-30 MHz SDR | Cortland, New York USA, Dec 19, 22:02 UTC",
+   "Exclusively The 1975 (Dubayy, The United Arab Emirates), internet radio, Dec 20, 01:03 UTC",
+   "Easy Aces 1936-01-03 Jane Tries to Fire Laura (1936), archive, 1936, Dec 19, 21:03 UTC",
+   "Plantre - Tunnel Of A Centillion Millipede Legs EP [exp010",
+   "Needs Radio 全球華語廣播網 (Taiwan, Republic Of China), internet radio, Dec 19, 16:03 UTC",
+   "Zastrozzi, A Romance (Percy Bysshe Shelley, 2009), archive, 2009, Dec 20, 03:03 UTC",
+   "Nuestros Ninos 12-28-2003 (2003), archive, 2003, Dec 19, 15:03 UTC",
+   "Radio Tsunami (Italy), internet radio, Dec 20, 03:02 UTC",
+   "dimension brasilien netzwerk live (Luxembourg, Luxembourg), internet radio, Dec 19, 11:04 UTC",
+   "Maistros Radio (Nótio Aigaío, Greece), internet radio, Dec 19, 13:04 UTC",
+   "Radio Winchcombe (England, The United Kingdom Of Great Britain And Northern Ireland), internet radio, Dec 19, 04:03 UTC",
+   "FT4 data, 20 m, 14080.0 kHz USB via 0-30 MHZ-KiwiSDR, IZ6BYY - 🇮🇹 Magnetic Loop Antenna in Central Italy 📶, Dec 19, 11:03 UTC",
+   "Radio Rehobot (Chile), internet radio, Dec 20, 00:04 UTC",
+   "WSPR beacons, 20 m, 14095.6 kHz USB via 1.7-30 MHz SDR, HG5ACZ, Hungary, JN87pq, FD4 windom, Dec 19, 13:03 UTC",
+   "Oldies FM (Andalucía, Spain), internet radio, Dec 19, 08:03 UTC"
+  ],
+  "heard_total": 32
  }
 ]

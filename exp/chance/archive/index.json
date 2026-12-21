@@ -5986,5 +5986,136 @@
    "Oldies FM (Andalucía, Spain), internet radio, Dec 19, 08:03 UTC"
   ],
   "heard_total": 32
+ },
+ {
+  "catalog": "ISA054",
+  "number": 54,
+  "title": "ISA054 Wheeler Ella",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-21",
+  "time_utc": "07:00",
+  "made_utc": "2026-12-21T04:02+00:00",
+  "listened_hours": 24,
+  "length": 3270.71,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Spectral Charles King USB Kralendijk",
+    "duration": 229.06
+   },
+   {
+    "n": 2,
+    "title": "talk Argentina Loop Phase 106.3",
+    "duration": 215.28
+   },
+   {
+    "n": 3,
+    "title": "LF139MP3 VoA Rule 18 2020",
+    "duration": 303.23
+   },
+   {
+    "n": 4,
+    "title": "talk Chance Gate Rule",
+    "duration": 293.72
+   },
+   {
+    "n": 5,
+    "title": "Ella Wheeler Wilcox Villain 1966",
+    "duration": 205.79
+   },
+   {
+    "n": 6,
+    "title": "Fold Freemans Reach shortwave",
+    "duration": 457.07
+   },
+   {
+    "n": 7,
+    "title": "Varispeed JN47GA - Rigi Scheidegg",
+    "duration": 351.66
+   },
+   {
+    "n": 8,
+    "title": "0xe Germany da8 x0.83 FEBC",
+    "duration": 162.73
+   },
+   {
+    "n": 9,
+    "title": "BPM Seven Colombia 433.9 Noticias",
+    "duration": 441.35
+   },
+   {
+    "n": 10,
+    "title": "Arch Germany USB Weather Fiji fj",
+    "duration": 610.82
+   }
+  ],
+  "cover": "archive/covers/ISA054.jpg",
+  "cover_png": "archive/covers/ISA054.png",
+  "palette": [
+   "#A21FB8",
+   "#D12FBA",
+   "#792B9D",
+   "#3E1944",
+   "#FAF5FB"
+  ],
+  "seed": "4495608152673402848",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "4400 Ironcity (Austria), internet radio, Dec 20, 13:03 UTC",
+   "ogg/vorbis stream, live microphone, Dec 20, 05:05 UTC",
+   "Radio Habana Cuba 102.5 MHz (La Habana, Cuba), 102.5 MHz FM, Dec 20, 07:05 UTC",
+   "One Man's Family 1949-08-29 Father Barbour's Rampage and What Came of It (1949), archive, 1949, Dec 20, 23:02 UTC",
+   "VMW Wiluna WA (E to AUS), 6230.0 kHz USB via SPARC (Southern Peninsula Amateur Radio Club) 3-30 MHz KiwiSDR | Mt Eliza, Vic. Australia, Dec 20, 20:03 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via ##VK3JTM Active loop Ararat Vic Australia##, Dec 20, 17:01 UTC",
+   "The Daughter of the Sioux, (Charles King, 2009), archive, 2009, Dec 20, 04:04 UTC",
+   "VCS Halifax Radio (E,F to ENA), 2512.1 kHz USB via 0-30 MHz SDR | Kralendijk, Bonaire BES, Dec 20, 17:01 UTC",
+   "Summer Rain EP (Zainetica), archive, Dec 21, 00:04 UTC",
+   "Rivadavia Rosario FM 106.3 Rosario (Santa Fe, Argentina), 106.3 MHz FM, Dec 20, 23:02 UTC",
+   "Rock Radio Hard & Heavy SLO (Slovenia), internet radio, Dec 20, 15:03 UTC",
+   "Radio Chiveo (Montevideo, Uruguay), internet radio, Dec 20, 19:03 UTC",
+   "DA13_T716_HR1L_CH28.wav (john.l.stoll@nasa.gov, 2020), archive, 2020, Dec 20, 06:03 UTC",
+   "Boomerang 80s (The United Arab Emirates), internet radio, Dec 20, 06:03 UTC",
+   "France Maghreb 2 (Algeria), internet radio, Dec 20, 07:05 UTC",
+   "XSV Tianjin Radio (M to FE), 13122.0 kHz AM via NA5B 0 - 30 MHz Washington DC Area USA, Dec 20, 08:03 UTC",
+   "[LF139MP3",
+   "Radio Shadhin (Bangladesh), internet radio, Dec 20, 16:05 UTC",
+   "__SALSA__ by rautemusik (rm.fm) (Nordrhein-Westfalen, Germany), internet radio, Dec 21, 02:03 UTC",
+   "Dance Fm (Brazil), internet radio, Dec 21, 02:03 UTC",
+   "Radio Paradise Main Mix (320k aac) (The United States Of America), internet radio, Dec 20, 05:03 UTC",
+   "CNA 938 (Singapore), internet radio, Dec 20, 23:02 UTC",
+   "Congo RDC - Radio Pourim Kinshasa (The Democratic Republic Of The Congo), internet radio, Dec 20, 23:02 UTC",
+   "Chicken Man 1966-08-18 The Disguised Villain (1966), archive, 1966, Dec 20, 22:37 UTC",
+   "A11_T885_HR2U_CH15_03-10-57_11-47-27-2015-09-21Recording.wav (john.l.stoll@nasa.gov, 2018), archive, 2018, Dec 20, 11:04 UTC",
+   "The Past (Ella Wheeler Wilcox, 2011), archive, 2011, Dec 21, 01:05 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via 0.5-30 MHz SDR (KiwiSDR 1 of 3), Marahau, Tasman District, New Zealand, Dec 20, 15:02 UTC",
+   "shortwave, 13171.1 kHz USB via OpenWebRX owrxbreezand.duckdns.org | M.N.M De Graaf BV. WebSDR, Dec 20, 22:39 UTC",
+   "NSS US Navy, 9828.5 kHz USB via 0-30 MHz SDR, Freemans Reach, Australia, Dec 20, 21:02 UTC",
+   "shortwave, 27341.6 kHz USB via OpenWebRX 185.131.60.106:8074 | OK1OCB, Dec 20, 12:05 UTC",
+   "FT8 data, 10 m, 28074.0 kHz USB via 0-30 MHz SDR, VU24DX, Kozhikode ,Kerala,India, Dec 20, 08:02 UTC",
+   "VLF receiver (Heidelberg, Germany), natural radio via Stefan Schäfer, DK7FC, Dec 20, 18:03 UTC",
+   "JMH Japan Meteo Fax, 3620.6 kHz USB via 0.1-30 MHz SDR#1 at HL3AMO - Daejeon, Rep. of KOREA, Dec 20, 18:02 UTC",
+   "Channel Marker D, 10871.7 kHz CW via 0-30 MHz SDR DO6DOC Andi | Dortmund, Germany, Dec 20, 10:03 UTC",
+   "RVA Vietnamese (Vietnam), internet radio, Dec 21, 00:03 UTC",
+   "Rádio Benešov City (Czechia), internet radio, Dec 20, 17:03 UTC",
+   "FT4 data, 40 m, 7047.5 kHz USB via 0-30 MHz KiwiSDR DC9FD, Fulda, Germany, Dec 20, 08:02 UTC",
+   "Radio X AU (AAC) (Queensland, Australia), internet radio, Dec 20, 09:02 UTC",
+   "FT8 data, 17 m, 18100.0 kHz USB via 0-30 MHz SDR, HB9RYZ-1, JN47GA - Rigi Scheidegg, Dec 20, 12:02 UTC",
+   "Radio BeO (Switzerland), internet radio, Dec 20, 10:04 UTC",
+   "RadioSimorgh Authentic Iranian music (Islamic Republic Of Iran), internet radio, Dec 21, 03:02 UTC",
+   "FT8 data, 20 m, 14074.0 kHz USB via VE4ACE Listening Post | Winnipeg Manitoba Canada, Dec 20, 17:01 UTC",
+   "FEBC Manila (HMQ to SEA), 12095.0 kHz AM via 0-30 MHz KIWI SDR( 8ch ), HL5NTR, Daegu_City Republic of Korea. 85M Loop-type Antenna., Dec 20, 13:01 UTC",
+   "Disney Specials 1938-01-09 Snow White and the Seven Dwarfs (1938), archive, 1938, Dec 20, 19:04 UTC",
+   "Люкс ФМ – Золоті хіти (Kyiv, Ukraine), internet radio, Dec 20, 15:03 UTC",
+   "Rostov Volmet x25,55 (R to CIS), 2941.0 kHz USB via 0-30 MHz SDR#2, DG2SAX, Albstadt/Germany, Dec 20, 20:01 UTC",
+   "XSV Tianjin Radio (M to FE), 26151.0 kHz AM via WRHNET Kiwi SDR 0-30 MHz | West Yorkshire, Dec 20, 17:01 UTC",
+   "Radio Andaaz Fiji (Fiji), internet radio, Dec 20, 22:36 UTC",
+   "WRMI Radio Miami Int. (E to ENA), 5950.0 kHz AM via KA1GXR 0-30 MHz SDR1 | ASHLAND MA USA, Dec 21, 01:02 UTC",
+   "2 m amateur, 145.3125 MHz NFM via OpenWebRX sdr.radarc.org | RADARC websdr 1, Dec 20, 09:04 UTC",
+   "China Radio Int. (SR to Eu), 7445.0 kHz AM via F1UBL - JN08 near Paris - Yvelines - France - 0-30 MHz SDR, Dec 20, 21:02 UTC",
+   "R.Algiers Int. (A,F to NAf), 891.0 kHz AM via 0-30 MHz SDR, G3XOU | Tavistock, Devon, UK, Dec 20, 04:01 UTC"
+  ],
+  "heard_total": 52
  }
 ]

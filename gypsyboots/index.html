@@ -34,9 +34,12 @@
       .boots [id] { scroll-margin-top: 110px; }
       .boots a { color: #0077b3; }
       .boots a:hover { color: red; }
-      .gb-top h1 { font-size: clamp(38px, 8vw, 68px); line-height: 1; margin: 0 0 14px; text-align: left; }
+      /* the title, just like a blog post's: same size, black, and the letters shake (twitter-text, in functional_scripts.js) */
+      .gb-top { text-align: center; }
+      .gb-top h1 { margin: 2rem 0; font-size: 35px; line-height: normal; color: #000; }
+      .gb-intro { max-width: 664px; margin: 0 auto; }
       .gb-top p.gb-sub { margin: 0; font-size: 16px; }
-      .gb-feet { display: block; width: 100%; max-width: 580px; height: auto; margin: 22px 0 10px; fill: #00b4ff; stroke: #05060a; stroke-width: 1; }
+      .gb-feet { display: block; width: 100%; max-width: 580px; height: auto; margin: 22px auto 10px; fill: #00b4ff; stroke: #05060a; stroke-width: 1; }
       .gb-motto { box-sizing: border-box; max-width: 660px; margin: 14px 0 30px; padding: 20px 22px; background: #ffd23f; color: #05060a; border: 1px solid #05060a; border-radius: 3px; box-shadow: 4px 4px 0 #05060a; }
       .gb-motto blockquote { margin: 0; font-size: clamp(18px, 2.6vw, 22px); line-height: 1.45; }
       .gb-motto figcaption { margin-top: 10px; font-size: 13px; }
@@ -126,8 +129,9 @@
     <script>document.addEventListener('DOMContentLoaded', () => loadNavbar());</script>
 
     <main class="boots">
+      <div class="gb-intro">
       <header class="gb-top">
-        <h1>gypsy boots</h1>
+        <div class="twitter-text"><h1 aria-label="gypsy boots">gypsy boots</h1></div>
         <p class="gb-sub">the recipes, vital foods and routines from <i>bare feet and good things to eat</i> (1965)</p>
         <svg class="gb-feet" viewBox="0 0 580 124" aria-hidden="true"><g transform="translate(36 82) rotate(96) scale(1 1)"><path d="M0 26C-9 26-11 17-9 9C-8 3-11-2-10-9C-9-17 8-18 10-9C11-1 7 4 7 11C7 19 8 26 0 26Z"/><circle cx="-8" cy="-21" r="4.6"/><circle cx="0" cy="-24" r="3.4"/><circle cx="6" cy="-22.5" r="2.9"/><circle cx="11" cy="-19" r="2.5"/><circle cx="14.5" cy="-14.5" r="2.1"/></g><g transform="translate(98 44) rotate(84) scale(-1 1)"><path d="M0 26C-9 26-11 17-9 9C-8 3-11-2-10-9C-9-17 8-18 10-9C11-1 7 4 7 11C7 19 8 26 0 26Z"/><circle cx="-8" cy="-21" r="4.6"/><circle cx="0" cy="-24" r="3.4"/><circle cx="6" cy="-22.5" r="2.9"/><circle cx="11" cy="-19" r="2.5"/><circle cx="14.5" cy="-14.5" r="2.1"/></g><g transform="translate(160 82) rotate(96) scale(1 1)"><path d="M0 26C-9 26-11 17-9 9C-8 3-11-2-10-9C-9-17 8-18 10-9C11-1 7 4 7 11C7 19 8 26 0 26Z"/><circle cx="-8" cy="-21" r="4.6"/><circle cx="0" cy="-24" r="3.4"/><circle cx="6" cy="-22.5" r="2.9"/><circle cx="11" cy="-19" r="2.5"/><circle cx="14.5" cy="-14.5" r="2.1"/></g><g transform="translate(222 44) rotate(84) scale(-1 1)"><path d="M0 26C-9 26-11 17-9 9C-8 3-11-2-10-9C-9-17 8-18 10-9C11-1 7 4 7 11C7 19 8 26 0 26Z"/><circle cx="-8" cy="-21" r="4.6"/><circle cx="0" cy="-24" r="3.4"/><circle cx="6" cy="-22.5" r="2.9"/><circle cx="11" cy="-19" r="2.5"/><circle cx="14.5" cy="-14.5" r="2.1"/></g><g transform="translate(284 82) rotate(96) scale(1 1)"><path d="M0 26C-9 26-11 17-9 9C-8 3-11-2-10-9C-9-17 8-18 10-9C11-1 7 4 7 11C7 19 8 26 0 26Z"/><circle cx="-8" cy="-21" r="4.6"/><circle cx="0" cy="-24" r="3.4"/><circle cx="6" cy="-22.5" r="2.9"/><circle cx="11" cy="-19" r="2.5"/><circle cx="14.5" cy="-14.5" r="2.1"/></g><g transform="translate(346 44) rotate(84) scale(-1 1)"><path d="M0 26C-9 26-11 17-9 9C-8 3-11-2-10-9C-9-17 8-18 10-9C11-1 7 4 7 11C7 19 8 26 0 26Z"/><circle cx="-8" cy="-21" r="4.6"/><circle cx="0" cy="-24" r="3.4"/><circle cx="6" cy="-22.5" r="2.9"/><circle cx="11" cy="-19" r="2.5"/><circle cx="14.5" cy="-14.5" r="2.1"/></g><g transform="translate(408 82) rotate(96) scale(1 1)"><path d="M0 26C-9 26-11 17-9 9C-8 3-11-2-10-9C-9-17 8-18 10-9C11-1 7 4 7 11C7 19 8 26 0 26Z"/><circle cx="-8" cy="-21" r="4.6"/><circle cx="0" cy="-24" r="3.4"/><circle cx="6" cy="-22.5" r="2.9"/><circle cx="11" cy="-19" r="2.5"/><circle cx="14.5" cy="-14.5" r="2.1"/></g><g transform="translate(470 44) rotate(84) scale(-1 1)"><path d="M0 26C-9 26-11 17-9 9C-8 3-11-2-10-9C-9-17 8-18 10-9C11-1 7 4 7 11C7 19 8 26 0 26Z"/><circle cx="-8" cy="-21" r="4.6"/><circle cx="0" cy="-24" r="3.4"/><circle cx="6" cy="-22.5" r="2.9"/><circle cx="11" cy="-19" r="2.5"/><circle cx="14.5" cy="-14.5" r="2.1"/></g><g transform="translate(532 82) rotate(96) scale(1 1)"><path d="M0 26C-9 26-11 17-9 9C-8 3-11-2-10-9C-9-17 8-18 10-9C11-1 7 4 7 11C7 19 8 26 0 26Z"/><circle cx="-8" cy="-21" r="4.6"/><circle cx="0" cy="-24" r="3.4"/><circle cx="6" cy="-22.5" r="2.9"/><circle cx="11" cy="-19" r="2.5"/><circle cx="14.5" cy="-14.5" r="2.1"/></g></svg>
       </header>
@@ -149,6 +153,7 @@
         <a class="gb-btn two" href="https://archive.org/download/BareFeetAndGoodThingsToEat1965GypsyBoots/Bare%20Feet%20and%20Good%20Things%20To%20Eat%201965%20gypsy%20boots.pdf" target="_blank" rel="noopener">pdf (30 mb)</a>
       </div>
       <div class="gb-chips gb-jump"><a href="#recipes">recipes</a><a href="#vital">vital foods</a><a href="#day">invigorating routine</a><a href="#exercise">exercises</a><a href="#breathe">breathing</a></div>
+      </div>
 
       <h2 class="gb-h" id="recipes">the recipes <span>38 of them, by lois and gypsy</span></h2>
       <p class="gb-safe">the amounts are the book’s. the directions are retold in fewer words, and the page numbers take you to the originals. it’s 1965 in here: raw eggs, raw milk and raw sprouts can make people sick, so use pasteurized or cooked ones for kids, elders, anyone pregnant, or anyone with a weak immune system. only eat wild plants you’re sure of. and 2 tablespoons of salt is a lot, so taste as you go.</p>

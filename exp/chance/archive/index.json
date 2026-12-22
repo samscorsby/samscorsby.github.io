@@ -6117,5 +6117,95 @@
    "R.Algiers Int. (A,F to NAf), 891.0 kHz AM via 0-30 MHz SDR, G3XOU | Tavistock, Devon, UK, Dec 20, 04:01 UTC"
   ],
   "heard_total": 52
+ },
+ {
+  "catalog": "ISA055",
+  "number": 55,
+  "title": "ISA055 Coloamerica",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-22",
+  "time_utc": "07:01",
+  "made_utc": "2026-12-22T04:02+00:00",
+  "listened_hours": 24,
+  "length": 1748.36,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Bitplane Romania C",
+    "duration": 258.9
+   },
+   {
+    "n": 2,
+    "title": "weakref.py Revelation SunDance",
+    "duration": 315.65
+   },
+   {
+    "n": 3,
+    "title": "Tahitian Alpha HITI Fibonacci word Delta",
+    "duration": 86.79
+   },
+   {
+    "n": 4,
+    "title": "Fibonacci word Weather",
+    "duration": 427.85
+   },
+   {
+    "n": 5,
+    "title": "1949 tg Hourom 1/2251",
+    "duration": 140.24
+   },
+   {
+    "n": 6,
+    "title": "Erosion XOR co south-america colombia 1/3797",
+    "duration": 518.93
+   }
+  ],
+  "cover": "archive/covers/ISA055.jpg",
+  "cover_png": "archive/covers/ISA055.png",
+  "palette": [
+   "#B9249B",
+   "#CD398A",
+   "#9E3099",
+   "#451A3C",
+   "#FBF6FA"
+  ],
+  "seed": "2329269482803564247",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "ZiFM (Zimbabwe), internet radio, Dec 22, 01:04 UTC",
+   "A11_T649_HR2U_CH23_11-08-11_19-38-11_-_2015-10-05_Recording.wav (john.l.stoll@nasa.gov, 2018), archive, 2018, Dec 21, 16:03 UTC",
+   "X Radio -Oradea (Romania), internet radio, Dec 21, 07:04 UTC",
+   "Top FM 95.9 (Aveiro, Portugal), 95.9 MHz FM, Dec 22, 01:04 UTC",
+   "Classic FM UK (The United Kingdom Of Great Britain And Northern Ireland), internet radio, Dec 21, 13:04 UTC",
+   "The Linger Effect - I Hope You Die First [MMM028",
+   "The Edge 105 FM (Jamaica), internet radio, Dec 22, 00:05 UTC",
+   "Radio Piepzender (NL to Eu), 6185.0 kHz AM via 0-30 MHz SDR | 🇦🇹🇦🇹🇦🇹🇦🇹 URL: http://rx1.radio101.de 🇦🇹🇦🇹🇦🇹🇦🇹 Kufstein / Niederndorferberg (950m a.s.l.), Austria, Dec 21, 23:03 UTC",
+   "Dragnet 1949-12-15 The Garbage Chute Murder (1949), archive, 1949, Dec 21, 13:04 UTC",
+   "Radio Canela Imbabura 92.7 FM (Imbabura, Ecuador), 92.7 MHz FM, Dec 21, 22:04 UTC",
+   "90s90s - TECHNO - ESSENTIALS (Schleswig-Holstein, Germany), internet radio, Dec 22, 00:05 UTC",
+   "Radio Soledad Vol.2 (Beterraga Colectivo), archive, Dec 21, 17:03 UTC",
+   "bestcoast.fm (Sri Lanka), internet radio, Dec 22, 02:03 UTC",
+   "SWR 99.9 FM (Australia), 99.9 MHz FM, Dec 21, 13:04 UTC",
+   "HITI FM (French Polynesia), internet radio, Dec 21, 18:04 UTC",
+   "Alpha Boys Radio (Jamaica), internet radio, Dec 22, 03:02 UTC",
+   "frei² 2017-02-28: Frisches Netaudio für den Frühling (Robert Biener, 2017), archive, 2017, Dec 22, 01:03 UTC",
+   "Fort Laramie 1956-04-15 Stage Coach Stop (1956), archive, 1956, Dec 21, 15:03 UTC",
+   "A Bullet for Cinderella (John D MacDonald, 2016), archive, 2016, Dec 21, 11:03 UTC",
+   "Pepper Young's Family Episode 5 (), archive, Dec 21, 07:06 UTC",
+   "TFR828 - Burial In The Sky - The Psychosis EP (Burial In The Sky), archive, Dec 21, 16:03 UTC",
+   "Netz Klang - Ausgabe 5.02.07 (Tobi Tobsucht), archive, Dec 21, 19:05 UTC",
+   "(AR56) Ayankoko-Live at Actfest Cakovec, Croatia (), archive, Dec 21, 07:05 UTC",
+   "mobile - jakarta sigisora, live microphone, Dec 21, 12:04 UTC",
+   "kiss92 (Singapore), internet radio, Dec 21, 23:05 UTC",
+   "Radio Maria (Togo), internet radio, Dec 21, 15:04 UTC",
+   "Maxwell House Good News 1939-06-29 Guests Stars from the Wizard of Oz (1939), archive, 1939, Dec 21, 06:03 UTC",
+   "EDM Radio Co (Colombia), internet radio, Dec 21, 05:02 UTC",
+   "Zwolle - Nature reserve Langenholte, live microphone, Dec 21, 16:06 UTC",
+   "Bob Elson on the 20th Century Limited Interviews with Ken Pettis, William Sampson, and Donald Nelson (), archive, Dec 21, 17:03 UTC",
+   "Carmilla by J Sheridan Le Fanu. Narrated by Louisa Thornton. Chapter 6 - A Very Strange Agony (Radio Theatre Group), archive, Dec 21, 17:03 UTC"
+  ],
+  "heard_total": 31
  }
 ]

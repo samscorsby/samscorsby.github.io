@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="/style.css?v=4">
     <link rel="icon" href="/favicon.webp" type="image/webp">
     <style>
+      @font-face { font-family: 'BodyFont'; font-weight: 700; src: url('/fonts/IBMPlexMono-Bold.ttf') format('truetype'); }
       html { scroll-behavior: smooth; }
       .boots { box-sizing: border-box; display: block; width: 100%; max-width: 980px; margin: 0 auto; padding: 34px 20px 70px; color: #1d1a5e; text-align: left; font-size: 15px; line-height: 1.6; }
       .boots [id] { scroll-margin-top: 110px; }
@@ -52,6 +53,10 @@
       .gb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
       .boots .gb-chips a { padding: 5px 11px; font-size: 13px; color: #05060a; background: #fff; border: 1px solid #05060a; border-radius: 3px; text-decoration: none; }
       .boots .gb-chips a:hover { background: #00b4ff; }
+      .gb-chips button { font: inherit; font-size: 13px; padding: 5px 11px; color: #05060a; background: #fff; border: 1px solid #05060a; border-radius: 3px; cursor: pointer; }
+      .gb-chips button:hover { background: #00b4ff; }
+      .gb-chips button[aria-pressed="true"] { background: #ffd23f; box-shadow: inset 0 0 0 1px #05060a; }
+      .gb-sec[hidden] { display: none; }
       .gb-jump { margin-top: 26px; }
       .gb-tool { margin: 0 0 24px; padding: 18px 20px 20px; background: #e8f6ff; border: 1px solid #05060a; border-radius: 3px; box-shadow: 4px 4px 0 #05060a; }
       .gb-tool h3 { margin: 0; font-size: 19px; font-weight: normal; }
@@ -79,7 +84,7 @@
       .gb-count { margin: 4px 0 16px; font-size: 14px; }
       .gb-cards { columns: 2; column-gap: 20px; }
       .gb-card { break-inside: avoid; box-sizing: border-box; width: auto; max-width: none; margin: 0 4px 20px 0; padding: 16px 18px 18px; background: #fff; border: 1px solid #05060a; border-radius: 3px; box-shadow: 4px 4px 0 #05060a; }
-      .gb-card h4 { display: inline; margin: 0; font-size: 17px; font-weight: normal; background: linear-gradient(transparent 62%, #ffd23f 62%); }
+      .gb-card h4 { display: inline; margin: 0; font-size: 17px; font-weight: 700; }
       .gb-pg { margin-left: 8px; font-size: 12px; white-space: nowrap; color: rgba(29, 26, 94, .72); }
       .gb-card ul { margin: 12px 0; padding: 0; list-style: none; font-size: 14px; }
       .gb-card li { padding: 3px 0 3px 14px; text-indent: -14px; line-height: 1.45; }
@@ -117,7 +122,7 @@
   <body>
     <nav></nav>
     <script type="module" src="/module_scripts.js" defer></script>
-    <script src="/functional_scripts.js?v=18" defer></script>
+    <script src="/functional_scripts.js?v=20" defer></script>
     <script>document.addEventListener('DOMContentLoaded', () => loadNavbar());</script>
 
     <main class="boots">
@@ -133,8 +138,8 @@
       </figure>
 
       <div class="gb-prose">
-        <p>gypsy boots was born robert bootzin in san francisco, to a vegetarian family with not much money and a lot of laughing. he left school young, slept in haystacks and orchards, and picked fruit up and down california. in the 1940s he lived in the canyons with the nature boys, a barefoot, long-haired crew that included eden ahbez, who wrote the song “nature boy.” that was twenty years before anybody said hippie.</p>
-        <p>in 1958 he and his wife lois opened the health hut in hollywood, one of the first health food restaurants in town. when it closed he sold fruit door to door, then went on steve allen’s show again and again, dancing, reciting poems, and getting steve to drink whatever was in the blender. he died in 2004, at 89.</p>
+        <p>gypsy boots was born robert bootzin in san francisco in 1915, to a vegetarian family with not much money and a lot of laughing. he left school young, slept in haystacks and orchards, and picked fruit up and down california. in the 1940s he lived in the canyons with the nature boys, a barefoot, long-haired crew that included eden ahbez, who wrote the song “nature boy.” that was twenty years before anybody said hippie.</p>
+        <p>in 1958 he and his wife lois opened the health hut in hollywood, one of the first health food restaurants in town. when it closed he sold fruit door to door, then went on steve allen’s show again and again, dancing, reciting poems, and getting steve to drink whatever was in the blender. he died in 2004, days before he would have turned 89.</p>
         <p>his philosophy is simple. eat food that’s fresh, whole and close to how it grew. move every day, outside, and never to the point of strain. breathe deep. rest. go easy on other people, whatever they believe. don’t worry so much about money. and laugh.</p>
         <p>the health hut had two mottos of its own: “a good laff feeds the soul,” and “from tree to you,” which meant the food was always fresh.</p>
         <p>he was a vegetarian but didn’t insist that you be one. he only asked you to pay attention to what you eat.</p>
@@ -161,9 +166,10 @@
       </div>
 
       <h3 class="gb-cat">or browse them all</h3>
-      <div class="gb-chips"><a href="#salads">salads</a><a href="#spreads">dressings, relish &amp; spreads</a><a href="#mains">soup &amp; mains</a><a href="#breads">breads</a><a href="#baking">cakes, cookies &amp; desserts</a><a href="#candy">candies</a><a href="#drinks">drinks &amp; teas</a><a href="#remedy">one kitchen remedy</a><a href="#quick">quick ideas</a></div>
+      <div class="gb-chips" id="gb-filter" role="group" aria-label="show recipes by category"><button type="button" data-show="" aria-pressed="true">everything</button><button type="button" data-show="salads" aria-pressed="false">salads</button><button type="button" data-show="spreads" aria-pressed="false">dressings, relish &amp; spreads</button><button type="button" data-show="mains" aria-pressed="false">soup &amp; mains</button><button type="button" data-show="breads" aria-pressed="false">breads</button><button type="button" data-show="baking" aria-pressed="false">cakes, cookies &amp; desserts</button><button type="button" data-show="candy" aria-pressed="false">candies</button><button type="button" data-show="drinks" aria-pressed="false">drinks &amp; teas</button><button type="button" data-show="remedy" aria-pressed="false">one kitchen remedy</button><button type="button" data-show="quick" aria-pressed="false">quick ideas</button></div>
 
-      <h3 class="gb-cat" id="salads">salads <span>8</span></h3>
+      <section class="gb-sec" id="salads">
+      <h3 class="gb-cat">salads <span>8</span></h3>
       <div class="gb-cards">
         <article class="gb-card" id="r-sorrel-salad" data-need="sorrel, watercress, oil">
           <h4>sorrel salad</h4>
@@ -214,7 +220,9 @@
           <p>grind everything together, or chop it very fine. eat it raw. no dressing needed.</p>
         </article>
       </div>
-      <h3 class="gb-cat" id="spreads">dressings, relish &amp; spreads <span>3</span></h3>
+      </section>
+      <section class="gb-sec" id="spreads">
+      <h3 class="gb-cat">dressings, relish &amp; spreads <span>3</span></h3>
       <div class="gb-cards">
         <article class="gb-card" id="r-mint-dressing" data-need="honey, mint, lemons">
           <h4>mint dressing</h4>
@@ -235,7 +243,9 @@
           <p>chop the cooled egg fine and mix with the rest into a thick, lumpy paste. lois spread it on whole wheat and piled the other slice with alfalfa sprouts. fills 2 or 3 sandwiches.</p>
         </article>
       </div>
-      <h3 class="gb-cat" id="mains">soup &amp; mains <span>5</span></h3>
+      </section>
+      <section class="gb-sec" id="mains">
+      <h3 class="gb-cat">soup &amp; mains <span>5</span></h3>
       <div class="gb-cards">
         <article class="gb-card" id="r-lentil-parsley-soup" data-need="lentils, onions, parsley, potatoes, carrots, oil, basil">
           <h4>lentil-parsley soup</h4>
@@ -268,7 +278,9 @@
           <p>slice the potatoes thick, skins on, and lay them on foil. mix the oil and seasonings in a cup and brush it on lightly. broil until brown on both sides. serves 4.</p>
         </article>
       </div>
-      <h3 class="gb-cat" id="breads">breads <span>2</span></h3>
+      </section>
+      <section class="gb-sec" id="breads">
+      <h3 class="gb-cat">breads <span>2</span></h3>
       <div class="gb-cards">
         <article class="gb-card" id="r-rye-bread" data-need="milk, oil, rye flour, baking yeast">
           <h4>rye bread</h4>
@@ -283,7 +295,9 @@
           <p>mix everything but the yeast and let it stand overnight, covered. soften the yeast in 2 to 4 tbs warm water and knead it in for 10 minutes. let the ball rise an hour at 80–85°, then knead 2 minutes more. divide into 3 or 4 greased loaf pans, grease the tops, and let rise 15 to 20 minutes, until not quite doubled. bake an hour at 325°.</p><p class="gb-note">there’s a lot of milk in this one, so the fridge is a safer place for the overnight rest. let it warm up before the yeast goes in.</p>
         </article>
       </div>
-      <h3 class="gb-cat" id="baking">cakes, cookies &amp; desserts <span>7</span></h3>
+      </section>
+      <section class="gb-sec" id="baking">
+      <h3 class="gb-cat">cakes, cookies &amp; desserts <span>7</span></h3>
       <div class="gb-cards">
         <article class="gb-card" id="r-soya-rice-flour-coffee-cake" data-need="soya flour, rice flour, baking powder, brown sugar, eggs, milk, cinnamon, vanilla">
           <h4>soya-rice flour coffee cake</h4>
@@ -328,7 +342,9 @@
           <p>soak the apricots overnight and purée them. blend about a cup of the purée with the cream and honey, then freeze. stir every 15 minutes for the first hour to keep it creamy.</p>
         </article>
       </div>
-      <h3 class="gb-cat" id="candy">candies <span>4</span></h3>
+      </section>
+      <section class="gb-sec" id="candy">
+      <h3 class="gb-cat">candies <span>4</span></h3>
       <div class="gb-cards">
         <article class="gb-card" id="r-prune-delight" data-need="prunes, sesame seeds, almonds">
           <h4>prune delight</h4>
@@ -355,7 +371,9 @@
           <p>cut up the figs, mix the fruit and nuts, and run it all through a food chopper. blend in the honey, roll it out, cut squares, and wrap them in wax paper.</p>
         </article>
       </div>
-      <h3 class="gb-cat" id="drinks">drinks &amp; teas <span>8</span></h3>
+      </section>
+      <section class="gb-sec" id="drinks">
+      <h3 class="gb-cat">drinks &amp; teas <span>8</span></h3>
       <div class="gb-cards">
         <article class="gb-card" id="r-energy-drink" data-need="milk, bananas, carob, milk powder, brewer’s yeast, molasses, eggs">
           <h4>energy drink</h4>
@@ -406,7 +424,9 @@
           <p>liquefy the solids, blend well with the juice, and chill.</p>
         </article>
       </div>
-      <h3 class="gb-cat" id="remedy">one kitchen remedy <span>1</span></h3>
+      </section>
+      <section class="gb-sec" id="remedy">
+      <h3 class="gb-cat">one kitchen remedy <span>1</span></h3>
       <div class="gb-cards">
         <article class="gb-card" id="r-laxative-fruit-roll">
           <h4>laxative fruit roll</h4>
@@ -415,9 +435,12 @@
           <p>grind the figs and raisins and blend in the rest. shape a small loaf or roll, wrap in wax paper, and keep it in the fridge. slice as needed.</p><p class="gb-note">he warns that it’s powerful, and he’s right. senna is a real laxative drug, and charcoal can stop medicines from working. talk to a doctor or pharmacist first, especially if you’re pregnant or take medication.</p>
         </article>
       </div>
+      </section>
 
-      <h3 class="gb-cat" id="quick">quick ideas <span>mentioned in passing</span></h3>
+      <section class="gb-sec" id="quick">
+      <h3 class="gb-cat">quick ideas <span>mentioned in passing</span></h3>
       <ul class="gb-quick"><li><b>trail salads</b> grated carrots and beets with raisins, or alfalfa and watercress <i>p. 20</i></li><li><b>nut candy</b> ground nuts rolled up with honey <i>p. 20</i></li><li><b>moonshine which</b> avocado, lettuce, swiss, tomato and greens on soya bread <i>p. 56</i></li><li><b>key west bowl</b> shredded coconut and mango, with coconut milk to drink <i>p. 71</i></li><li><b>new mexico tortillas</b> ripe mashed avocado and garlic powder on homemade tortillas <i>p. 71</i></li><li><b>the boys’ breakfast</b> raw rolled oats and raw wheat germ with milk, honey and banana <i>p. 89</i></li><li><b>carrot lunch</b> grated carrots dressed with nut butter and safflower or soya oil <i>p. 90</i></li><li><b>family dinners</b> buckwheat with raw egg yolk; rice steamed with bean sprouts; baked potato with wheat sprouts, milk and butter; millet baked with milk and honey; shirred eggs with cottage cheese and brewer’s yeast; cracked wheat with sprouts and watercress <i>p. 90–91</i></li><li><b>avocado &amp; watercress</b> with lemon juice and chopped garlic <i>p. 95</i></li><li><b>dandelion tonic</b> 2 teaspoons of crushed dandelion leaf juice in a glass of tomato juice <i>p. 99</i></li><li><b>juice mixes</b> carrot with soy powder; dates with goat’s milk; lemon, grapefruit and orange; mint and alfalfa teas with papaya and strawberry; soaked prune, raisin and fig <i>p. 100</i></li><li><b>stuffed peppers</b> eggplant and onion, or rice with a little cheese, baked <i>p. 114</i></li><li><b>banana dessert</b> a very ripe banana, mashed, with honey and coconut <i>p. 118</i></li><li><b>avocado dressing</b> mashed avocado, a little garlic, a little lemon <i>p. 121</i></li><li><b>cooked grain</b> one part cracked grain into two parts water, then low heat for 10 to 15 minutes <i>p. 131</i></li><li><b>onion wrap</b> a small raw onion in a lettuce leaf. brave. <i>p. 139</i></li></ul>
+      </section>
 
       <h2 class="gb-h" id="vital">the vital foods <span>chapters 17–21</span></h2>
       <div class="gb-prose"><p>five chapters on the foods he wanted to find in your kitchen, and how he liked them. the nutrition is his, from 1965, so take it as his enthusiasm and not as medical advice.</p></div>
@@ -466,6 +489,24 @@
       const recipes = [...document.querySelectorAll('.gb-card[data-need]')].map((card) => ({
         card, name: card.querySelector('h4').textContent, need: card.dataset.need.split(', '),
       }));
+
+      // the category buttons show one kind at a time
+      const chips = [...document.querySelectorAll('#gb-filter button')], secs = [...document.querySelectorAll('.gb-sec')];
+      function show(cat) {
+        secs.forEach((s) => { s.hidden = !!cat && s.id !== cat; });
+        chips.forEach((b) => b.setAttribute('aria-pressed', b.dataset.show === cat));
+      }
+      chips.forEach((b) => b.addEventListener('click', () => show(b.dataset.show)));
+      // a link to one recipe or category (from the kitchen, or shared) always finds it, whatever is showing
+      function arrive() {
+        const to = $(decodeURIComponent(location.hash.slice(1))), sec = to && to.closest('.gb-sec');
+        if (!sec) return;
+        if (sec === to) show(sec.id); else if (sec.hidden) show('');
+        to.scrollIntoView();
+      }
+      addEventListener('hashchange', arrive);
+      document.addEventListener('click', (ev) => { const a = ev.target.closest('#gb-found a'); if (a && a.hash === location.hash) arrive(); });
+      arrive();
 
       // what's in your kitchen: most of what you have first, then whatever needs the least shopping
       const foods = [...document.querySelectorAll('.gb-shelf button')], have = new Set();

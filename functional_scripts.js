@@ -229,8 +229,8 @@ async function loadScorsbyJournal(filePath,div_tag) {
   const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
   // (a page can ask for the sky on phones too: <html data-sky="always">, like the unsubscribe page)
   if (isMobile && document.documentElement.dataset.sky !== 'always') return;
-  // peace, love and joy (and every post on peace), contact, the old home page and the 404 are plain white
-  if (/^\/(peace|love|joy|blog|works|about|contact|home_org|404)(\.html)?$|^\/blog\//.test(location.pathname) || document.title === '404sby') return;
+  // peace, love and joy (and every post on peace), contact, the old home page, the 404 and gypsy boots are plain white
+  if (/^\/(peace|love|joy|blog|works|about|contact|home_org|404)(\.html)?$|^\/(blog|gypsyboots)\//.test(location.pathname) || document.title === '404sby') return;
 
   const P5_CDN = "https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js";
 

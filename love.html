@@ -45,7 +45,7 @@
     /* the four records to start with, big; the rest in a quiet list underneath */
     .grid.three { grid-template-columns: repeat(4, 1fr); max-width: 760px; margin: 0 auto; gap: 26px 22px; }
     .more-intro { max-width: 760px; margin: 38px auto 14px; font-size: 13px; color: rgba(29, 26, 94, .7); }
-    .more { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 26px; }
+    .more { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 26px; }
     .row { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
     .row img { width: 52px; height: 52px; flex: none; object-fit: cover; border: 1px solid #05060a; box-shadow: 2px 2px 0 #05060a; transition: transform .12s; }
     .row:hover img { transform: translate(-1px, -1px) rotate(-2deg); }
@@ -179,11 +179,11 @@
       ['saving grace beyond the kitchen', 'manuka piglet', '2014 · EP', 'https://manukapiglet.bandcamp.com/album/saving-grace-beyond-the-kitchen', '2199860942'],
       // ['avian disaster', 'sam rb', '2014 · LP', 'https://sjroberts.bandcamp.com/album/avian-disaster', '1994052205'],
       ['dog songs', 'manuka piglet', '2014 · EP', 'https://manukapiglet.bandcamp.com/album/dog-songs', '2082676329'],
-      ['sun stains', 'sun stains', '2012 · EP', 'https://sjroberts.bandcamp.com/album/sun-stains', '1575787517'],
       ['untitled', 'sun stains', '2012 · EP', 'https://sjroberts.bandcamp.com/album/untitled-2', '3924118897'],
+      ['sun stains', 'sun stains', '2012 · EP', 'https://sjroberts.bandcamp.com/album/sun-stains', '1575787517'],
       // ['never know not how', 'tunafishbumblebee', '2012 · LP', 'https://tunafishbumblebee.bandcamp.com/album/never-know-not-how', '2248261680'],
       // ['unfortunately', 'the lincoln bear band', '2011 · LP', 'https://lincolnbear.bandcamp.com/album/unfortunately', '2255406752'],
-      ['another october', 'preschool dropout', '2010 · LP', 'https://preschooldropout.bandcamp.com/album/another-october', '0247713694'],
+      // ['another october', 'preschool dropout', '2010 · LP', 'https://preschooldropout.bandcamp.com/album/another-october', '0247713694'],
     ];
     const card = (href, img, title, line) => `<a class="item" href="${href}" target="_blank" rel="noopener">${img}<span class="meta"><b>${title}</b>${line.map((l) => `<span>${l}</span>`).join('')}</span></a>`;
     const pic = (src, alt, pos) => `<span class="cloud"><img class="cover" src="${src}" alt="${alt}" loading="lazy"${pos ? ` style="object-position:${pos}"` : ''}></span>`;
@@ -201,7 +201,7 @@
       day.src = src;
     }).catch(() => {});
     document.getElementById('more').innerHTML = MUSIC.filter((m) => !first.includes(m)).map(([t, who, l, h, id]) =>
-      `<a class="row" href="${h}" target="_blank" rel="noopener"><img src="${bc(id, 7)}" alt="" loading="lazy"><span><b>${t}</b><span class="w">${who} · ${l}</span></span></a>`).join('');
+      `<a class="row" href="${h}" target="_blank" rel="noopener"><img src="${bc(id, 7)}" alt="" loading="lazy"><span><b>${t}</b><span class="w">${who}<br>${l}</span></span></a>`).join('');
   </script>
   <script>
     // the clouds' bumps march round each picture the way the love-everyone button's do: one path all the way round the

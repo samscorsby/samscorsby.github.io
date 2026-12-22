@@ -34,15 +34,16 @@
       .boots [id] { scroll-margin-top: 110px; }
       .boots a { color: #0077b3; }
       .boots a:hover { color: red; }
-      /* the title, just like a blog post's: same size, black, and the letters shake (twitter-text, in functional_scripts.js) */
+      /* the title, like a blog post's, only bigger: black, and the letters shake (twitter-text, in functional_scripts.js) */
       .gb-top { text-align: center; }
-      .gb-top h1 { margin: 2rem 0; font-size: 35px; line-height: normal; color: #000; }
+      .gb-top h1 { margin: 1.5rem 0; font-size: clamp(38px, 8vw, 68px); line-height: 1.1; color: #000; }
       .gb-intro { max-width: 664px; margin: 0 auto; }
       .gb-top p.gb-sub { margin: 0; font-size: 16px; }
       .gb-feet { display: block; width: 100%; max-width: 580px; height: auto; margin: 22px auto 10px; fill: #00b4ff; stroke: #05060a; stroke-width: 1; }
-      .gb-motto { box-sizing: border-box; max-width: 660px; margin: 14px 0 30px; padding: 20px 22px; background: #ffd23f; color: #05060a; border: 1px solid #05060a; border-radius: 3px; box-shadow: 4px 4px 0 #05060a; }
-      .gb-motto blockquote { margin: 0; font-size: clamp(18px, 2.6vw, 22px); line-height: 1.45; }
-      .gb-motto figcaption { margin-top: 10px; font-size: 13px; }
+      .gb-motto { margin: 20px 0 30px; text-align: center; color: #05060a; }
+      .gb-motto blockquote { margin: 0; font-size: 17px; line-height: 1.75; }
+      .gb-motto blockquote span { padding: 2px 5px; background: #ffd23f; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .gb-motto figcaption { margin-top: 8px; font-size: 13px; }
       .gb-prose { max-width: 660px; }
       .gb-prose p { margin: 0 0 1em; }
       .gb-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
@@ -137,7 +138,7 @@
       </header>
 
       <figure class="gb-motto">
-        <blockquote>“Have a good time in life and take care of the body God gave you. Eat properly and laugh. Laugh your way to health.”</blockquote>
+        <blockquote><span>“Have a good time in life and take care of the body God gave you. Eat properly and laugh. Laugh your way to health.”</span></blockquote>
         <figcaption>gypsy boots’ motto, p. 6</figcaption>
       </figure>
 
@@ -166,7 +167,7 @@
       </section>
 
       <div class="gb-feed">
-        <button type="button" class="gb-btn" id="gb-feed">feed me something</button>
+        <button type="button" class="gb-btn two" id="gb-feed">feed me something</button>
         <div id="gb-dealt" aria-live="polite"></div>
       </div>
 

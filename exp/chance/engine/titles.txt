@@ -503,3 +503,11 @@ ISA054 Wheeler Ella
 8. 0xe Germany da8 x0.83 FEBC
 9. BPM Seven Colombia 433.9 Noticias
 10. Arch Germany USB Weather Fiji fj
+
+ISA055 Coloamerica
+1. Bitplane Romania C
+2. weakref.py Revelation SunDance
+3. Tahitian Alpha HITI Fibonacci word Delta
+4. Fibonacci word Weather
+5. 1949 tg Hourom 1/2251
+6. Erosion XOR co south-america colombia 1/3797

@@ -511,3 +511,11 @@ ISA055 Coloamerica
 4. Fibonacci word Weather
 5. 1949 tg Hourom 1/2251
 6. Erosion XOR co south-america colombia 1/3797
+
+ISA056 Brown Music Vorbis 0x4cc18d
+1. Jon Sample Hold vorbis
+2. kinshasa rock gospel music unsigned 16-bit
+3. Rule x1.02 Rule top 40 Greece
+4. Brown Pattern Gate Freeze
+5. LFSR 0x72959a Norwegian
+6. Top China Playhead 0x4cc18d

@@ -1,3 +1,3 @@
-### the dragon's broken drum
+### the gravity of the scorsby gush
 
-scorsby found the ailing king sinking fast into the grey pixels, needing the spiced milk of a burnt dragon’s heart and a proper wasp-nest drum. "skree-bonk da-da-di!" sang the magic horse, springing from a hollow trunk to launch scorsby straight into the beast's weak spot. a rogue innkeeper stole the victory, but truth unspooled like old wifi, leaving the false lord hanged and the kingdom happily dizzy.
+scorsby sawed the pulpit's ribs while chanting *rrombo dombo di di dai!*, tumbling mid-verse onto three wishing brothers whose sheep dissolved into pure grinniness. when the confession-clergyman panicked—*where is god?*—the grandfather simply floated away, high on the absolute geometry of a collapsing barrel.

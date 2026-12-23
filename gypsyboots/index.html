@@ -37,13 +37,11 @@
       /* the title, like a blog post's, only bigger: black, and the letters shake (twitter-text, in functional_scripts.js) */
       .gb-top { text-align: center; }
       .gb-top h1 { margin: 1.5rem 0; font-size: clamp(38px, 8vw, 68px); line-height: 1.1; color: #000; }
-      .gb-intro { max-width: 664px; margin: 0 auto; }
       .gb-top p.gb-sub { margin: 0; font-size: 16px; }
       .gb-feet { display: block; width: 100%; max-width: 580px; height: auto; margin: 22px auto 10px; fill: #00b4ff; stroke: #05060a; stroke-width: 1; }
-      .gb-motto { margin: 20px 0 30px; text-align: center; color: #05060a; }
+      .gb-motto { max-width: 660px; margin: 20px auto 30px; text-align: center; color: #05060a; }
       .gb-motto blockquote { margin: 0; font-size: 17px; line-height: 1.6; }
       .gb-motto figcaption { margin-top: 8px; font-size: 13px; }
-      .gb-prose { max-width: 660px; }
       .gb-prose p { margin: 0 0 1em; }
       .gb-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
       .boots .gb-btn { display: inline-block; padding: 9px 16px; background: #ffd23f; color: #05060a; border: 1px solid #05060a; border-radius: 3px; box-shadow: 3px 3px 0 #05060a; text-decoration: none; }
@@ -102,14 +100,14 @@
       .gb-vital div { break-inside: avoid; margin: 0 0 10px; }
       .gb-vital dt { color: #0077b3; }
       .gb-vital dd { margin: 0; }
-      .gb-extra { margin: 6px 0 0; font-size: 14px; max-width: 660px; }
-      .gb-day { margin: 0; padding: 0; list-style: none; max-width: 700px; }
+      .gb-extra { margin: 6px 0 0; font-size: 14px; }
+      .gb-day { margin: 0; padding: 0; list-style: none; }
       .gb-day li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 10px 0; border-top: 1px dashed rgba(29, 26, 94, .3); }
       .gb-day li:first-child { border-top: 0; }
       .gb-day b { font-weight: normal; color: #0077b3; }
       .gb-ex { margin: 0; padding: 0 0 0 34px; columns: 2; column-gap: 50px; }
       .gb-ex li { break-inside: avoid; margin: 0 0 14px; }
-      .gb-safe { max-width: 660px; margin: 0 0 22px; padding: 12px 16px; background: #e8f6ff; font-size: 14px; }
+      .gb-safe { margin: 0 0 22px; padding: 12px 16px; background: #e8f6ff; font-size: 14px; }
       @media (max-width: 700px) {
         .boots { padding: 24px 16px 60px; }
         .gb-cards, .gb-quick, .gb-vital, .gb-ex { columns: 1; }
@@ -129,7 +127,6 @@
     <script>document.addEventListener('DOMContentLoaded', () => loadNavbar());</script>
 
     <main class="boots">
-      <div class="gb-intro">
       <header class="gb-top">
         <div class="twitter-text"><h1 aria-label="gypsy boots">gypsy boots</h1></div>
         <p class="gb-sub">the recipes, vital foods and routines from <i>bare feet and good things to eat</i> (1965)</p>
@@ -153,7 +150,6 @@
         <a class="gb-btn two" href="https://archive.org/download/BareFeetAndGoodThingsToEat1965GypsyBoots/Bare%20Feet%20and%20Good%20Things%20To%20Eat%201965%20gypsy%20boots.pdf" target="_blank" rel="noopener">pdf (30 mb)</a>
       </div>
       <div class="gb-chips gb-jump"><a href="#recipes">recipes</a><a href="#vital">vital foods</a><a href="#day">invigorating routine</a><a href="#exercise">exercises</a><a href="#breathe">breathing</a></div>
-      </div>
 
       <h2 class="gb-h" id="recipes">the recipes <span>38 of them, by lois and gypsy</span></h2>
       <p class="gb-safe">the amounts are the book’s. the directions are retold in fewer words, and the page numbers take you to the originals. it’s 1965 in here: raw eggs, raw milk and raw sprouts can make people sick, so use pasteurized or cooked ones for kids, elders, anyone pregnant, or anyone with a weak immune system. only eat wild plants you’re sure of. and 2 tablespoons of salt is a lot, so taste as you go.</p>

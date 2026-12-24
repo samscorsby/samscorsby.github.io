@@ -6416,5 +6416,97 @@
    "Radio Farda (FS to IRN), 9990.0 kHz AM via 0-30 MHz SDR, W2NAF, Spring Brook Township, Pennsylvania, Dec 22, 12:03 UTC"
   ],
   "heard_total": 150
+ },
+ {
+  "catalog": "ISA057",
+  "number": 57,
+  "title": "ISA057 16-bit News Greece",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-24",
+  "time_utc": "07:00",
+  "made_utc": "2026-12-24T04:02+00:00",
+  "listened_hours": 24,
+  "length": 1584.08,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "√771 Sierras London",
+    "duration": 264.71
+   },
+   {
+    "n": 2,
+    "title": "Maze Greece Κρητικός",
+    "duration": 112.3
+   },
+   {
+    "n": 3,
+    "title": "16-bit community Uzbek Lowpass",
+    "duration": 258.48
+   },
+   {
+    "n": 4,
+    "title": "Marti Spectral",
+    "duration": 492.63
+   },
+   {
+    "n": 5,
+    "title": "a->bb Netherlands WLML-FM",
+    "duration": 84.3
+   },
+   {
+    "n": 6,
+    "title": "Buzzer JO61jv Loop BPM",
+    "duration": 269.68
+   },
+   {
+    "n": 7,
+    "title": "Mosaic Lowpass News Al",
+    "duration": 101.98
+   }
+  ],
+  "cover": "archive/covers/ISA057.jpg",
+  "cover_png": "archive/covers/ISA057.png",
+  "palette": [
+   "#C42450",
+   "#D16140",
+   "#A83175",
+   "#481A27",
+   "#FAF6F7"
+  ],
+  "seed": "1666843747651192032",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "Orcasound Lab hydrophone (the Salish Sea), live hydrophone, Dec 23, 20:05 UTC",
+   "London - Greenwich Peninsula, live microphone, Dec 23, 11:03 UTC",
+   "Forest Horizon (Crenels, 2019), archive, 2019, Dec 23, 17:13 UTC",
+   "Radio Estelar 92.1 FM - Sierras Chicas, Córdoba (Córdoba, Argentina), 92.1 MHz FM, Dec 23, 04:04 UTC",
+   "Falmouth - Woodlane Campus, live microphone, Dec 23, 08:04 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via KIWI 1 Lincoln, Nebraska, Dec 23, 21:03 UTC",
+   "Κρητικός 88.7 (Kríti, Greece), 88.7 MHz FM, Dec 24, 02:03 UTC",
+   "Like Radio - DanceLand (AAC+) (England, The United Kingdom Of Great Britain And Northern Ireland), internet radio, Dec 23, 17:13 UTC",
+   "PLAYBACKUK (The United Kingdom Of Great Britain And Northern Ireland), internet radio, Dec 23, 20:04 UTC",
+   "Gospel FM (El Salvador), internet radio, Dec 23, 18:19 UTC",
+   "Nea TV (Kríti, Greece), internet radio, Dec 23, 22:03 UTC",
+   "DWD Pinneberg Met Fax, 7878.1 kHz USB via 0-30 MHz FlyDog-SDR, IW3HBX - Noale 🇮🇹 Italy 🇮🇹, Dec 23, 13:02 UTC",
+   "FT8 data, 80 m, 3573.0 kHz USB via Eckrot's Kiwi II, 0-30 MHz SDR, Thuringia, Germany, Dec 23, 22:02 UTC",
+   "Radio Haqiqat (Samangān, Afghanistan), internet radio, Dec 23, 07:07 UTC",
+   "WSPR beacons, 20 m, 14095.6 kHz USB via Kernow - G8JNJ - 10KHz-30MHz SDR - Cornwall - South West UK, Dec 23, 12:02 UTC",
+   "China Radio Int. (R to EEu), 6100.0 kHz AM via DO0RM / DO6DAD.de | KiWi2 | 0-30 MHz | Vipperow, North East Germany, Dec 23, 19:02 UTC",
+   "SunDance Radio (NL to Eu), 7445.0 kHz AM via 0-30 MHz SDR, DX.CZ | Marianske Lazne, Czech, Dec 23, 20:02 UTC",
+   "Radio Marti (S to CUB), 6060.0 kHz AM via W3HFU - Westminster, MD, USA - 900 ft Sky Loop Antenna, Dec 24, 01:02 UTC",
+   "JorgeRadio (Bolivarian Republic Of Venezuela), internet radio, Dec 24, 00:05 UTC",
+   "Radio 078 (The Netherlands), internet radio, Dec 23, 15:02 UTC",
+   "Stand by for Crime Death on the Tracks (), archive, Dec 24, 02:04 UTC",
+   "WLML-FM - Legends Radio 100.3 FM Lake Park, FL (The United States Of America), 100.3 MHz FM, Dec 23, 23:02 UTC",
+   "Radio La Nuestra FM (Ecuador), internet radio, Dec 23, 22:03 UTC",
+   "23 cm amateur, 1296.0010 MHz NFM via OpenWebRX iu2mch.duckdns.org | IU2MCH HF-VHF-UHF-Air Band, Dec 24, 03:03 UTC",
+   "2 m amateur, 145.0005 MHz NFM via OpenWebRX ea7cl.duckdns.org:8073 | ✅ EA7CL - MÁLAGA  🚩SDR EXPERIMENTAL🚩 (2023-24/7) -  🟣🟢🎯🟡🔴⚪🔵 MULTIUSUARIO  SIMULTÁNEO, Dec 23, 22:03 UTC",
+   "The Buzzer, 4625.0 kHz USB via 13RF029📶📻0-30 MHz SDR📻📶 | Bülzig JO61jv, Dec 23, 04:01 UTC",
+   "Al rasheed fm (Iraq), internet radio, Dec 23, 23:02 UTC",
+   "3-24-11_STS-134_Preflight_Crew_News_Conference (NASA), archive, Dec 23, 22:03 UTC"
+  ],
+  "heard_total": 28
  }
 ]

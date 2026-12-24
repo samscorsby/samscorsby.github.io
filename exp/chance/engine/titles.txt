@@ -519,3 +519,12 @@ ISA056 Brown Music Vorbis 0x4cc18d
 4. Brown Pattern Gate Freeze
 5. LFSR 0x72959a Norwegian
 6. Top China Playhead 0x4cc18d
+
+ISA057 16-bit News Greece
+1. √771 Sierras London
+2. Maze Greece Κρητικός
+3. 16-bit community Uzbek Lowpass
+4. Marti Spectral
+5. a->bb Netherlands WLML-FM
+6. Buzzer JO61jv Loop BPM
+7. Mosaic Lowpass News Al

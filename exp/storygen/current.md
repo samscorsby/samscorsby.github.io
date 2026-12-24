@@ -1,3 +1,2 @@
-### the gravity of the scorsby gush
-
-scorsby sawed the pulpit's ribs while chanting *rrombo dombo di di dai!*, tumbling mid-verse onto three wishing brothers whose sheep dissolved into pure grinniness. when the confession-clergyman panicked—*where is god?*—the grandfather simply floated away, high on the absolute geometry of a collapsing barrel.
+### the scorsby-stew of hollow bucks
+scorsby and pip lost the wi-fi in the woods, rrombo dombo di di dai!, and found an ogre hanging upside-down asking for a software update. while a wandering bear unzipped its own belly to check its notifications, an angel deleted a ship, three peasants, and a cow just to fix the cloud sync. "trust the algorithm," whispered the saint, trapped behind a dead ogre for three render-cycles until a giant pixel-bird ate the loading screen, leaving only golden bucks and treasure to vibe with the parents.

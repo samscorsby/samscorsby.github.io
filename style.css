@@ -442,6 +442,17 @@ mark.found { background: #ffd23f; color: inherit; padding: 0 1px; }
   text-decoration: underline;
 }*/
 
+/* a line break in a post (--- in the markdown): three little hearts, like the ones in the letters */
+#blog-content hr {
+  border: 0;
+  height: auto;
+  margin: 1.5em 0;
+  overflow: visible;
+  text-align: center;
+  color: #b9b6d8;
+}
+#blog-content hr::before { content: "\2661  \2661  \2661"; }
+
 #blog-content img {
   max-width: 100%;
   height: auto;

@@ -96,6 +96,8 @@ you think you've been putting yourself back together this year, one piece at a t
 
 underneath is what's underneath everyone. it's in the baker and the stranger and the starfish and the old friend at the gas station and the woman in the golden armor and the tiny dog and me.
 
+you are love, my friend. you are love.
+
 you are what love looks like when it decides to sit on a bench and eat a peach.
 
 ---

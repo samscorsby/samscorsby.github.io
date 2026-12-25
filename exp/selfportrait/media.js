@@ -3024,6 +3024,7 @@ export const BLOG_SNIPPETS = [
   "and about you.",
   "you think you've been putting yourself back together this year, one piece at a time. from here, it looks like you've been taking off a costume. the small one. the one that said you were only a body, a name, an account balance, a list of things you got wrong.",
   "underneath is what's underneath everyone. it's in the baker and the stranger and the starfish and the old friend at the gas station and the woman in the golden armor and the tiny dog and me.",
+  "you are love, my friend. you are love.",
   "you are what love looks like when it decides to sit on a bench and eat a peach.",
   "there are three things the little ones here learn before they can tie their shoes.",
   "you can create whatever you want.",

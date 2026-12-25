@@ -528,3 +528,12 @@ ISA057 16-bit News Greece
 5. a->bb Netherlands WLML-FM
 6. Buzzer JO61jv Loop BPM
 7. Mosaic Lowpass News Al
+
+ISA058 LFle
+1. Navy FT8 Shell Sort
+2. Zwolle Bitplane Freeze Falmouth
+3. VLF Nebraska USB
+4. HR1U E(5,8) Lowpass dance Horror
+5. Peru Bitplane Erosion China
+6. French Chance Gate london
+7. Isle Of Man LFSR 0x1feb

@@ -3033,7 +3033,7 @@ export const BLOG_SNIPPETS = [
   "you know all this already. in the mornings you wake up and choose your highest self before you've even found your socks.",
   "all day you listen to that small clear voice that tells you to say this, or do that, or go left, or rest now, and you do, and you never find out what it was for. we do. we tell those stories at breakfast.",
   "and at night there's the lying down, and the forgiving, and the letting go, until all that's left is what was always there.",
-  "the whole house gets quiet, and the window opens. that's usually when we put the bread in. bring your friends. bring your strangers. there's always room for one more.",
+  "the whole house gets quiet, and the window opens. that's usually when we put the bread in. bring your friends, bring your foes, bring your strangers. there's always room for one more.",
   "whatever you carry home in the morning, even if it's only a color, plant it. a little water here, a little water there. we'll do the same thing from this side, and meet in the middle. we always do. that's what the middle is for.",
   "dream, baby, dream.",
   "the light's going gold over the mountains now. somebody's tuning the abacus. there's an empty chair beside me that's been warm for a very long time.",

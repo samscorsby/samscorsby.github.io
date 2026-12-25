@@ -116,7 +116,7 @@ all day you listen to that small clear voice that tells you to say this, or do t
 
 and at night there's the lying down, and the forgiving, and the letting go, until all that's left is what was always there.
 
-the whole house gets quiet, and the window opens. that's usually when we put the bread in. bring your friends. bring your strangers. there's always room for one more.
+the whole house gets quiet, and the window opens. that's usually when we put the bread in. bring your friends, bring your foes, bring your strangers. there's always room for one more.
 
 whatever you carry home in the morning, even if it's only a color, plant it. a little water here, a little water there. we'll do the same thing from this side, and meet in the middle. we always do. that's what the middle is for.
 

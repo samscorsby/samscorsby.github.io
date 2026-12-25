@@ -1,2 +1,4 @@
-### the scorsby-stew of hollow bucks
-scorsby and pip lost the wi-fi in the woods, rrombo dombo di di dai!, and found an ogre hanging upside-down asking for a software update. while a wandering bear unzipped its own belly to check its notifications, an angel deleted a ship, three peasants, and a cow just to fix the cloud sync. "trust the algorithm," whispered the saint, trapped behind a dead ogre for three render-cycles until a giant pixel-bird ate the loading screen, leaving only golden bucks and treasure to vibe with the parents.
+### the
+ tail-less un-routing of scorsby
+
+scorsby sewed his spine to the pack’s fringe, chirping *frim-pam-strollicus!* until the snap stripped every tassel off the ridge. confused hunters wept into the tail-heap. meanwhile, a bald, deceitful goat occupied the earth-core, roaring *skedaddle-doodle-dum!* while eating bears. only a tiny, zinc-plated wasp whispered *zizz-ta-da!* and popped the goat into confetti.

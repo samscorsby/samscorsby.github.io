@@ -6623,5 +6623,90 @@
    "shortwave, 9813.0 kHz AM via OpenWebRX openwebrx.zl3bcj.duckdns.org | ZL3BCJ, Dec 24, 11:04 UTC"
   ],
   "heard_total": 51
+ },
+ {
+  "catalog": "ISA059",
+  "number": 59,
+  "title": "ISA059 Inverando Weather Mosaic 2006",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-26",
+  "time_utc": "07:00",
+  "made_utc": "2026-12-26T04:02+00:00",
+  "listened_hours": 24,
+  "length": 1210.43,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Logistic 2006 Aural",
+    "duration": 231.67
+   },
+   {
+    "n": 2,
+    "title": "country Weather",
+    "duration": 296.87
+   },
+   {
+    "n": 3,
+    "title": "UK Bitcrush Shuffle",
+    "duration": 164.93
+   },
+   {
+    "n": 4,
+    "title": "Rule 22 FT8 Mosaic",
+    "duration": 74.65
+   },
+   {
+    "n": 5,
+    "title": "Accelerando news Inverse chalabi",
+    "duration": 97.28
+   },
+   {
+    "n": 6,
+    "title": "Australian German English 8-bit Misread",
+    "duration": 101.06
+   },
+   {
+    "n": 7,
+    "title": "Inverse Missouri Bacdio",
+    "duration": 243.97
+   }
+  ],
+  "cover": "archive/covers/ISA059.jpg",
+  "cover_png": "archive/covers/ISA059.png",
+  "palette": [
+   "#721BBA",
+   "#C32AD4",
+   "#50289E",
+   "#301843",
+   "#F8F6FB"
+  ],
+  "seed": "782670323344867764",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "The Red Badge of Courage (Stephen Crane, 2006), archive, 2006, Dec 25, 20:03 UTC",
+   "Bush Point hydrophone (the Salish Sea), live hydrophone, Dec 25, 16:04 UTC",
+   "Aural Moon (The United States Of America), internet radio, Dec 25, 18:03 UTC",
+   "MALTIN BISS (Malta), internet radio, Dec 25, 20:03 UTC",
+   "Nextgen FM (Maryland, The United States Of America), internet radio, Dec 25, 19:03 UTC",
+   "RADIO AS SAMADYYA (Senegal), internet radio, Dec 25, 21:03 UTC",
+   "AudioMaze Radio (Noord-Holland, The Netherlands), internet radio, Dec 25, 06:03 UTC",
+   "RBU Time Signal, 66.7 kHz AM via 0-30 MHz SDR | Merthyr Tydfil, South Wales, UK, Dec 25, 11:02 UTC",
+   "NeuwiedFM (Rheinland-Pfalz, Germany), internet radio, Dec 25, 08:03 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via VE7AV | Prince George. British Columbia, Canada, Dec 25, 04:02 UTC",
+   "SVT P1 192kps (Sweden), internet radio, Dec 26, 00:03 UTC",
+   "chalabi (Afghanistan), internet radio, Dec 25, 07:06 UTC",
+   "SWR1 (Germany), internet radio, Dec 25, 22:03 UTC",
+   "Radio Dj College (Colombia), internet radio, Dec 25, 20:03 UTC",
+   "Naxi Active Radio (Serbia), internet radio, Dec 25, 17:05 UTC",
+   "Australian Digital Radio Network - Country Hits of 2021 (MP3) (New South Wales, Australia), internet radio, Dec 25, 07:03 UTC",
+   "Rádio Oxigénio (Portugal), internet radio, Dec 26, 00:03 UTC",
+   "Let Freedom Sing Forth and Back (), archive, Dec 25, 21:04 UTC",
+   "Radio Romania Int. (RO to ENA), 7250.0 kHz AM via QRZBook.net Kiwi SDR | Taunton, Dec 26, 02:04 UTC",
+   "KHIS 89.9 Cape Girardeau, Missouri (Missouri, The United States Of America), 89.9 MHz FM, Dec 25, 22:02 UTC",
+   "lancaster - ck-flor, live microphone, Dec 25, 07:04 UTC"
+  ],
+  "heard_total": 21
  }
 ]

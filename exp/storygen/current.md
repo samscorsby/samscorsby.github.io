@@ -1,4 +1,3 @@
-### the
- tail-less un-routing of scorsby
+### the weather in the furrow of the mind
 
-scorsby sewed his spine to the pack’s fringe, chirping *frim-pam-strollicus!* until the snap stripped every tassel off the ridge. confused hunters wept into the tail-heap. meanwhile, a bald, deceitful goat occupied the earth-core, roaring *skedaddle-doodle-dum!* while eating bears. only a tiny, zinc-plated wasp whispered *zizz-ta-da!* and popped the goat into confetti.
+scorsby pissed into the pantry, whispering, "rrombo dombo di di dai!" and declared the sky smells like yeast. the king grinned wider than a soup bowl. when the snob swung at scorsby's skull, scorsby spun the horse: *whack* went the courtier, for the plow must turn. meanwhile, scorsby stayed awake three nights thinking about hot toast, cheating the horned accountant out of a sack of gold. the rich neighbor tried the same, slept like a damp biscuit, and vanished *zip!* into the floorboards.

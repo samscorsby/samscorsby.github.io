@@ -537,3 +537,12 @@ ISA058 LFle
 5. Peru Bitplane Erosion China
 6. French Chance Gate london
 7. Isle Of Man LFSR 0x1feb
+
+ISA059 Inverando Weather Mosaic 2006
+1. Logistic 2006 Aural
+2. country Weather
+3. UK Bitcrush Shuffle
+4. Rule 22 FT8 Mosaic
+5. Accelerando news Inverse chalabi
+6. Australian German English 8-bit Misread
+7. Inverse Missouri Bacdio

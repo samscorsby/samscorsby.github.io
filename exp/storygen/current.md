@@ -1,3 +1,3 @@
-### the weather in the furrow of the mind
+### the soft-spin crown of rrombo dombo
 
-scorsby pissed into the pantry, whispering, "rrombo dombo di di dai!" and declared the sky smells like yeast. the king grinned wider than a soup bowl. when the snob swung at scorsby's skull, scorsby spun the horse: *whack* went the courtier, for the plow must turn. meanwhile, scorsby stayed awake three nights thinking about hot toast, cheating the horned accountant out of a sack of gold. the rich neighbor tried the same, slept like a damp biscuit, and vanished *zip!* into the floorboards.
+scorsby bent like a reed while the oak shattered, purring *skronk lili pi* at the cyclops beneath his belly. after surviving the drunken lion and the poisoned parrot's fruit, he whispered to the king, "wait—*di dai!*—before you kill the guard." the smile-essence snapped back into place.

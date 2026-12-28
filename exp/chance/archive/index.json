@@ -6949,5 +6949,121 @@
    "FT8 data, 17 m, 18100.0 kHz USB via 0-30 MHz SDR, VK1CM Canberra Australia, Dec 26, 07:04 UTC"
   ],
   "heard_total": 152
+ },
+ {
+  "catalog": "ISA061",
+  "number": 61,
+  "title": "ISA061 VFF Backwash Hits",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-28",
+  "time_utc": "07:02",
+  "made_utc": "2026-12-28T04:04+00:00",
+  "listened_hours": 24,
+  "length": 1565.36,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "news Diamoeba",
+    "duration": 315.58
+   },
+   {
+    "n": 2,
+    "title": "signed 24915 Half Moon Bay",
+    "duration": 86.9
+   },
+   {
+    "n": 3,
+    "title": "Shuffle Hénon eclectic NTS Backwash",
+    "duration": 376.19
+   },
+   {
+    "n": 4,
+    "title": "hits top charts Sort",
+    "duration": 220.67
+   },
+   {
+    "n": 5,
+    "title": "7074 Srut",
+    "duration": 215.14
+   },
+   {
+    "n": 6,
+    "title": "Logistic Noord-Holland Armor USB Granulate",
+    "duration": 104.59
+   },
+   {
+    "n": 7,
+    "title": "data Weather Gray edm VFF",
+    "duration": 246.29
+   }
+  ],
+  "cover": "archive/covers/ISA061.jpg",
+  "cover_png": "archive/covers/ISA061.png",
+  "palette": [
+   "#9515C5",
+   "#D827DC",
+   "#7024A7",
+   "#391745",
+   "#F9F6FB"
+  ],
+  "seed": "1338348730881590852",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "Historical News and Speeches 1844 Election Song - Come Raise the Banner Polk (Anti-Clay) (), archive, Dec 27, 11:02 UTC",
+   "The Guiding Light The Lawyers Meet (Episode #3544) (), archive, Dec 27, 05:03 UTC",
+   "Jeju - georo, live microphone, Dec 27, 05:03 UTC",
+   "Mr Scarborough's Family (Anthony Trollope, 2013), archive, 2013, Dec 27, 12:05 UTC",
+   "Qalbim navosi (Uzbekistan), internet radio, Dec 27, 22:03 UTC",
+   "AzStarTV (Ontario, Canada), internet radio, Dec 28, 01:13 UTC",
+   "Morecambe - Bare Village, live microphone, Dec 27, 17:04 UTC",
+   "FUG French Navy FSK (F to Eu), 2063.8 kHz USB via 80m dipole | Chichester UK, Dec 28, 00:02 UTC",
+   "Rich.vom.Dorf. - Little Big Things 2 [sss032",
+   "P4 Norge (MP3 128k) (Innlandet, Norway), internet radio, Dec 27, 07:04 UTC",
+   "JeonjuFM (The Republic Of Korea), internet radio, Dec 28, 00:05 UTC",
+   "deland - ssac, live microphone, Dec 27, 11:03 UTC",
+   "FT8 data, 80 m, 3573.0 kHz USB via 0-30 MHz SDR | Whitstable, UK, Dec 27, 05:02 UTC",
+   "FT8 data, 12 m, 24915.0 kHz USB via KFS SE KiwiSDR | Half Moon Bay, California, Dec 27, 17:01 UTC",
+   "stream - 083, live microphone, Dec 27, 11:03 UTC",
+   "morph - strange days {fdg-001} (morph, 1999), archive, 1999, Dec 27, 06:02 UTC",
+   "The Polka Party Farmer John's All Star Polka Band (), archive, Dec 27, 12:03 UTC",
+   "The Watsons (Jane Austen, 2008), archive, 2008, Dec 27, 07:05 UTC",
+   "Dhaka FM 90.4 (Bangladesh), 90.4 MHz FM, Dec 28, 02:02 UTC",
+   "Radio Dei Kemi (Lappi, Finland), internet radio, Dec 27, 06:02 UTC",
+   "HearMe - Solo Piano (The United Kingdom Of Great Britain And Northern Ireland), internet radio, Dec 27, 21:05 UTC",
+   "Cadena Ser",
+   "Extremadura (Spain), internet radio, Dec 27, 06:02 UTC",
+   "Radio Taiwan Int. (M to FE), 9660.0 kHz AM via Milano Sdr, Dec 27, 14:52 UTC",
+   "FT8 data, 15 m, 21074.0 kHz USB via 0-30 MHz SDR, VK1CM Canberra Australia, Dec 27, 07:02 UTC",
+   "TFR653 - The Ocean Doesn't Want Me - As the dust settles (The Ocean Doesn't Want Me), archive, Dec 27, 06:02 UTC",
+   "Book of 1 Samuel KJV (King James Version, 2009), archive, 2009, Dec 27, 23:05 UTC",
+   "NTS Radio 2 (England, The United Kingdom Of Great Britain And Northern Ireland), internet radio, Dec 27, 14:53 UTC",
+   "Boumerdès بومرداس (Algeria), internet radio, Dec 28, 02:02 UTC",
+   "357 (Poland), internet radio, Dec 27, 16:04 UTC",
+   "Radio Piepzender (NL to Eu), 6185.0 kHz AM via 0-30 MHz SDR, EA2RCF Radioclub Foronda. | Vitoria-Gasteiz, Spain, Dec 27, 23:04 UTC",
+   "VFF Iqaluit Radio (E to NAm), 5803.0 kHz AM via ZS2JB - KiwiSDR | Gqeberha, South Africa, Dec 27, 20:03 UTC",
+   "FT8 data, 15 m, 21074.0 kHz USB via 0-30 MHz SDR, VU2OY, Thiruvananthapuram, Kerala, Dec 27, 09:02 UTC",
+   "Kairos Seven (Nicaragua), internet radio, Dec 27, 05:02 UTC",
+   "__HAPPY__ by rautemusik (rm.fm) (Nordrhein-Westfalen, Germany), internet radio, Dec 27, 21:03 UTC",
+   "FT8 data, 20 m, 14074.0 kHz USB via 0-30 MHz SDR, ZL1ROT, Rotorua, Dec 27, 15:03 UTC",
+   "China Radio Int. (R to EEu), 7410.0 kHz AM via 0-30 MHz SDR, HB9RLM | Zielebach Switzerland, Dec 27, 17:02 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via 0-30 MHz SDR, HEPPEN, Heppen, Limburg, Belgium, Dec 28, 03:02 UTC",
+   "Radio Put Srece (Slovenia), internet radio, Dec 27, 18:04 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via EI6IZ SDR #1 KiwiSDR V2 | Castlebar, Co Mayo, Ireland, Dec 28, 02:02 UTC",
+   "Rumba 101.9 FM (Bolivarian Republic Of Venezuela), 101.9 MHz FM, Dec 27, 21:05 UTC",
+   "Iceland Radio C (E to NAO), 5649.0 kHz USB via SDR Groesbeek by PA1W/p, Dec 28, 03:02 UTC",
+   "CFRX Toronto, CFRB 1010 (E to NAm), 6070.0 kHz AM via 0-30 MHz SDR, EA8-DF4UE, Fuerteventura, Canary Islands, Dec 27, 07:03 UTC",
+   "Armor French Ny USB/FSK (F to NAO), 3107.0 kHz USB via 0-30 MHz SDR, LA3WAA, TRONDHEIM, NORWAY, Dec 27, 20:02 UTC",
+   "FT8 data, 20 m, 14074.0 kHz USB via 0-30 MHz SDR, DF3AF | Lippstadt -Bad Waldliesborn, Dec 27, 15:01 UTC",
+   "Deep Radio (Noord-Holland, The Netherlands), internet radio, Dec 27, 16:03 UTC",
+   "Santa Maria Radio A (E to NAO), 13306.0 kHz USB via ENJOY BY F4JOY | PRADIERS DEP 15 JN15LG, FRANCE, Dec 27, 15:02 UTC",
+   "FT8 data, 20 m, 14074.0 kHz USB via 0-32 MHz KiwiSDR, PE1NOD. | High Tech Campus Eindhoven, The Netherlands., Dec 27, 07:04 UTC",
+   "SunDance Radio (NL to Eu), 7215.0 kHz AM via 0-30 MHz SDR | Nailsea, Bristol, Dec 27, 18:02 UTC",
+   "VFF Iqaluit Radio (E to NAm), 6507.0 kHz AM via 0.5-30 MHz SDR (KiwiSDR 2 of 3), Marahau, Tasman District, New Zealand, Dec 28, 03:02 UTC",
+   "Almunir Radio – Tripoli (Libya), internet radio, Dec 27, 16:03 UTC",
+   "Channel 292 (D,E to Eu), 6070.0 kHz AM via 0-30 MHz SDR, HA2NA - HA2QE (GRANTE Tower), Hungary, Dec 27, 15:01 UTC"
+  ],
+  "heard_total": 52
  }
 ]

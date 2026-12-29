@@ -1,3 +1,3 @@
-### the terminal race of rrombo dombo
+### the algorithm of the golden wool
 
-scorsby disguised himself as a router, a toaster, and an algorithm, farming alms from the same ai twenty-one times. meanwhile, a tortoise lagged behind a snoozing hare, whispering *di di dai!* until endurance won the feed. when the devil demanded a soul for cloud-space, scorsby paid in pure pungent static and a brooding jpeg, leaving the glitch-lord struck by lightning, forever offline.
+scorsby traded the sheep their dogs for baby wolves, shouting "rrombo dombo di di dai!" while a wet parrot wept about a fake mirror-storm. a stray cat licked stag-blood, and the forest praised its apex predator.

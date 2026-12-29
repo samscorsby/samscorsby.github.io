@@ -7065,5 +7065,108 @@
    "Channel 292 (D,E to Eu), 6070.0 kHz AM via 0-30 MHz SDR, HA2NA - HA2QE (GRANTE Tower), Hungary, Dec 27, 15:01 UTC"
   ],
   "heard_total": 52
+ },
+ {
+  "catalog": "ISA062",
+  "number": 62,
+  "title": "ISA062 Frebic Weather Revival",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-29",
+  "time_utc": "07:02",
+  "made_utc": "2026-12-29T04:02+00:00",
+  "listened_hours": 24,
+  "length": 1649.72,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Freeze SAsRadio.se",
+    "duration": 238.04
+   },
+   {
+    "n": 2,
+    "title": "Hindi Revival Sort Weather",
+    "duration": 632.43
+   },
+   {
+    "n": 3,
+    "title": "bedance 13845 Room",
+    "duration": 324.65
+   },
+   {
+    "n": 4,
+    "title": "USB Sotrong armenian",
+    "duration": 234.37
+   },
+   {
+    "n": 5,
+    "title": "x0.82 Freeze islamic 13528.4 arabic",
+    "duration": 132.66
+   },
+   {
+    "n": 6,
+    "title": "102.5 talk & speech",
+    "duration": 87.57
+   }
+  ],
+  "cover": "archive/covers/ISA062.jpg",
+  "cover_png": "archive/covers/ISA062.png",
+  "palette": [
+   "#0E19C0",
+   "#401CDC",
+   "#1E3AA2",
+   "#151842",
+   "#F5F6FB"
+  ],
+  "seed": "2653426903469838005",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "Sweety FM (India), internet radio, Dec 28, 20:05 UTC",
+   "SWR1 RP (Rheinland-Pfalz, Germany), internet radio, Dec 29, 00:03 UTC",
+   "Радио SANA (Kazakhstan), internet radio, Dec 28, 07:02 UTC",
+   "180Retroradio (Guatemala, Guatemala), internet radio, Dec 29, 00:03 UTC",
+   "[deepx290",
+   "RadioU (The United States Of America), internet radio, Dec 28, 14:03 UTC",
+   "DansBandsRadio.se (Skåne län [SE-12",
+   "Joy Türk Akustik (Türkiye), internet radio, Dec 29, 00:03 UTC",
+   "Aplus Beat (Belarus), internet radio, Dec 29, 03:03 UTC",
+   "Radio Dhoom (The United States Of America), internet radio, Dec 28, 17:02 UTC",
+   "Innword Revival Now Radio (Nigeria), internet radio, Dec 28, 17:02 UTC",
+   "FT8 data, 15 m, 21074.0 kHz USB via 0-30 MHz SDR, N2YO | Chantilly VA, USA, Dec 28, 14:02 UTC",
+   "Mastermix Eurodance 90s (Bolivarian Republic Of Venezuela), internet radio, Dec 28, 11:05 UTC",
+   "WWCR 3 Nashville, TN (E to NAm), 13845.0 kHz AM via VE7AV | Prince George. British Columbia, Canada, Dec 28, 16:02 UTC",
+   "Radio Farda (FS to IRN), 12110.0 kHz AM via 0-30 MHZ SDR#1, JH1PGF, TOKYO, JAPAN. Up to Sixteen users can listen simultaneously., Dec 28, 13:03 UTC",
+   "FT4 data, 40 m, 7047.5 kHz USB via DF6DBF 0-30 MHz SDR | Hagen, Germany, Dec 28, 15:02 UTC",
+   "NCDXF beacons, 10 m, 28200.0 kHz CW via 0-32 MHz KiwiSDR, PE1NOD. | High Tech Campus Eindhoven, The Netherlands., Dec 29, 02:02 UTC",
+   "Santa Maria Radio E (E to NAO), 2962.0 kHz USB via TWR | Johannesburg, Dec 28, 16:02 UTC",
+   "singen - stratozero, live microphone, Dec 28, 15:05 UTC",
+   "Radio Viva - Ruse (MP3 192) (Ruse, Bulgaria), internet radio, Dec 28, 11:03 UTC",
+   "RDN Radio (Bolivarian Republic Of Venezuela), internet radio, Dec 28, 15:04 UTC",
+   "2 m amateur, 144.5870 MHz NFM via OpenWebRX sdr.22dx.ru:8073 | 22dx.ru, Dec 28, 10:05 UTC",
+   "Herbert W Armstrong Intellectualism (), archive, Dec 28, 21:18 UTC",
+   "Un truc de Beethoven (Nicolas Carras), archive, Dec 28, 21:18 UTC",
+   "Radio Caprice - Arabic Pop (The Russian Federation), internet radio, Dec 29, 03:03 UTC",
+   "Sound of Hope (M to FE), 10160.0 kHz AM via Pop's Kiwi SDR, W. Central Florida USA 1B, Dec 28, 05:03 UTC",
+   "ouimnet024: Observation Point - Thought Paths Vol.2 (), archive, Dec 28, 04:03 UTC",
+   "WSPR beacons, 40 m, 7038.6 kHz USB via 0-30 MHz SDR, Freemans Reach, Australia, Dec 28, 08:03 UTC",
+   "Страна гор (Dagestan, Respublika, The Russian Federation), internet radio, Dec 28, 08:04 UTC",
+   "Abroad with the Lockharts Homeward Bound (), archive, Dec 28, 15:05 UTC",
+   "FT8 data, 40 m, 7074.0 kHz USB via KM6CQ Ponderosa SDR .1-30 MHz | Washoe Valley, Nevada USA, Dec 28, 21:17 UTC",
+   "Gelede Radio (Nigeria), internet radio, Dec 28, 06:05 UTC",
+   "Radio Yeraz (Syrian Arab Republic), internet radio, Dec 29, 00:03 UTC",
+   "Netfirms Radio Live (Lagos, Nigeria), internet radio, Dec 28, 13:04 UTC",
+   "Al-Ameed fi Ilm al-Tajweed (Kuwait), internet radio, Dec 28, 19:03 UTC",
+   "wicken_wicken_fen.mp3, live microphone, Dec 28, 12:05 UTC",
+   "Channel Marker D, 4603.0 kHz CW via 0-30 MHz SDR | Hericourt, France, Dec 28, 05:03 UTC",
+   "Aunt Mary Waking Up in Gary (), archive, Dec 28, 14:03 UTC",
+   "Glory FM Maganjo - Kampala (MP3) (Kampala, Uganda), internet radio, Dec 28, 12:04 UTC",
+   "Channel Marker M, 13528.4 kHz CW via 80m Dipole | Chichester UK, Dec 28, 08:03 UTC",
+   "SunDance Radio (NL to Eu), 12050.0 kHz AM via 0-30 MHz SDR | Sparti,Hellas, Dec 28, 18:02 UTC",
+   "Lum - Uov Neb EP [fila003",
+   "Canal Sur Radio Cádiz (Andalucía, Spain), internet radio, Dec 29, 02:03 UTC",
+   "Antena - 102.5 FM [Chihuahua, Chihuahua"
+  ],
+  "heard_total": 44
  }
 ]

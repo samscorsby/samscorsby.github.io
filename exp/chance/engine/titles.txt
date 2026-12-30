@@ -577,3 +577,11 @@ ISA062 Frebic Weather Revival
 4. USB Sotrong armenian
 5. x0.82 Freeze islamic 13528.4 arabic
 6. 102.5 talk & speech
+
+ISA063 Terta
+1. Southern Alberta 1 CW
+2. Lowpass MUNDO Misread Ecuador
+3. Varispeed South Wales Odd-Even
+4. 1413 United Kingdom
+5. Fire Overflow top 40
+6. Bitcrush local LSB Spanish

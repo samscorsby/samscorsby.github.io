@@ -1,3 +1,3 @@
-### the algorithm of the golden wool
+### the magistrate’s scalding mushroom trial
 
-scorsby traded the sheep their dogs for baby wolves, shouting "rrombo dombo di di dai!" while a wet parrot wept about a fake mirror-storm. a stray cat licked stag-blood, and the forest praised its apex predator.
+rrombo dombo di di dai! cried scorsby, pointing his grin at the empty throne meant for the mayor. meanwhile, mrs. scorsby yelled "pour, catherine!" and dissolved the audit-wolf into soup.

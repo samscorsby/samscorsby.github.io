@@ -1,3 +1,3 @@
-### the magistrate’s scalding mushroom trial
+### the sinking of the velvet stuffing
 
-rrombo dombo di di dai! cried scorsby, pointing his grin at the empty throne meant for the mayor. meanwhile, mrs. scorsby yelled "pour, catherine!" and dissolved the audit-wolf into soup.
+scorsby licked his finger from the roasted bird, grinning a wide, elastic smile as his host mirrored the gesture with a wet *shloop*. "rrombo dombo di di dai," scorsby trilled, trading forty years of graveyard vengeance for a turkey’s rear. the castle swallowed them whole into the earth while a fox and a bear argued over tree names, leaving only a bubbling well and a forgotten glove to hum the final chord.

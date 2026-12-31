@@ -7337,5 +7337,83 @@
    "the dial at random (anywhere), 252.1 kHz AM via WRHNET Kiwi SDR 0-30 MHz | West Yorkshire, Dec 29, 06:01 UTC"
   ],
   "heard_total": 110
+ },
+ {
+  "catalog": "ISA064",
+  "number": 64,
+  "title": "ISA064 English Unsigned Colorado",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2026-12-31",
+  "time_utc": "07:01",
+  "made_utc": "2026-12-31T04:03+00:00",
+  "listened_hours": 24,
+  "length": 1435.69,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Delta Indonesia Varispeed",
+    "duration": 262.75
+   },
+   {
+    "n": 2,
+    "title": "a->ab a->bc English",
+    "duration": 229.34
+   },
+   {
+    "n": 3,
+    "title": "History HighLife Lowpass хит-программы",
+    "duration": 418.5
+   },
+   {
+    "n": 4,
+    "title": "unsigned 16-bit Soda",
+    "duration": 281.14
+   },
+   {
+    "n": 5,
+    "title": "Visión Circle Colorado",
+    "duration": 243.96
+   }
+  ],
+  "cover": "archive/covers/ISA064.jpg",
+  "cover_png": "archive/covers/ISA064.png",
+  "palette": [
+   "#1D3AA7",
+   "#572CC1",
+   "#285C8D",
+   "#172040",
+   "#F5F7FB"
+  ],
+  "seed": "3030438910366064029",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "WMLK Bethel, PA (E to Eu), 15150.0 kHz AM via 0-30 MHz SDR, G3XOU | Tavistock, Devon, UK, Dec 30, 14:03 UTC",
+   "FT8 data, 15 m, 21074.0 kHz USB via 0-30 MHz SDR, HB9CWK Heimiswil, Switzerland, Dec 30, 07:05 UTC",
+   "KeiLove FM 93,0 MHz (Indonesia), 93.0 MHz FM, Dec 30, 23:03 UTC",
+   "[Siro451",
+   "DJ_Iterate- because cool trance [treetrunk 756",
+   "Radio Canal 90 FM (Aruba, Aruba), internet radio, Dec 30, 22:03 UTC",
+   "Star 94.7 (Port of Spain, Trinidad And Tobago), 94.7 MHz FM, Dec 30, 13:04 UTC",
+   "American History and Its Geographic Conditions (Ellen Churchill Semple, 2026), archive, 2026, Dec 30, 08:04 UTC",
+   "Бактериальные Промоторы - В ожидании хит-программы (2011) (Бактериальные Промоторы), archive, Dec 30, 13:05 UTC",
+   "Radyo Bandilyo DYWC 801 AM Dumaguete (The Philippines), internet radio, Dec 30, 05:03 UTC",
+   "FT8 data, 20 m, 14074.0 kHz USB via 0-30 MHz SDR | DL3ZID Schwerin, Dec 30, 11:02 UTC",
+   "Pat O'Daniel and the Hillbilly Boys Pat O'Daniel and His Hillbilly Boys 11 (), archive, Dec 31, 01:04 UTC",
+   "shortwave, 1188.0 kHz AM via OpenWebRX 46.232.212.142:8074 | SDR Pagorzyna 70cm/2m/PMR, Dec 30, 09:10 UTC",
+   "SunDance Radio (NL to Eu), 7220.0 kHz AM via 0 - 30 MHz SDR | 🇩🇪🇩🇪🇩🇪🇩🇪 URL: http://rx2.radio101.de 🇩🇪🇩🇪🇩🇪🇩🇪 Eschweiler (13km east of Aachen, Germany), Dec 30, 06:07 UTC",
+   "Short Science Fiction Collection Vol. 009 (2009), archive, 2009, Dec 30, 23:05 UTC",
+   "The Judy Canova Show Gurgle Soda Pop Contest (), archive, Dec 30, 07:06 UTC",
+   "Lectures to Young People (William B. Sprague, 2025), archive, 2025, Dec 30, 07:06 UTC",
+   "WWV Colorado (m.ann.), 20000.0 kHz AM via 0-30 MHz SDR, W3PIE Receiver #1, Uniontown, Western Pennsylvania, USA, Dec 30, 16:02 UTC",
+   "FT4 data, 20 m, 14080.0 kHz USB via 0-32 MHz SDR, Pardinho, SP - Brazil, Dec 30, 06:07 UTC",
+   "Παλμός 103.2 (Anatolikí Makedonía kai Thráki, Greece), 103.2 MHz FM, Dec 31, 03:05 UTC",
+   "Estereo Visión 98.3 FM (Costa Rica), 98.3 MHz FM, Dec 31, 00:04 UTC",
+   "FT4 data, 20 m, 14080.0 kHz USB via 80m Dipole | Chichester UK, Dec 30, 18:02 UTC",
+   "Radio Exterior España (S to Af), 17755.0 kHz AM via Eckrot's Kiwi II, 0-30 MHz SDR, Thuringia, Germany, Dec 30, 17:02 UTC",
+   "Radio Romania Int. (F to NAf), 15200.0 kHz AM via 0-30 MHz SDR#2, DG2SAX, Albstadt/Germany, Dec 30, 11:03 UTC"
+  ],
+  "heard_total": 24
  }
 ]

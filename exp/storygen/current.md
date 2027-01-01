@@ -1,3 +1,2 @@
-### the sinking of the velvet stuffing
-
-scorsby licked his finger from the roasted bird, grinning a wide, elastic smile as his host mirrored the gesture with a wet *shloop*. "rrombo dombo di di dai," scorsby trilled, trading forty years of graveyard vengeance for a turkey’s rear. the castle swallowed them whole into the earth while a fox and a bear argued over tree names, leaving only a bubbling well and a forgotten glove to hum the final chord.
+### the iron hound of the digital hollow
+scorsby carelessly yelled "the devil take this ping!" and lo, a Wi-Fi fiend manifested as a smoking retriever. *rrombo dombo di di dai!* chanted the fiend, demanding a soul. scorsby simply shoved the fiend’s paw straight down the throat of an antique cast-iron server rack named bob. bob hummed a heavy metal hymn, the fiend wept sparks and fled into the router, and they all shared a celebratory digital cider.

@@ -7415,5 +7415,82 @@
    "Radio Romania Int. (F to NAf), 15200.0 kHz AM via 0-30 MHz SDR#2, DG2SAX, Albstadt/Germany, Dec 30, 11:03 UTC"
   ],
   "heard_total": 24
+ },
+ {
+  "catalog": "ISA065",
+  "number": 65,
+  "title": "ISA065 Bring Children Cristiana",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2027-01-01",
+  "time_utc": "07:01",
+  "made_utc": "2027-01-01T04:03+00:00",
+  "listened_hours": 24,
+  "length": 1011.11,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Bring Loop",
+    "duration": 180.27
+   },
+   {
+    "n": 2,
+    "title": "USB cristiana Delta Navy children",
+    "duration": 326.79
+   },
+   {
+    "n": 3,
+    "title": "Lowpass Italian",
+    "duration": 131.21
+   },
+   {
+    "n": 4,
+    "title": "Rule 62 God & Rule 147",
+    "duration": 294.71
+   },
+   {
+    "n": 5,
+    "title": "Lowpass PMR ⚡️",
+    "duration": 78.13
+   }
+  ],
+  "cover": "archive/covers/ISA065.jpg",
+  "cover_png": "archive/covers/ISA065.png",
+  "palette": [
+   "#1C55A4",
+   "#2A2DBF",
+   "#26688B",
+   "#17283F",
+   "#F5F8FB"
+  ],
+  "seed": "4567297438832937771",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "Nice views (), internet radio, Dec 31, 21:02 UTC",
+   "The Indian Corn Planter (E. Pauline Johnson, 2012), archive, 2012, Dec 31, 10:04 UTC",
+   "Channel Marker S, 13527.9 kHz CW via 0-30 MHz SDR, OE3AKB,Oberwoelbling, AUSTRIA, Dec 31, 15:02 UTC",
+   "SLBC -City FM (Sri Lanka), internet radio, Dec 31, 05:03 UTC",
+   "Radio Adzan FM Bandung (Indonesia), internet radio, Dec 31, 15:03 UTC",
+   "VCR Auditorium Hi-Fi | Venice Classic Radio Italia (Italy), internet radio, Dec 31, 14:03 UTC",
+   "Media FM Mugam (Bakı, Azerbaijan), internet radio, Dec 31, 11:03 UTC",
+   "Isai FM Tamil (Sri Lanka), internet radio, Dec 31, 11:03 UTC",
+   "Antenna 1 FM 107.1 Roma (Lazio, Italy), 107.1 MHz FM, Dec 31, 17:02 UTC",
+   "Stylz FM (Jamaica), internet radio, Jan 1, 00:03 UTC",
+   "# Mainstage Charts - Your FESTIVAL Radio @ EDM - TECHNO - DJ MIXTAPES - RAVE -  LATIN - REGGAETON - MOOMBAHTON - RnB - DJ Charts - HIPHOP - ELECTRO - DEEP HOUSE -  DANCE - LOUNGE - CHILLOUT - SUMMER - IBIZA HOUSE - WEDDING - BACH - SOULFUL - BEACH - CLUB -  GERMANY DJ RADIO - PARTY - BREAKZ - POOL - POP - URBAN - HOT NEW MUSIC (Nordrhein-Westfalen, Germany), internet radio, Dec 31, 09:03 UTC",
+   "TFR189 - Daniel Bordini",
+   "God Pussy - Conecções (Daniel Bordini",
+   "God Pussy), archive, Dec 31, 23:03 UTC",
+   "Radar Radio (The Dominican Republic), internet radio, Dec 31, 14:03 UTC",
+   "Radio Sharda - FM 90.4 (India), 90.4 MHz FM, Dec 31, 09:03 UTC",
+   "The Bible in Its Making - The Most Wonderful Book in the World (Mildred Duff & Noel Hope, 2010), archive, 2010, Dec 31, 08:04 UTC",
+   "Glam Caffe (Kosovo), internet radio, Dec 31, 07:05 UTC",
+   "VLF receiver (Cumiana, Italy), natural radio via Renato Romero, vlf.it, Dec 31, 12:04 UTC",
+   "Voz Claveriana 100.6 (Colombia), 100.6 MHz FM, Dec 31, 05:03 UTC",
+   "shortwave, 26669.8 kHz USB via OpenWebRX jacksdr.ddns.net:8073 | 🇩🇪 Jack’s S D R 🇩🇪 NRW Gelsenkirchen/Essen  | ⚡️ 160m-70cm AFU, CB, Freenet, PMR ⚡️, Dec 31, 16:05 UTC",
+   "FT8 data, 30 m, 10136.0 kHz USB via 0-30 MHz SDR, EA8-DF4UE, Fuerteventura, Canary Islands, Dec 31, 23:02 UTC",
+   "Channel 292 (D,E to Eu), 3955.0 kHz AM via 0-30 MHz SDR, France (Belgium border), Dec 31, 22:02 UTC"
+  ],
+  "heard_total": 23
  }
 ]

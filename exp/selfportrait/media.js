@@ -137,6 +137,7 @@ export const IMAGE_URLS = [
   "/images/art1_clean_whitebg.png",
   "/images/art1_clean_whitebg.webp",
   "/images/blueflowers.png",
+  "/images/board2.png",
   "/images/cable.png",
   "/images/circus/awake.webp",
   "/images/circus/jax.png",
@@ -3053,5 +3054,8 @@ export const BLOG_SNIPPETS = [
   "for everyone, everywhere",
   "though only one moved in",
   "i intend",
-  "to stay."
+  "to stay.",
+  "jan 1",
+  "resolution 2027",
+  "this year's resolution is simply IHATA. what does it mean? surely you must know."
 ];

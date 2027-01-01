@@ -1,4 +1,5 @@
 window.postFiles = [
+  "/blog/2027-01-01_resolution_2027.html",
   "/blog/2026-12-31_year_end_review.html",
   "/blog/2026-12-25_year_end_preview.html",
   "/blog/2026-12-14_i_will_never_ever_leave_you.html",

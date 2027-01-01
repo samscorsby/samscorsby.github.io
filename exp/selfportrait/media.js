@@ -3052,6 +3052,6 @@ export const BLOG_SNIPPETS = [
   "i created a world of peace, love, and joy",
   "for everyone, everywhere",
   "though only one moved in",
-  "and i intend",
+  "i intend",
   "to stay."
 ];

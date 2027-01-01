@@ -3057,5 +3057,6 @@ export const BLOG_SNIPPETS = [
   "to stay.",
   "jan 1",
   "resolution 2027",
-  "this year's resolution is simply IHATA. what does it mean? surely you must know."
+  "this year's resolution is simply IHATA.",
+  "what does it mean? surely you must know."
 ];

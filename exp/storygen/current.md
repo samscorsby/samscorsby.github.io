@@ -1,2 +1,4 @@
-### the iron hound of the digital hollow
-scorsby carelessly yelled "the devil take this ping!" and lo, a Wi-Fi fiend manifested as a smoking retriever. *rrombo dombo di di dai!* chanted the fiend, demanding a soul. scorsby simply shoved the fiend’s paw straight down the throat of an antique cast-iron server rack named bob. bob hummed a heavy metal hymn, the fiend wept sparks and fled into the router, and they all shared a celebratory digital cider.
+### the great eyebrow summit of rrombo dombo di di dai
+
+scorsby hurled a frozen
+ turnip through the ogre's window, claiming it was merely a chest-louse, while the weeping rabbits watched a puddle flee in terror, realizing they were the apex cowards of the cosmos; overjoyed, they cackled until their mouths tore wide *blim-plom-plam*, just as the farmhand casually plucked out every prize-bull eye and hurled them at the fence, because literal obedience is the highest form of giggling.

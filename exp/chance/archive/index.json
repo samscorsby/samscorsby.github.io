@@ -7492,5 +7492,103 @@
    "Channel 292 (D,E to Eu), 3955.0 kHz AM via 0-30 MHz SDR, France (Belgium border), Dec 31, 22:02 UTC"
   ],
   "heard_total": 23
+ },
+ {
+  "catalog": "ISA066",
+  "number": 66,
+  "title": "ISA066 Freinster PR San",
+  "artist": "ScorsBT4",
+  "series": "Impermanence Series A",
+  "day": "2027-01-02",
+  "time_utc": "07:01",
+  "made_utc": "2027-01-02T04:02+00:00",
+  "listened_hours": 24,
+  "length": 1525.62,
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Romania Freeze Delta",
+    "duration": 186.55
+   },
+   {
+    "n": 2,
+    "title": "country San Juan PR Playhead",
+    "duration": 143.64
+   },
+   {
+    "n": 3,
+    "title": "2026 adult Bay Chance Gate Freeze Portuguese",
+    "duration": 417.06
+   },
+   {
+    "n": 4,
+    "title": "Granulate Belgium Greek Sort",
+    "duration": 295.26
+   },
+   {
+    "n": 5,
+    "title": "Varispeed USB hits Zone)",
+    "duration": 310.93
+   },
+   {
+    "n": 6,
+    "title": "Westminster Room balearic",
+    "duration": 172.18
+   }
+  ],
+  "cover": "archive/covers/ISA066.jpg",
+  "cover_png": "archive/covers/ISA066.png",
+  "palette": [
+   "#1E56A4",
+   "#2D2DBF",
+   "#286A8B",
+   "#17283F",
+   "#F6F8FB"
+  ],
+  "seed": "2486175259295418655",
+  "pure": false,
+  "last": false,
+  "heard": [
+   "SunDance Radio (NL to Eu), 7220.0 kHz AM via 0-30 MHz Loop 95m , HB9EXC, Switzerland, Jan 1, 06:02 UTC",
+   "Radio Marti (S to CUB), 7355.0 kHz AM via 0-30 MHz SDR | Coronation, Alberta, Canada, Jan 2, 02:02 UTC",
+   "VFF Iqaluit Radio (E to NAm), 5803.0 kHz AM via K9MQ - Northwest Indiana / Chicagoland, Jan 2, 03:02 UTC",
+   "Radio Romania Int. (RO to SEu), 6145.0 kHz AM via 0-30 MHz SDR | Alcudia Mallorca España, Jan 1, 05:03 UTC",
+   "S11a Polish Spy Numbers (R to ), 10448.0 kHz AM via DL2SBA | Filderstadt/Germany, Jan 1, 14:02 UTC",
+   "Santa Maria Radio E (E to NAO), 6628.0 kHz USB via 0-30 MHz SDR, Rotterdam, The Netherlands. Kilrock, Atlantica and MCB Radio control receiver [NO WSPR ALLOWED",
+   "FT8 data, 20 m, 14074.0 kHz USB via HB9VQQ, Spiderbeam Yagi 40-20-15-17-12-10 | Hinwil,Switzerland, Jan 1, 10:02 UTC",
+   "Kalofiama 'O E 'Amanaki (Tongatapu, Tonga), internet radio, Jan 1, 12:03 UTC",
+   "Pure FM (Ghana), internet radio, Jan 1, 23:03 UTC",
+   "Radio Neto (Israel), internet radio, Jan 1, 10:03 UTC",
+   "Rádio Vegas (Brazil), internet radio, Jan 1, 23:03 UTC",
+   "Andrews Bay hydrophone (the Salish Sea), live hydrophone, Jan 1, 13:05 UTC",
+   "It's Like This, Cat (Version 3) (Emily Neville, 2022), archive, 2022, Jan 1, 21:04 UTC",
+   "Radio SCORPIO - Leuven, Be (Belgium), internet radio, Jan 1, 13:03 UTC",
+   "2010 Toyota Corolla (cigaretteconsumer \"weirdlyidmshaped\" Remix) (2003 Toyota Corolla, 2026), archive, 2026, Jan 1, 18:07 UTC",
+   "Radio Europa (NL to Eu), 13865.0 kHz AM via 0-30 MHz SDR | Purmerend, Netherlands, Jan 1, 09:01 UTC",
+   "Radio Alabaré Chicago 750 AM (Illinois, The United States Of America), internet radio, Jan 2, 00:04 UTC",
+   "94.7 (Gauteng, South Africa), 94.7 MHz FM, Jan 1, 18:07 UTC",
+   "FM Ushuaia (Argentina), internet radio, Jan 1, 09:03 UTC",
+   "Kiss 98 (Thessalía, Greece), internet radio, Jan 1, 14:03 UTC",
+   "Radio Misk (Tunisia), internet radio, Jan 1, 13:03 UTC",
+   "RLO (Belgium), internet radio, Jan 1, 08:02 UTC",
+   "Cue for Quiet (Thomas L. Sherred, 2024), archive, 2024, Jan 1, 04:05 UTC",
+   "HCJB Voice of Andes (D to CEu), 3995.0 kHz AM via ARI-Isola d'Ischia M.te Epomeo, Jan 1, 23:02 UTC",
+   "Moon FM (Germany), internet radio, Jan 1, 19:04 UTC",
+   "jasper_ridge, live microphone, Jan 1, 21:04 UTC",
+   "FT8 data, 20 m, 14074.0 kHz USB via 0-30 MHz SDR, LA3WAA, TRONDHEIM, NORWAY, Jan 1, 08:02 UTC",
+   "Channel Marker D, 20047.7 kHz CW via 0-30 MHz SDR | Nailsea, Bristol, Jan 1, 16:02 UTC",
+   "The National Geographic Magazine Vol. 12 - 03. March 1901 (National Geographic Society, 2026), archive, 2026, Jan 1, 11:03 UTC",
+   "RRI Pro 1 Medan 94.3 (Indonesia), 94.3 MHz FM, Jan 2, 02:09 UTC",
+   "Armor French Ny USB/FSK (F to NAO), 3107.0 kHz USB via OH5AE OH5R SDR | Elimäki, Finland, Jan 1, 20:03 UTC",
+   "The Grey Zone (Arzathon (feat. Phil Ogison)), archive, Jan 1, 22:04 UTC",
+   "Battery Operated Dancefloor EP (DJ Scratchin'), archive, Jan 1, 23:03 UTC",
+   "london - camberwell, live microphone, Jan 1, 16:04 UTC",
+   "Bush Point hydrophone (the Salish Sea), live hydrophone, Jan 1, 18:07 UTC",
+   "FT8 data, 15 m, 21074.0 kHz USB via W3HFU - Westminster, MD, USA - 900 ft Sky Loop Antenna, Jan 1, 13:02 UTC",
+   "flucc - wien, live microphone, Jan 1, 18:07 UTC",
+   "FT8 data, 20 m, 14074.0 kHz USB via Tecsun Radios Australia. 0-30 MHz SDR, Araluen, NSW, Australia, Jan 1, 06:02 UTC",
+   "Moonrise Radio - Relaxing Music & Chillout (Brașov, Romania), internet radio, Jan 1, 15:05 UTC"
+  ],
+  "heard_total": 39
  }
 ]

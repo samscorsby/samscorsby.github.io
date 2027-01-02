@@ -1,51 +1,67 @@
 {
- "title": "ISA065 Bring Children Cristiana",
+ "title": "ISA066 Freinster PR San",
  "artist": "ScorsBT4",
- "released": "2027-01-01",
+ "released": "2027-01-02",
  "about": "All computer programming is basically question asking, rather than choice making.",
  "about_by": "John Cage, 1985",
  "about_link": "https://www.youtube.com/watch?v=9GqHikJSQhQ",
  "credits": [
-  "created January 1, 2027, 04:03 UTC",
-  "Impermanence Series A · ISA065",
+  "created January 2, 2027, 04:02 UTC",
+  "Impermanence Series A · ISA066",
   "",
   "questions by Samuel John Scorsby",
   "",
-  "Over the course of a day, ScorsBT4 listened to the world, gathering 364 moments of radio: shortwave from receivers around the world, radio amateurs and broadcasters above shortwave, FM and internet stations, open microphones on rooftops, in gardens and in canals, hydrophones in the sea, the earth's own natural radio, and old recordings from the Internet Archive. It kept only what had something in it. In the spirit of John Cage's aleatoric compositional methods, particularly inspired by his piece \"Fontana Mix\", it threw the dice: which sounds belong together, which patterns of data to fuse them with (cellular automata, bytebeat formulas, number sequences, sorting algorithms), how long each song should be, and where it should go. 23 of those moments are in these songs. Nothing was chosen by hand.",
+  "Over the course of a day, ScorsBT4 listened to the world, gathering 364 moments of radio: shortwave from receivers around the world, radio amateurs and broadcasters above shortwave, FM and internet stations, open microphones on rooftops, in gardens and in canals, hydrophones in the sea, the earth's own natural radio, and old recordings from the Internet Archive. It kept only what had something in it. In the spirit of John Cage's aleatoric compositional methods, particularly inspired by his piece \"Fontana Mix\", it threw the dice: which sounds belong together, which patterns of data to fuse them with (cellular automata, bytebeat formulas, number sequences, sorting algorithms), how long each song should be, and where it should go. 39 of those moments are in these songs. Nothing was chosen by hand.",
   "",
-  "This album is impermanent. The broadcasts collected are gone. The recordings it gathered were thrown away once it was made. Tomorrow it will be replaced by another, which will never be heard again either. Each day the chance that it is the last grows: today's was 1 in 301, tomorrow's is 1 in 300. It exists for a day. Listen while it's here. More info on the project.",
+  "This album is impermanent. The broadcasts collected are gone. The recordings it gathered were thrown away once it was made. Tomorrow it will be replaced by another, which will never be heard again either. Each day the chance that it is the last grows: today's was 1 in 300, tomorrow's is 1 in 299. It exists for a day. Listen while it's here. More info on the project.",
   "",
+  "open microphones: Locus Sonus Locustream (locusonus.org)",
   "archive recordings: the Internet Archive (archive.org), openly licensed collections",
-  "above shortwave: OpenWebRX receivers kept by radio amateurs around the world (receiverbook.de)",
-  "natural radio: live VLF receivers kept by Stefan Schäfer (DK7FC, Heidelberg), Renato Romero (vlf.it, Cumiana), Jonathan Rizzo (Pennsylvania) and the Leon Mow Radio Observatory (Victoria), shared through dk7fc.info"
+  "hydrophones: Orcasound (orcasound.net), live from the Salish Sea, CC BY-NC-SA 4.0; songs 3, 6 use it and are shared under the same licence"
  ],
  "more": "https://scorsby.us/blog/2026-10-29_the_medium,_the_mirror,_and_the_music.html",
  "heard": [
-  "Nice views (), internet radio, Dec 31, 21:02 UTC",
-  "The Indian Corn Planter (E. Pauline Johnson, 2012), archive, 2012, Dec 31, 10:04 UTC",
-  "Channel Marker S, 13527.9 kHz CW via 0-30 MHz SDR, OE3AKB,Oberwoelbling, AUSTRIA, Dec 31, 15:02 UTC",
-  "SLBC -City FM (Sri Lanka), internet radio, Dec 31, 05:03 UTC",
-  "Radio Adzan FM Bandung (Indonesia), internet radio, Dec 31, 15:03 UTC",
-  "VCR Auditorium Hi-Fi | Venice Classic Radio Italia (Italy), internet radio, Dec 31, 14:03 UTC",
-  "Media FM Mugam (Bakı, Azerbaijan), internet radio, Dec 31, 11:03 UTC",
-  "Isai FM Tamil (Sri Lanka), internet radio, Dec 31, 11:03 UTC",
-  "Antenna 1 FM 107.1 Roma (Lazio, Italy), 107.1 MHz FM, Dec 31, 17:02 UTC",
-  "Stylz FM (Jamaica), internet radio, Jan 1, 00:03 UTC",
-  "# Mainstage Charts - Your FESTIVAL Radio @ EDM - TECHNO - DJ MIXTAPES - RAVE -  LATIN - REGGAETON - MOOMBAHTON - RnB - DJ Charts - HIPHOP - ELECTRO - DEEP HOUSE -  DANCE - LOUNGE - CHILLOUT - SUMMER - IBIZA HOUSE - WEDDING - BACH - SOULFUL - BEACH - CLUB -  GERMANY DJ RADIO - PARTY - BREAKZ - POOL - POP - URBAN - HOT NEW MUSIC (Nordrhein-Westfalen, Germany), internet radio, Dec 31, 09:03 UTC",
-  "TFR189 - Daniel Bordini",
-  "God Pussy - Conecções (Daniel Bordini",
-  "God Pussy), archive, Dec 31, 23:03 UTC",
-  "Radar Radio (The Dominican Republic), internet radio, Dec 31, 14:03 UTC",
-  "Radio Sharda - FM 90.4 (India), 90.4 MHz FM, Dec 31, 09:03 UTC",
-  "The Bible in Its Making - The Most Wonderful Book in the World (Mildred Duff & Noel Hope, 2010), archive, 2010, Dec 31, 08:04 UTC",
-  "Glam Caffe (Kosovo), internet radio, Dec 31, 07:05 UTC",
-  "VLF receiver (Cumiana, Italy), natural radio via Renato Romero, vlf.it, Dec 31, 12:04 UTC",
-  "Voz Claveriana 100.6 (Colombia), 100.6 MHz FM, Dec 31, 05:03 UTC",
-  "shortwave, 26669.8 kHz USB via OpenWebRX jacksdr.ddns.net:8073 | 🇩🇪 Jack’s S D R 🇩🇪 NRW Gelsenkirchen/Essen  | ⚡️ 160m-70cm AFU, CB, Freenet, PMR ⚡️, Dec 31, 16:05 UTC",
-  "FT8 data, 30 m, 10136.0 kHz USB via 0-30 MHz SDR, EA8-DF4UE, Fuerteventura, Canary Islands, Dec 31, 23:02 UTC",
-  "Channel 292 (D,E to Eu), 3955.0 kHz AM via 0-30 MHz SDR, France (Belgium border), Dec 31, 22:02 UTC"
+  "SunDance Radio (NL to Eu), 7220.0 kHz AM via 0-30 MHz Loop 95m , HB9EXC, Switzerland, Jan 1, 06:02 UTC",
+  "Radio Marti (S to CUB), 7355.0 kHz AM via 0-30 MHz SDR | Coronation, Alberta, Canada, Jan 2, 02:02 UTC",
+  "VFF Iqaluit Radio (E to NAm), 5803.0 kHz AM via K9MQ - Northwest Indiana / Chicagoland, Jan 2, 03:02 UTC",
+  "Radio Romania Int. (RO to SEu), 6145.0 kHz AM via 0-30 MHz SDR | Alcudia Mallorca España, Jan 1, 05:03 UTC",
+  "S11a Polish Spy Numbers (R to ), 10448.0 kHz AM via DL2SBA | Filderstadt/Germany, Jan 1, 14:02 UTC",
+  "Santa Maria Radio E (E to NAO), 6628.0 kHz USB via 0-30 MHz SDR, Rotterdam, The Netherlands. Kilrock, Atlantica and MCB Radio control receiver [NO WSPR ALLOWED",
+  "FT8 data, 20 m, 14074.0 kHz USB via HB9VQQ, Spiderbeam Yagi 40-20-15-17-12-10 | Hinwil,Switzerland, Jan 1, 10:02 UTC",
+  "Kalofiama 'O E 'Amanaki (Tongatapu, Tonga), internet radio, Jan 1, 12:03 UTC",
+  "Pure FM (Ghana), internet radio, Jan 1, 23:03 UTC",
+  "Radio Neto (Israel), internet radio, Jan 1, 10:03 UTC",
+  "Rádio Vegas (Brazil), internet radio, Jan 1, 23:03 UTC",
+  "Andrews Bay hydrophone (the Salish Sea), live hydrophone, Jan 1, 13:05 UTC",
+  "It's Like This, Cat (Version 3) (Emily Neville, 2022), archive, 2022, Jan 1, 21:04 UTC",
+  "Radio SCORPIO - Leuven, Be (Belgium), internet radio, Jan 1, 13:03 UTC",
+  "2010 Toyota Corolla (cigaretteconsumer \"weirdlyidmshaped\" Remix) (2003 Toyota Corolla, 2026), archive, 2026, Jan 1, 18:07 UTC",
+  "Radio Europa (NL to Eu), 13865.0 kHz AM via 0-30 MHz SDR | Purmerend, Netherlands, Jan 1, 09:01 UTC",
+  "Radio Alabaré Chicago 750 AM (Illinois, The United States Of America), internet radio, Jan 2, 00:04 UTC",
+  "94.7 (Gauteng, South Africa), 94.7 MHz FM, Jan 1, 18:07 UTC",
+  "FM Ushuaia (Argentina), internet radio, Jan 1, 09:03 UTC",
+  "Kiss 98 (Thessalía, Greece), internet radio, Jan 1, 14:03 UTC",
+  "Radio Misk (Tunisia), internet radio, Jan 1, 13:03 UTC",
+  "RLO (Belgium), internet radio, Jan 1, 08:02 UTC",
+  "Cue for Quiet (Thomas L. Sherred, 2024), archive, 2024, Jan 1, 04:05 UTC",
+  "HCJB Voice of Andes (D to CEu), 3995.0 kHz AM via ARI-Isola d'Ischia M.te Epomeo, Jan 1, 23:02 UTC",
+  "Moon FM (Germany), internet radio, Jan 1, 19:04 UTC",
+  "jasper_ridge, live microphone, Jan 1, 21:04 UTC",
+  "FT8 data, 20 m, 14074.0 kHz USB via 0-30 MHz SDR, LA3WAA, TRONDHEIM, NORWAY, Jan 1, 08:02 UTC",
+  "Channel Marker D, 20047.7 kHz CW via 0-30 MHz SDR | Nailsea, Bristol, Jan 1, 16:02 UTC",
+  "The National Geographic Magazine Vol. 12 - 03. March 1901 (National Geographic Society, 2026), archive, 2026, Jan 1, 11:03 UTC",
+  "RRI Pro 1 Medan 94.3 (Indonesia), 94.3 MHz FM, Jan 2, 02:09 UTC",
+  "Armor French Ny USB/FSK (F to NAO), 3107.0 kHz USB via OH5AE OH5R SDR | Elimäki, Finland, Jan 1, 20:03 UTC",
+  "The Grey Zone (Arzathon (feat. Phil Ogison)), archive, Jan 1, 22:04 UTC",
+  "Battery Operated Dancefloor EP (DJ Scratchin'), archive, Jan 1, 23:03 UTC",
+  "london - camberwell, live microphone, Jan 1, 16:04 UTC",
+  "Bush Point hydrophone (the Salish Sea), live hydrophone, Jan 1, 18:07 UTC",
+  "FT8 data, 15 m, 21074.0 kHz USB via W3HFU - Westminster, MD, USA - 900 ft Sky Loop Antenna, Jan 1, 13:02 UTC",
+  "flucc - wien, live microphone, Jan 1, 18:07 UTC",
+  "FT8 data, 20 m, 14074.0 kHz USB via Tecsun Radios Australia. 0-30 MHz SDR, Araluen, NSW, Australia, Jan 1, 06:02 UTC",
+  "Moonrise Radio - Relaxing Music & Chillout (Brașov, Romania), internet radio, Jan 1, 15:05 UTC"
  ],
- "heard_total": 23,
+ "heard_total": 39,
  "tags": [
   "chance",
   "radio",
@@ -56,78 +72,84 @@
  "tracks": [
   {
    "n": 1,
-   "title": "Bring Loop",
-   "duration": 180.27,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/01.mp3"
+   "title": "Romania Freeze Delta",
+   "duration": 186.55,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/01.mp3"
   },
   {
    "n": 2,
-   "title": "USB cristiana Delta Navy children",
-   "duration": 326.79,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/02.mp3"
+   "title": "country San Juan PR Playhead",
+   "duration": 143.64,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/02.mp3"
   },
   {
    "n": 3,
-   "title": "Lowpass Italian",
-   "duration": 131.21,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/03.mp3"
+   "title": "2026 adult Bay Chance Gate Freeze Portuguese",
+   "duration": 417.06,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/03.mp3"
   },
   {
    "n": 4,
-   "title": "Rule 62 God & Rule 147",
-   "duration": 294.71,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/04.mp3"
+   "title": "Granulate Belgium Greek Sort",
+   "duration": 295.26,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/04.mp3"
   },
   {
    "n": 5,
-   "title": "Lowpass PMR ⚡️",
-   "duration": 78.13,
-   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/05.mp3"
+   "title": "Varispeed USB hits Zone)",
+   "duration": 310.93,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/05.mp3"
+  },
+  {
+   "n": 6,
+   "title": "Westminster Room balearic",
+   "duration": 172.18,
+   "src": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/06.mp3"
   }
  ],
- "cover": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/cover.jpg",
- "cover_small": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/cover_small.jpg",
- "banner": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/banner.jpg",
- "cover_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/cover.png",
- "cover_small_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/cover_small.png",
+ "cover": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/cover.jpg",
+ "cover_small": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/cover_small.jpg",
+ "banner": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/banner.jpg",
+ "cover_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/cover.png",
+ "cover_small_png": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/cover_small.png",
  "downloads": [
   {
    "format": "MP3",
    "note": "320 kbps",
-   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/SBT4-ISA065-2027-01-01-mp3.zip",
-   "bytes": 43259344
+   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/SBT4-ISA066-2027-01-02-mp3.zip",
+   "bytes": 64014868
   },
   {
    "format": "WAV",
    "note": "24-bit/48kHz",
-   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-01/SBT4-ISA065-2027-01-01-wav.zip",
-   "bytes": 293442898
+   "url": "https://github.com/samscorsby/samscorsby.github.io/releases/download/chance-2027-01-02/SBT4-ISA066-2027-01-02-wav.zip",
+   "bytes": 441685215
   }
  ],
  "mood": {
   "brightness": 0.0,
-  "energy": 0.653,
-  "noise": 0.0,
-  "motion": 0.069
+  "energy": 0.717,
+  "noise": 0.159,
+  "motion": 0.074
  },
  "palette": [
-  "#1C55A4",
-  "#2A2DBF",
-  "#26688B",
+  "#1E56A4",
+  "#2D2DBF",
+  "#286A8B",
   "#17283F",
-  "#F5F8FB"
+  "#F6F8FB"
  ],
- "number": 65,
+ "number": 66,
  "series": "Impermanence Series A",
- "catalog": "ISA065",
- "day": "2027-01-01",
+ "catalog": "ISA066",
+ "day": "2027-01-02",
  "time_utc": "07:01",
- "made_utc": "2027-01-01T04:03+00:00",
+ "made_utc": "2027-01-02T04:02+00:00",
  "listened_hours": 24,
- "odds": 301,
+ "odds": 300,
  "last": false,
  "pure": false,
- "seed": "4567297438832937771",
- "generated_from": "album_2027-01-01_040334_fontana",
- "published": "2027-01-01T07:01:58"
+ "seed": "2486175259295418655",
+ "generated_from": "album_2027-01-02_040234_fontana",
+ "published": "2027-01-02T07:01:51"
 }
